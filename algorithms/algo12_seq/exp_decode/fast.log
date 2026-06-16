@@ -1,0 +1,49 @@
+
+=== ANCHOR  acc=73.11%  MIN=70.8% ===
+  awake 71.1%  light 70.9%  deep 81.4%  rem 70.8%
+     1875    499     91    173
+     1868  13884   1427   2409
+      179   1305   6646     36
+      945   1380     28   5705
+--- random (fast) ---
+[0] obj=0.5192 min=51.9 acc=71.72 A81 L75 D81 R52
+[1] obj=0.6756 min=67.6 acc=73.58 A71 L74 D81 R68
+[8] obj=0.6975 min=69.7 acc=73.73 A75 L70 D83 R74
+[17] obj=1.0737 min=70.4 acc=73.88 A70 L71 D84 R73
+[42] obj=1.0872 min=71.3 acc=74.74 A75 L72 D85 R71
+  round 0: obj=1.1005 min=72.2 acc=75.73
+  round 1: obj=1.1032 min=72.6 acc=75.45
+  round 2: obj=1.1032 min=72.6 acc=75.45
+  round 0: obj=1.0809 min=70.8 acc=74.52
+  round 1: obj=1.0872 min=71.3 acc=74.91
+  round 2: obj=1.0921 min=71.7 acc=75.05
+  round 3: obj=1.1001 min=72.6 acc=74.91
+  round 4: obj=1.1107 min=73.4 acc=75.44
+
+=== coord-from-random  acc=75.45%  MIN=72.6% ===
+  awake 72.6%  light 72.7%  deep 85.8%  rem 72.7%
+     1915    454     92    177
+     1767  14236   1336   2249
+      173    957   7003     33
+      715   1472     16   5855
+
+=== coord-from-anchor  acc=75.44%  MIN=73.4% ===
+  awake 73.4%  light 73.8%  deep 81.7%  rem 73.8%
+     1935    435     76    192
+     1868  14455    994   2271
+      183   1280   6674     29
+      670   1437      7   5944
+
+=== FINAL CHOICE  acc=75.44%  MIN=73.4% ===
+  awake 73.4%  light 73.8%  deep 81.7%  rem 73.8%
+     1935    435     76    192
+     1868  14455    994   2271
+      183   1280   6674     29
+      670   1437      7   5944
+Traceback (most recent call last):
+  File "/home/user/git/whoop/algorithms/algo12_seq/exp_decode/run_fast.py", line 77, in <module>
+    main()
+  File "/home/user/git/whoop/algorithms/algo12_seq/exp_decode/run_fast.py", line 64, in main
+    (obj, mn, acc, r), _ = s.report(P, final, "FINAL CHOICE")
+    ^^^^^^^^^^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)

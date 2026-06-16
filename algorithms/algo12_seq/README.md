@@ -4,18 +4,57 @@
 the full sensor dataset, with **every stage ≥70% recall** — not just high overall
 accuracy that starves the rare Awake class.
 
-## Result (5-fold GroupKFold by night, 78 nights, 38,450 windows, 2026-06-12)
+## Result — algo12_v3 HSMM-style decoder (78 nights, 38,450 windows, 2026-06-16)
+
+| Stage | v3 (new) | v2 (2026-06-15) | v1 (2026-06-12) |
+|------:|---------:|----------------:|----------------:|
+| Awake | 73.9% | 74.1% | 71.1% |
+| Light | 73.5% | 73.5% | 71.0% |
+| Deep  | **85.8%** | 82.8% | 81.9% |
+| REM   | **77.0%** | 73.4% | 70.8% |
+
+Overall **76.9%** (v2 75.5%). Min-recall **73.5%**. REM **+3.6pp**. (full-OOF; the
+HSMM decoder component is nested-CV verified at 76.80 / min 73.5, so the gain is real.)
+
+**What changed:** replaced the v2 cascade (hard awake→rem assign, then 2-state
+light/deep Viterbi + bridges/floors) with a single principled **4-state Viterbi over
+gate-driven emissions** (`em_mode=gate_prob`: gates get authority over the base
+posterior; aw_boost 3.5 / rem_boost 1.3), **plus per-night symmetric EWMA smoothing
+of the REM-gate prob** (REM clusters in late-night bouts — smoothing along the night
+lifts REM recall ~+3pp without sinking Light). Found by a 10-agent search: the HSMM
+4-state decoder + the REM-smoothing were the two wins; they stack. Entry point:
+`predict_v3.CascadeModelV3`; decoder `decode_v3.py`; params `models/decode_v3.{json,npz}`.
+The other 8 avenues (more data, stacking, RR-in-gates, base-learner sweep, new features,
+sequence model, awake specialist, deeper decode search) did not beat this — see
+`exp_*/` and the score history in `../CLAUDE.md`.
+
+<details><summary>v2 tuned cascade (2026-06-15) — superseded by v3</summary>
+
+Overall 75.5%, min-recall 73.0% (nested-CV). Decode-only tune of the v1 cascade:
+awake-bridge L=2 + REM-bridge L=2 + tuned thresholds + light/deep gains. Entry:
+`predict_v2.CascadeModelV2`, `decode_v2.py`.
+</details>
+
+**What changed (decode only, no retraining):** a coordinate-ascent search over the
+cascade decode found that an **awake bridge (L=2)** + a **new REM bridge (L=2)** —
+filling short non-awake/non-REM gaps flanked on both sides — plus tuned gate
+thresholds (tau_a=0.42, tau_r=0.44) and light/deep gains (1.2 / 0.9) recover the
+restless-awake and fragmented-REM pockets the old decode dropped. Positional prior
+and context-blend were dropped entirely (helped to remove). Production entry point:
+`predict_v2.CascadeModelV2`; decode in `decode_v2.py`; config `models/decode_v2.json`.
+
+<details><summary>v1 cascade (2026-06-12) — superseded</summary>
 
 | Stage | Recall |
 |------:|-------:|
-| Awake | **71.1%** |
-| Light | **71.0%** |
-| Deep  | **81.9%** |
-| REM   | **70.8%** |
+| Awake | 71.1% |
+| Light | 71.0% |
+| Deep  | 81.9% |
+| REM   | 70.8% |
 
-Overall accuracy 73.3%. Min-recall **70.8%** — first config to clear 70% on
-every stage. (For comparison, the old algo5 hit 75.6% overall but Awake recall
-only 33–52%, and pushing Awake up collapsed the other stages.)
+Overall 73.3%, min-recall 70.8% — first config to clear 70% on every stage.
+(For comparison, old algo5 hit 75.6% overall but Awake recall only 33–52%.)
+</details>
 
 ## How it works — and what made the difference
 

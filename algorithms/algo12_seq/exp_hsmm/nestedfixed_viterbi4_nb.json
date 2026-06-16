@@ -1,0 +1,13 @@
+{
+  "decoder": "viterbi4",
+  "dur_mode": "nb",
+  "mode": "fixed_cfg_refit_params",
+  "overall_acc": 0.7667360208062419,
+  "min_recall": 0.7321319175005105,
+  "recall": {
+    "awake": 0.7414708112206216,
+    "light": 0.7321319175005105,
+    "deep": 0.858192505510654,
+    "rem": 0.7664432861752296
+  }
+}

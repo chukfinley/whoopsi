@@ -1,0 +1,27 @@
+{
+  "gate_w": 4.0,
+  "temp": 1.0,
+  "prior_alpha": 0.0,
+  "dur_w": 1.0,
+  "Dmax": 45,
+  "adaptive_gate": false,
+  "em_mode": "gate_prob",
+  "aw_boost": 3.5,
+  "rem_boost": 1.3,
+  "_decoder": "viterbi4",
+  "_dur_mode": "nb",
+  "_meta": {
+    "min_recall": 0.732,
+    "acc": 0.7668
+  },
+  "_honest_cv": {
+    "acc": 0.7667,
+    "min_recall": 0.732,
+    "recall": {
+      "awake": 0.741,
+      "light": 0.732,
+      "deep": 0.858,
+      "rem": 0.766
+    }
+  }
+}

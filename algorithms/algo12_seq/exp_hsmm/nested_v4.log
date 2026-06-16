@@ -1,0 +1,13 @@
+fold 0: held-out min=73.0 acc=76.86 A78 L73 D89 R74 (59s)
+fold 1: held-out min=73.7 acc=77.72 A74 L76 D85 R76 (109s)
+fold 2: held-out min=68.6 acc=77.68 A69 L76 D90 R74 (116s)
+fold 3: held-out min=72.2 acc=77.36 A72 L76 D83 R78 (115s)
+fold 4: held-out min=67.7 acc=74.34 A80 L68 D83 R81 (125s)
+
+=== NESTED-CV viterbi4/nb pooled held-out  acc=76.80%  MIN=73.5% ===
+  awake 74.1%  light 73.5%  deep 85.9%  rem 76.5%
+     1956    415    103    164
+     1818  14394   1293   2083
+      169    965   7012     20
+      580   1298     13   6167
+saved -> nested_viterbi4_nb.json

@@ -1,0 +1,23 @@
+
+=== ANCHOR  acc=73.11%  MIN=70.8% ===
+  awake 71.1%  light 70.9%  deep 81.4%  rem 70.8%
+     1875    499     91    173
+     1868  13884   1427   2409
+      179   1305   6646     36
+      945   1380     28   5705
+  round 0: obj=1.0809 min=70.8 acc=74.52
+  round 1: obj=1.0872 min=71.3 acc=74.91
+  round 2: obj=1.0921 min=71.7 acc=75.05
+  round 3: obj=1.1001 min=72.6 acc=74.91
+  round 4: obj=1.1107 min=73.4 acc=75.44
+  round 5: obj=1.1119 min=73.4 acc=75.49
+  round 6: obj=1.1119 min=73.4 acc=75.49
+
+=== BEST (coord-from-anchor)  acc=75.49%  MIN=73.4% ===
+  awake 74.1%  light 73.5%  deep 82.8%  rem 73.4%
+     1956    419     81    182
+     1881  14392   1062   2253
+      162   1216   6760     28
+      708   1425      7   5918
+
+saved -> /home/user/git/whoop/algorithms/algo12_seq/exp_decode/best_decode.json

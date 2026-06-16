@@ -1,0 +1,13 @@
+{
+  "decoder": "hsmm",
+  "dur_mode": "hist",
+  "mode": "fixed_cfg_refit_params",
+  "overall_acc": 0.765149544863459,
+  "min_recall": 0.7263078089461713,
+  "recall": {
+    "awake": 0.7263078089461713,
+    "light": 0.7350418623647131,
+    "deep": 0.8504775900073476,
+    "rem": 0.7645817820799206
+  }
+}

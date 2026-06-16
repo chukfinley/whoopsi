@@ -1,0 +1,63 @@
+[0] obj=0.6317 min=63.2 acc=74.97 A75 L76 D84 R63
+[1] obj=0.6441 min=64.4 acc=71.64 A82 L69 D81 R64
+[3] obj=0.6751 min=67.5 acc=74.51 A68 L74 D84 R70
+[4] obj=1.0798 min=70.6 acc=74.83 A71 L72 D81 R76
+[7] obj=1.1086 min=73.0 acc=75.65 A73 L74 D83 R73
+  round 0: obj=1.1144 min=73.2 acc=76.49
+  round 1: obj=1.1178 min=73.7 acc=76.24
+  round 2: obj=1.1215 min=74.1 acc=76.17
+  round 0: obj=1.0811 min=71.0 acc=74.19
+  round 1: obj=1.0884 min=71.5 acc=74.67
+  round 2: obj=1.0884 min=71.5 acc=74.67
+fold 0: held-out min=69.1 acc=74.74 A69 L73 D87 R69
+[0] obj=0.5167 min=51.7 acc=71.74 A82 L75 D81 R52
+[1] obj=0.6753 min=67.5 acc=73.58 A71 L74 D80 R68
+[8] obj=0.6986 min=69.9 acc=73.80 A75 L70 D83 R73
+[17] obj=1.0740 min=70.4 acc=73.89 A70 L71 D83 R73
+[42] obj=1.0871 min=71.3 acc=74.79 A75 L72 D85 R71
+  round 0: obj=1.1007 min=72.2 acc=75.71
+  round 1: obj=1.1047 min=72.7 acc=75.58
+  round 2: obj=1.1047 min=72.7 acc=75.58
+  round 0: obj=1.0816 min=70.9 acc=74.47
+  round 1: obj=1.0838 min=71.1 acc=74.48
+  round 2: obj=1.0927 min=71.9 acc=74.75
+fold 1: held-out min=71.3 acc=75.88 A71 L74 D85 R72
+[0] obj=0.6735 min=67.4 acc=72.79 A81 L70 D82 R67
+[18] obj=0.6904 min=69.0 acc=75.18 A69 L73 D86 R72
+[19] obj=1.0840 min=71.2 acc=74.45 A76 L71 D84 R73
+[116] obj=1.0860 min=71.4 acc=74.34 A75 L74 D78 R71
+[190] obj=1.0916 min=71.9 acc=74.61 A73 L73 D81 R72
+[235] obj=1.0982 min=72.3 acc=75.08 A72 L72 D84 R74
+  round 0: obj=1.1107 min=72.9 acc=76.39
+  round 1: obj=1.1134 min=73.1 acc=76.44
+  round 2: obj=1.1155 min=73.4 acc=76.29
+  round 0: obj=1.0858 min=71.5 acc=74.14
+  round 1: obj=1.0931 min=72.1 acc=74.41
+  round 2: obj=1.0934 min=72.1 acc=74.47
+fold 2: held-out min=68.0 acc=76.53 A72 L76 D87 R68
+[0] obj=0.6543 min=65.4 acc=72.41 A72 L65 D83 R79
+[7] obj=0.6913 min=69.1 acc=73.33 A69 L69 D81 R76
+[19] obj=0.6998 min=70.0 acc=74.10 A73 L70 D85 R74
+[24] obj=1.0720 min=70.1 acc=74.21 A70 L71 D82 R75
+[33] obj=1.0864 min=71.6 acc=74.12 A73 L72 D81 R72
+  round 0: obj=1.0989 min=71.9 acc=75.98
+  round 1: obj=1.1092 min=73.2 acc=75.49
+  round 2: obj=1.1092 min=73.2 acc=75.49
+  round 0: obj=1.0866 min=71.4 acc=74.49
+  round 1: obj=1.0939 min=72.0 acc=74.83
+  round 2: obj=1.0940 min=72.0 acc=74.86
+fold 3: held-out min=71.5 acc=75.88 A71 L76 D79 R75
+[0] obj=0.4758 min=47.6 acc=74.28 A58 L84 D83 R48
+[2] obj=0.6885 min=68.9 acc=73.14 A69 L70 D84 R73
+[67] obj=1.0828 min=71.2 acc=74.13 A72 L71 D81 R75
+[97] obj=1.0934 min=71.8 acc=75.00 A73 L72 D85 R72
+  round 0: obj=1.1033 min=72.4 acc=75.84
+  round 1: obj=1.1072 min=72.8 acc=75.87
+  round 2: obj=1.1072 min=72.8 acc=75.87
+  round 0: obj=1.0671 min=70.2 acc=72.98
+  round 1: obj=1.0813 min=70.8 acc=74.57
+  round 2: obj=1.0813 min=70.8 acc=74.57
+fold 4: held-out min=67.2 acc=74.26 A80 L67 D83 R82
+
+=== NESTED-CV pooled held-out  acc=75.46%  MIN=73.0% ===
+  awake 73.0%  light 73.2%  deep 84.0%  rem 73.0%

@@ -1,0 +1,33 @@
+{
+  "tau_a": 0.4200000000000001,
+  "tau_r": 0.44000000000000017,
+  "za": 1.0,
+  "zr": 1.0,
+  "adaptive_a": false,
+  "adaptive_r": false,
+  "joint": false,
+  "bridge_L": 2,
+  "rem_bridge_L": 2,
+  "prior_alpha": 0.0,
+  "blend_alpha": 0.0,
+  "blend_look": 3,
+  "ld_self": 1.0,
+  "deep_floor": 3,
+  "rem_floor": 3,
+  "gain_l": 1.2000000000000004,
+  "gain_d": 0.9,
+  "_meta": {
+    "cache": "oof_v2.npz",
+    "min_recall": 0.7344254157359146,
+    "overall_acc": 0.7549024707412224,
+    "recall": {
+      "awake": 0.7414708112206216,
+      "light": 0.7347355523790076,
+      "deep": 0.8278226794024002,
+      "rem": 0.7344254157359146
+    },
+    "objective": "min_recall + 0.5*acc when min>=0.70 else min_recall",
+    "method": "coordinate ascent from cascade anchor, 8 rounds, on oof_v2 OOF",
+    "note": "OOF threshold-tuned (mildly optimistic); honest estimate in nested_cv_result.json"
+  }
+}
