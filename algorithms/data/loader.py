@@ -12,8 +12,26 @@ import pandas as pd
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 HAR_DIR = REPO_ROOT / "captures" / "har"
-DEEP_DIVE_DIR = REPO_ROOT / "whoop-companion" / "data" / "whoop_backup" / "deep_dive"
-CYCLES_FILE = REPO_ROOT / "whoop-companion" / "data" / "whoop_backup" / "api" / "all_cycles.json"
+
+# Resolve deep-dive + cycles dirs robustly: prefer top-level whoop_backup/,
+# fall back to legacy ble-sync/ and whoop-companion/ locations.
+def _first_existing(*paths: Path) -> Path:
+    for p in paths:
+        if p.exists():
+            return p
+    return paths[0]
+
+DEEP_DIVE_DIR = _first_existing(
+    REPO_ROOT / "whoop_backup" / "deep_dive",
+    REPO_ROOT / "apps" / "ble-sync" / "data" / "whoop_backup" / "deep_dive",
+    REPO_ROOT / "whoop-companion" / "data" / "whoop_backup" / "deep_dive",
+)
+CYCLES_FILE = _first_existing(
+    REPO_ROOT / "whoop_backup" / "api" / "all_cycles.json",
+    REPO_ROOT / "apps" / "ble-sync" / "data" / "whoop_backup" / "api" / "all_cycles.json",
+    REPO_ROOT / "apps" / "ble-sync" / "data" / "backup" / "api" / "all_cycles.json",
+    REPO_ROOT / "whoop-companion" / "data" / "whoop_backup" / "api" / "all_cycles.json",
+)
 
 RECORD_SIZE = 124
 BERLIN = timedelta(hours=1)

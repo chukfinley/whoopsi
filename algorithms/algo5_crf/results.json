@@ -1,0 +1,357 @@
+{
+  "n_windows": 29431,
+  "n_nights": 60,
+  "n_features": 115,
+  "feature_names": [
+    "hr_mean",
+    "hr_median",
+    "hr_std",
+    "hr_iqr",
+    "hr_min",
+    "hr_max",
+    "hr_p10",
+    "hr_p90",
+    "hr_above_rhr",
+    "hr_trend",
+    "hr_range",
+    "hr_masd",
+    "hr_skewness",
+    "hr_kurtosis",
+    "hr_entropy",
+    "hr_accel",
+    "hr_cv",
+    "hr_range_norm",
+    "rmssd",
+    "sdnn",
+    "pnn50",
+    "pnn20",
+    "rr_mean",
+    "rr_std",
+    "rr_trend",
+    "lf_hf",
+    "hrv_available",
+    "rr_cv",
+    "rr_entropy",
+    "sd1",
+    "sd2",
+    "sd1_sd2_ratio",
+    "rr_sampen",
+    "vlf_power",
+    "lf_power_abs",
+    "hf_power_abs",
+    "total_power",
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "gyro_mean",
+    "gyro_std",
+    "spo2_mean",
+    "spo2_min",
+    "hours_since_onset",
+    "fraction_of_night",
+    "ultradian_sin",
+    "ultradian_cos",
+    "hr_mv_interaction",
+    "hrv_hr_ratio",
+    "autonomic_balance",
+    "delta_hr",
+    "delta_mv",
+    "delta_hrv",
+    "delta_lf_hf",
+    "prev1_hr",
+    "prev1_mv",
+    "prev1_hrv",
+    "prev2_hr",
+    "prev2_mv",
+    "prev3_hr",
+    "prev1_hr_delta",
+    "hr_trend_5win",
+    "mv_trend_5win",
+    "roll_hr_mean",
+    "roll_hr_std",
+    "roll_mv_mean",
+    "roll_mv_std",
+    "roll_hrv_mean",
+    "roll10_hr_mean",
+    "roll10_hr_std",
+    "roll10_lf_hf_mean",
+    "roll10_mv_mean",
+    "hr_dev_from_roll",
+    "hr_dev_from_roll10",
+    "expected_cycle_phase",
+    "sleep_cycle_number",
+    "cumulative_sleep_hrs",
+    "cumulative_deep_proxy",
+    "cumulative_rem_proxy",
+    "cumulative_awake_proxy",
+    "hr_vs_night_pct",
+    "hr_below_night_p10",
+    "hr_vs_night_median",
+    "hr_stability",
+    "hr_range_below_5",
+    "deep_likelihood",
+    "stability_vs_night",
+    "hr_above_local_p25",
+    "stress_mean",
+    "temp_mean",
+    "temp_std",
+    "temp_range",
+    "temp_vs_night",
+    "ppg_amp_mean",
+    "ppg_amp_std",
+    "ppg_amp_cv",
+    "red_ir_ratio",
+    "signal_quality",
+    "roll30_hr_trend",
+    "roll30_hrv_std",
+    "roll30_hr_range",
+    "roll90_hr_std",
+    "roll90_hrv_trend",
+    "hr_cycle_position",
+    "hr_z"
+  ],
+  "class_counts": {
+    "deep": 6255,
+    "awake": 2075,
+    "light": 14918,
+    "rem": 6183
+  },
+  "crf": {
+    "method": "5-fold GroupKFold CV",
+    "overall_accuracy": 64.57,
+    "mean_fold_accuracy": 64.57,
+    "fold_accuracies": [
+      65.7,
+      67.43,
+      64.53,
+      63.18,
+      62.01
+    ],
+    "per_class": {
+      "awake": {
+        "precision": 0.369,
+        "recall": 0.157,
+        "f1": 0.22,
+        "support": 2075
+      },
+      "light": {
+        "precision": 0.678,
+        "recall": 0.749,
+        "f1": 0.712,
+        "support": 14918
+      },
+      "deep": {
+        "precision": 0.68,
+        "recall": 0.705,
+        "f1": 0.693,
+        "support": 6255
+      },
+      "rem": {
+        "precision": 0.554,
+        "recall": 0.5,
+        "f1": 0.526,
+        "support": 6183
+      }
+    },
+    "confusion": [
+      [
+        326,
+        985,
+        157,
+        607
+      ],
+      [
+        292,
+        11176,
+        1686,
+        1764
+      ],
+      [
+        100,
+        1623,
+        4410,
+        122
+      ],
+      [
+        166,
+        2696,
+        228,
+        3093
+      ]
+    ],
+    "per_night": {}
+  },
+  "shap": {
+    "awake_total": 2075,
+    "awake_errors": 797,
+    "awake_to_light": 333,
+    "awake_to_rem": 327,
+    "awake_to_deep": 137,
+    "awake_recall_cv": 61.59036144578314,
+    "top_features_awake_to_light": [
+      {
+        "feature": "hr_vs_night_median",
+        "mean_shap": 0.26695614965713427,
+        "mean_abs_shap": 0.3418223808652311
+      },
+      {
+        "feature": "gyro_std",
+        "mean_shap": -0.008087867666379485,
+        "mean_abs_shap": 0.11424122281726674
+      },
+      {
+        "feature": "roll30_hr_trend",
+        "mean_shap": 0.012516444035901308,
+        "mean_abs_shap": 0.09216987669796882
+      },
+      {
+        "feature": "roll90_hrv_trend",
+        "mean_shap": 0.011243781100212487,
+        "mean_abs_shap": 0.08739623091919428
+      },
+      {
+        "feature": "roll10_hr_mean",
+        "mean_shap": -0.006195350576637075,
+        "mean_abs_shap": 0.0834296814191456
+      },
+      {
+        "feature": "cumulative_sleep_hrs",
+        "mean_shap": 0.012839940784569678,
+        "mean_abs_shap": 0.06688485029153249
+      },
+      {
+        "feature": "roll10_hr_std",
+        "mean_shap": 0.025161988221573933,
+        "mean_abs_shap": 0.06273877209186467
+      },
+      {
+        "feature": "hours_since_onset",
+        "mean_shap": -0.028409897657661207,
+        "mean_abs_shap": 0.060403639407301465
+      },
+      {
+        "feature": "rr_trend",
+        "mean_shap": -0.018891319928777933,
+        "mean_abs_shap": 0.05998752286681041
+      },
+      {
+        "feature": "spo2_mean",
+        "mean_shap": 0.036777468667518846,
+        "mean_abs_shap": 0.0555345009811951
+      }
+    ],
+    "top_features_awake_to_rem": [
+      {
+        "feature": "hr_entropy",
+        "mean_shap": 0.43608012603884,
+        "mean_abs_shap": 0.4815229236022741
+      },
+      {
+        "feature": "stability_vs_night",
+        "mean_shap": 0.2124736780082422,
+        "mean_abs_shap": 0.22884145129779612
+      },
+      {
+        "feature": "roll30_hr_range",
+        "mean_shap": 0.1280100213126341,
+        "mean_abs_shap": 0.21108747320654409
+      },
+      {
+        "feature": "roll10_hr_std",
+        "mean_shap": 0.1765816791827567,
+        "mean_abs_shap": 0.18348411151636346
+      },
+      {
+        "feature": "sd2",
+        "mean_shap": 0.12076038347651119,
+        "mean_abs_shap": 0.1529941468945854
+      },
+      {
+        "feature": "sd1_sd2_ratio",
+        "mean_shap": 0.11179645244979484,
+        "mean_abs_shap": 0.14115541423251549
+      },
+      {
+        "feature": "hr_max",
+        "mean_shap": -0.05077025732875136,
+        "mean_abs_shap": 0.12353084703506217
+      },
+      {
+        "feature": "pnn50",
+        "mean_shap": -0.010670439402157424,
+        "mean_abs_shap": 0.11603874551811993
+      },
+      {
+        "feature": "roll_hr_std",
+        "mean_shap": 0.09786827285196203,
+        "mean_abs_shap": 0.1124384681668227
+      },
+      {
+        "feature": "cumulative_deep_proxy",
+        "mean_shap": 0.005719319595475275,
+        "mean_abs_shap": 0.10438287207331186
+      }
+    ],
+    "top_features_awake_to_deep": [
+      {
+        "feature": "hours_since_onset",
+        "mean_shap": 0.9060277303067029,
+        "mean_abs_shap": 0.9219507645063135
+      },
+      {
+        "feature": "sd2",
+        "mean_shap": 0.19059997005611118,
+        "mean_abs_shap": 0.4601741048650025
+      },
+      {
+        "feature": "roll10_hr_std",
+        "mean_shap": 0.030308864358475816,
+        "mean_abs_shap": 0.4002257225729611
+      },
+      {
+        "feature": "cumulative_sleep_hrs",
+        "mean_shap": 0.34218809850622744,
+        "mean_abs_shap": 0.37295815084599254
+      },
+      {
+        "feature": "rr_entropy",
+        "mean_shap": 0.18320388655963718,
+        "mean_abs_shap": 0.29257406457738055
+      },
+      {
+        "feature": "hr_below_night_p10",
+        "mean_shap": 0.2105287694989954,
+        "mean_abs_shap": 0.23622278766376067
+      },
+      {
+        "feature": "sd1_sd2_ratio",
+        "mean_shap": -0.125263758636968,
+        "mean_abs_shap": 0.2097398010791105
+      },
+      {
+        "feature": "roll_hr_std",
+        "mean_shap": -0.07291104137788375,
+        "mean_abs_shap": 0.14218470705203246
+      },
+      {
+        "feature": "mv_trend_5win",
+        "mean_shap": -0.003320585220153214,
+        "mean_abs_shap": 0.12543489945433825
+      },
+      {
+        "feature": "hr_trend_5win",
+        "mean_shap": -0.016262238063261675,
+        "mean_abs_shap": 0.12424740675226559
+      }
+    ]
+  }
+}

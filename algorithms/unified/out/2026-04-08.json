@@ -1,0 +1,1006 @@
+{
+  "date": "2026-04-08",
+  "data_quality": {
+    "sensor_samples": 18747,
+    "has_rr": true
+  },
+  "sleep": {
+    "status": "ok",
+    "stager": "algo12_v3",
+    "onset": "2026-04-08T02:38:29+01:00",
+    "offset": "2026-04-08T07:22:29+01:00",
+    "duration_min": 284.0,
+    "tib_min": 284.0,
+    "total_sleep_min": 40.0,
+    "efficiency_pct": 16.0,
+    "latency_min": 46.0,
+    "waso_min": 210.0,
+    "stages_min": {
+      "awake": 210.0,
+      "light": 28.0,
+      "deep": 12.0,
+      "rem": 0.0
+    },
+    "stages_pct": {
+      "awake": 84.0,
+      "light": 11.2,
+      "deep": 4.8,
+      "rem": 0.0
+    },
+    "performance_score": 9.4,
+    "vs_whoop": {
+      "onset_diff_min": {
+        "value": -44.1,
+        "whoop": 0.0,
+        "delta": -44.1
+      },
+      "offset_diff_min": {
+        "value": -6.1,
+        "whoop": 0.0,
+        "delta": -6.1
+      },
+      "duration_min": {
+        "value": 284.0,
+        "whoop": 246.0,
+        "delta": 38.0
+      },
+      "awake_pct": {
+        "value": 84.0,
+        "whoop": 6.7,
+        "delta": 77.3
+      },
+      "light_pct": {
+        "value": 11.2,
+        "whoop": 47.7,
+        "delta": -36.5
+      },
+      "deep_pct": {
+        "value": 4.8,
+        "whoop": 29.7,
+        "delta": -24.9
+      },
+      "rem_pct": {
+        "value": 0.0,
+        "whoop": 15.9,
+        "delta": -15.9
+      },
+      "performance": {
+        "value": 9.4,
+        "whoop": 45.0,
+        "delta": -35.6
+      }
+    },
+    "hypnogram": [
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L",
+      "L",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "L",
+      "L",
+      "L",
+      "D",
+      "D",
+      "D",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "L",
+      "L",
+      "L",
+      "L",
+      "D",
+      "D",
+      "D",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A",
+      "A"
+    ]
+  },
+  "vitals": {
+    "hrv_rmssd": {
+      "value": 80.6,
+      "whoop": 64.0,
+      "delta": 16.6
+    },
+    "rhr": {
+      "value": 56.2,
+      "whoop": 58.0,
+      "delta": -1.8
+    },
+    "respiratory_rate": {
+      "value": 12.1,
+      "whoop": 13.4,
+      "delta": -1.3
+    },
+    "hrv_sdnn": 152.7,
+    "pnn50": 59.5,
+    "spo2_mean": 88.3,
+    "spo2_min": 85.0,
+    "skin_temp": {
+      "mean": 34.27,
+      "min": 30.95,
+      "max": 35.66
+    },
+    "source": "sleep_df",
+    "frame_samples": 6545,
+    "rhr_anchor": "deep_sleep"
+  },
+  "stress": {
+    "status": "ok",
+    "timeline": [
+      {
+        "timestamp": 1775602800.0,
+        "time": "23:00",
+        "stress": 0.39,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775603100.0,
+        "time": "23:05",
+        "stress": 0.35,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775603400.0,
+        "time": "23:10",
+        "stress": 0.31,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775603700.0,
+        "time": "23:15",
+        "stress": 0.72,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775604000.0,
+        "time": "23:20",
+        "stress": 0.32,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775604300.0,
+        "time": "23:25",
+        "stress": 0.61,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775604900.0,
+        "time": "23:35",
+        "stress": 0.9,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775605200.0,
+        "time": "23:40",
+        "stress": 0.5,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775605500.0,
+        "time": "23:45",
+        "stress": 1.07,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775605800.0,
+        "time": "23:50",
+        "stress": 0.38,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775606100.0,
+        "time": "23:55",
+        "stress": 0.49,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775606400.0,
+        "time": "00:00",
+        "stress": 0.69,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775606700.0,
+        "time": "00:05",
+        "stress": 0.52,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775607000.0,
+        "time": "00:10",
+        "stress": 0.28,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775607300.0,
+        "time": "00:15",
+        "stress": 0.39,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775607600.0,
+        "time": "00:20",
+        "stress": 0.09,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775607900.0,
+        "time": "00:25",
+        "stress": 0.15,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775608200.0,
+        "time": "00:30",
+        "stress": 0.4,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775608500.0,
+        "time": "00:35",
+        "stress": 0.24,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775609100.0,
+        "time": "00:45",
+        "stress": 0.35,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775609400.0,
+        "time": "00:50",
+        "stress": 0.55,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775609700.0,
+        "time": "00:55",
+        "stress": 0.53,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775610300.0,
+        "time": "01:05",
+        "stress": 0.91,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775610600.0,
+        "time": "01:10",
+        "stress": 0.21,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775610900.0,
+        "time": "01:15",
+        "stress": 0.26,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775629200.0,
+        "time": "06:20",
+        "stress": 0.38,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775629500.0,
+        "time": "06:25",
+        "stress": 0.7,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775629800.0,
+        "time": "06:30",
+        "stress": 0.5,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775633700.0,
+        "time": "07:35",
+        "stress": 3.63,
+        "level": "HIGH"
+      },
+      {
+        "timestamp": 1775635200.0,
+        "time": "08:00",
+        "stress": 0.97,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775643000.0,
+        "time": "10:10",
+        "stress": 0.66,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775643300.0,
+        "time": "10:15",
+        "stress": 1.18,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775654700.0,
+        "time": "13:25",
+        "stress": 0.25,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775664300.0,
+        "time": "16:05",
+        "stress": 1.44,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775665200.0,
+        "time": "16:20",
+        "stress": 1.94,
+        "level": "MEDIUM"
+      },
+      {
+        "timestamp": 1775665500.0,
+        "time": "16:25",
+        "stress": 1.03,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775665800.0,
+        "time": "16:30",
+        "stress": 1.04,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775666100.0,
+        "time": "16:35",
+        "stress": 0.31,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775666400.0,
+        "time": "16:40",
+        "stress": 0.33,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775666700.0,
+        "time": "16:45",
+        "stress": 0.53,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775667000.0,
+        "time": "16:50",
+        "stress": 0.36,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775667300.0,
+        "time": "16:55",
+        "stress": 0.64,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775667600.0,
+        "time": "17:00",
+        "stress": 0.71,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775667900.0,
+        "time": "17:05",
+        "stress": 0.55,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775668200.0,
+        "time": "17:10",
+        "stress": 0.61,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775668500.0,
+        "time": "17:15",
+        "stress": 1.4,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775668800.0,
+        "time": "17:20",
+        "stress": 0.37,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775669100.0,
+        "time": "17:25",
+        "stress": 0.56,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775669400.0,
+        "time": "17:30",
+        "stress": 0.62,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775669700.0,
+        "time": "17:35",
+        "stress": 0.55,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775670000.0,
+        "time": "17:40",
+        "stress": 0.26,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775670300.0,
+        "time": "17:45",
+        "stress": 0.39,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775670600.0,
+        "time": "17:50",
+        "stress": 0.6,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775670900.0,
+        "time": "17:55",
+        "stress": 0.77,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775671200.0,
+        "time": "18:00",
+        "stress": 0.59,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775671500.0,
+        "time": "18:05",
+        "stress": 0.42,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775671800.0,
+        "time": "18:10",
+        "stress": 0.34,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775672100.0,
+        "time": "18:15",
+        "stress": 1.22,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775672400.0,
+        "time": "18:20",
+        "stress": 0.77,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775672700.0,
+        "time": "18:25",
+        "stress": 1.46,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775673000.0,
+        "time": "18:30",
+        "stress": 0.85,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775673300.0,
+        "time": "18:35",
+        "stress": 0.42,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775673600.0,
+        "time": "18:40",
+        "stress": 0.48,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775673900.0,
+        "time": "18:45",
+        "stress": 0.63,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775674200.0,
+        "time": "18:50",
+        "stress": 0.49,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775674500.0,
+        "time": "18:55",
+        "stress": 0.64,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775674800.0,
+        "time": "19:00",
+        "stress": 0.51,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775675100.0,
+        "time": "19:05",
+        "stress": 0.92,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775675400.0,
+        "time": "19:10",
+        "stress": 0.53,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775675700.0,
+        "time": "19:15",
+        "stress": 0.61,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775676000.0,
+        "time": "19:20",
+        "stress": 0.52,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775676300.0,
+        "time": "19:25",
+        "stress": 0.79,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775676600.0,
+        "time": "19:30",
+        "stress": 0.47,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775676900.0,
+        "time": "19:35",
+        "stress": 0.82,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775677200.0,
+        "time": "19:40",
+        "stress": 0.52,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775677500.0,
+        "time": "19:45",
+        "stress": 0.21,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775677800.0,
+        "time": "19:50",
+        "stress": 0.7,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775678100.0,
+        "time": "19:55",
+        "stress": 0.96,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775678400.0,
+        "time": "20:00",
+        "stress": 0.31,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775678700.0,
+        "time": "20:05",
+        "stress": 0.5,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775679000.0,
+        "time": "20:10",
+        "stress": 0.45,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775679300.0,
+        "time": "20:15",
+        "stress": 0.48,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775679600.0,
+        "time": "20:20",
+        "stress": 0.68,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775679900.0,
+        "time": "20:25",
+        "stress": 0.54,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775680200.0,
+        "time": "20:30",
+        "stress": 0.51,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775680500.0,
+        "time": "20:35",
+        "stress": 0.81,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775680800.0,
+        "time": "20:40",
+        "stress": 0.65,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775681100.0,
+        "time": "20:45",
+        "stress": 0.69,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775681400.0,
+        "time": "20:50",
+        "stress": 0.28,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775681700.0,
+        "time": "20:55",
+        "stress": 0.76,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775682000.0,
+        "time": "21:00",
+        "stress": 0.35,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775682300.0,
+        "time": "21:05",
+        "stress": 0.72,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775682600.0,
+        "time": "21:10",
+        "stress": 0.59,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775682900.0,
+        "time": "21:15",
+        "stress": 0.63,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775683200.0,
+        "time": "21:20",
+        "stress": 0.27,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775683500.0,
+        "time": "21:25",
+        "stress": 0.52,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775683800.0,
+        "time": "21:30",
+        "stress": 0.92,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775684100.0,
+        "time": "21:35",
+        "stress": 1.26,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775684400.0,
+        "time": "21:40",
+        "stress": 2.3,
+        "level": "MEDIUM"
+      },
+      {
+        "timestamp": 1775685000.0,
+        "time": "21:50",
+        "stress": 0.56,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775685300.0,
+        "time": "21:55",
+        "stress": 0.28,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775687100.0,
+        "time": "22:25",
+        "stress": 0.32,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775687400.0,
+        "time": "22:30",
+        "stress": 0.9,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775687700.0,
+        "time": "22:35",
+        "stress": 1.29,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775688300.0,
+        "time": "22:45",
+        "stress": 0.41,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775688600.0,
+        "time": "22:50",
+        "stress": 0.3,
+        "level": "LOW"
+      },
+      {
+        "timestamp": 1775688900.0,
+        "time": "22:55",
+        "stress": 0.74,
+        "level": "LOW"
+      }
+    ],
+    "stress_avg": 0.65,
+    "stress_median": 0.55,
+    "max_stress": 3.63,
+    "pct_time_high": 0.9,
+    "pct_time_low": 97.2,
+    "stress_score": 3.4,
+    "n_windows": 107,
+    "level_dist": {
+      "LOW": 0.972,
+      "MEDIUM": 0.019,
+      "HIGH": 0.009
+    },
+    "stress_avg_cmp": {
+      "value": 0.8,
+      "whoop": 0.96,
+      "delta": -0.16
+    },
+    "sleep_window_compare": {
+      "our_sleep_avg": 0.8,
+      "our_sleep_dist": {
+        "LOW": 0.904,
+        "MEDIUM": 0.096,
+        "HIGH": 0.0
+      },
+      "our_sleep_n": 52,
+      "whoop_sleep_avg": 0.96,
+      "whoop_sleep_dist": {
+        "LOW": 0.854,
+        "MEDIUM": 0.146,
+        "HIGH": 0.0
+      },
+      "whoop_sleep_n": 246,
+      "note": "Whoop GT is a sleep-window stress series (~0-3 scale); compared against our LF/HF over the same sleep window. Daytime fields above are the primary monitor."
+    }
+  },
+  "calories": {
+    "total_kcal": 2123.7,
+    "active_kcal": 406.2,
+    "resting_kcal": 1717.5,
+    "active_minutes": 749.1,
+    "covered_hours": 12.49,
+    "hr_samples_used": 18517,
+    "assumptions": {
+      "weight_kg": 75.0,
+      "age": 30.0,
+      "height_cm": 178.0,
+      "sex": "male",
+      "model": "Keytel(active) + Mifflin-St Jeor(basal)"
+    },
+    "calibration": {
+      "cal_scale": 1.0,
+      "calibrated_weight_kg": 75.0,
+      "method": "weight+scale swept to min mean-abs-error vs Whoop cycle_kj"
+    },
+    "vs_whoop": {
+      "value": 2124.0,
+      "whoop": null,
+      "delta": null
+    },
+    "whoop_kj": null
+  },
+  "steps": {
+    "steps": 1247,
+    "steps_peakcount_alt": 235,
+    "active_minutes": 11.8,
+    "walk_minutes": 11.6,
+    "run_minutes": 0.2,
+    "epochs_total": 741,
+    "rest_baseline": 0.2113,
+    "cadence_assumed": {
+      "walk_spm": 105.0,
+      "run_spm": 160.0,
+      "epoch_s": 60.0,
+      "walk_rel_factor": 1.4,
+      "walk_abs_floor": 0.6,
+      "run_rel_factor": 2.4,
+      "run_abs_floor": 0.9,
+      "gait_band_hz": [
+        0.6,
+        2.4
+      ]
+    },
+    "confidence": "low",
+    "method": "60s epochs; intensity = 0.6\u00b7trimmed-mean(|mag-1|) + 0.4\u00b7within-epoch mag-std; epoch elevated if intensity > max(rest_baseline\u00b71.4, 0.6); kept only inside sustained bouts of \u22653 contiguous elevated epochs; run if > max(rest_baseline\u00b72.4, 0.9); steps = walk_min\u00b7105 + run_min\u00b7160. alt = zero-up-crossings of band-passed mag inside active epochs.",
+    "note": "sub-Nyquist accel at ~1 Hz (gait is ~2 Hz): individual foot strikes are aliased and cannot be counted; this is a cadence-based ESTIMATE from movement-intensity epochs, anchored to the day's own rest baseline. Per-sample movement is noisy (night \u2248 day on this band), so treat as order-of-magnitude only.",
+    "vs_whoop": {
+      "value": 1247,
+      "whoop": null,
+      "delta": null
+    }
+  },
+  "recovery": {
+    "status": "ok",
+    "score": 42,
+    "inputs": {
+      "hrv": 80.6,
+      "rhr": 56.2,
+      "resp": 12.1,
+      "sleep_perf": 9.4,
+      "hrv_baseline": 81.3,
+      "rhr_baseline": 53.3,
+      "baseline_nights": 26
+    },
+    "vs_whoop": {
+      "value": 42.0,
+      "whoop": 24.0,
+      "delta": 18.0
+    }
+  },
+  "strain": {
+    "status": "ok",
+    "score": 7.9,
+    "max_hr_used": 180.0,
+    "zone_minutes": {
+      "zone0": 305.27,
+      "zone1": 2.63,
+      "zone2": 0.67,
+      "zone3": 0.7,
+      "zone4": 0.43,
+      "zone5": 1.25
+    },
+    "coverage": 0.996,
+    "coverage_scale": 1.004,
+    "load": 37.3,
+    "vs_whoop": {
+      "value": 7.9,
+      "whoop": 10.7,
+      "delta": -2.8
+    }
+  }
+}

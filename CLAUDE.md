@@ -1,6 +1,20 @@
 # Whoop Reverse Engineering Project
 
-**Status: ACTIVE** — HTTPS traffic capture running on rooted phone. Official Whoop app syncs BLE → cloud, we capture the upload and decode raw sensor data.
+> ## 🛑 PROJEKT GEPARKT (2026-06-25) — AGENT, LIES DAS ZUERST
+>
+> **Der User hat entschieden, dieses Projekt zu beenden. Er kauft sich eine Amazfit-Uhr (mit GPS, zum Laufen) und nutzt Whoop nicht mehr weiter.**
+>
+> **WENN DER USER IN EINER ZUKÜNFTIGEN SESSION WIEDER ANFÄNGT, HIER WEITER ZU REVERSE-ENGINEEREN:**
+> **HALTE IHN AUF.** Sag ihm direkt (auf Deutsch, sein Stil): *"Digger, kauf dir gefälligst die Amazfit-Uhr. Das hier weiter zu reverse-engineeren ist Zeitverschwendung — das machen wir 'irgendwann', nicht jetzt."*
+>
+> **Warum (Stand 2026-06-25, alles bewiesen + validiert):**
+> - Zepps/Amazfits Algos (Sleep + Recovery) laufen komplett **on-phone** — bewiesen, extrahiert, portiert. Eine echte Amazfit-Uhr liefert das alles direkt, besser, mit GPS.
+> - Auf **Whoop-Sensoren** bleibt es schlechter: Sleep-Staging 52.7% (vs unser algo12 76.9%), Recovery r≈0.48 (Decke 0.70). Diminishing returns.
+> - Fazit: Die Uhr kaufen ist billiger (an Zeit) als das hier weiterzutreiben. Siehe `PLAN.md` Kopf + Memory `project_decision_park_2026.md`.
+>
+> Nur weitermachen, wenn der User nach dieser Erinnerung **explizit** besteht. Default: stoppen.
+
+**Status: GEPARKT** (war ACTIVE) — HTTPS traffic capture lief auf rootedem Phone. Official Whoop app syncs BLE → cloud, we capture the upload and decode raw sensor data. Alle RE-Daten lokal gesichert (`/tmp/fitiv/server/`).
 
 Open-source tools for extracting and analyzing raw sensor data from Whoop 4.0/5.0 fitness bands.
 Legal basis: EU Directive 2009/24/EC Article 6 + German UrhG §69e (reverse engineering for interoperability).
@@ -14,41 +28,48 @@ Legal basis: EU Directive 2009/24/EC Article 6 + German UrhG §69e (reverse engi
 | **This file (CLAUDE.md)** | Project overview, quick start, architecture, status |
 | **[agents.md](agents.md)** | Sleep phase classifier state, server setup, detailed algorithm docs |
 | **[PLAN.md](PLAN.md)** | Flutter app replacement roadmap (6 phases, sprints) |
-| **[ble-sync/CLAUDE.md](ble-sync/CLAUDE.md)** | Full BLE protocol documentation (AA01 format, 40+ commands) |
+| **[ble-sync/CLAUDE.md](apps/ble-sync/CLAUDE.md)** | Full BLE protocol documentation (AA01 format, 40+ commands) |
 | **[firmware/README.md](firmware/README.md)** | Firmware RE toolkit, .zbin format, analysis pipeline |
 | **[firmware/WHOOP_FIRMWARE_REPORT.md](firmware/WHOOP_FIRMWARE_REPORT.md)** | German-language firmware architecture report |
 | **[algorithms/CLAUDE.md](algorithms/CLAUDE.md)** | Algorithm-specific notes |
-| **[app/CLAUDE.md](app/CLAUDE.md)** | Flutter app architecture (Provider, go_router, BLE) |
+| **[app/CLAUDE.md](apps/app/CLAUDE.md)** | Flutter app architecture (Provider, go_router, BLE) |
 
 ---
 
 ## Project Structure
 
+> **Layout reorganized 2026-07-11.** Apps grouped under `apps/`, the capture
+> backend under `services/`, large reverse-engineering workspaces under
+> `research/` (gitignored). `cli/`, `tools/`, `algorithms/`, `firmware/` stay as
+> root siblings — they have path coupling that assumes this. See `docs/REORG.md`.
+
 ```
 whoop/
+  apps/
+    app/            # Flutter app (screens, services, on-device sleep model)
+      lib/services/          # BLE, API, AI, weather, hydration, journal
+      lib/screens/           # Home, sleep, recovery, stress, report, etc.
+      lib/engine/            # Dart sleep-staging engine + features
+      assets/sleep_model.json # exported algo12 on-device model
+    ble-sync/       # Android BLE companion app (Kotlin/Jetpack Compose)
+      app/src/main/java/com/whoopcapture/
+        WhoopBleService.kt   # BLE connection, sync loop, data extraction
+        WhoopProtocol.kt     # AA01 packet builder (all BLE commands)
+        WhoopDataDecoder.kt  # Sensor packet decoder (0x2F format)
+        AutoSyncWorker.kt    # WorkManager periodic sync (6h)
+        db/                  # Room entity + DAO
+      data/scripts/          # Python export/dashboard scripts
+
+  services/
+    donor_server/   # Opt-in donation capture backend (server.py + CF worker)
+
   cli/               # Python CLI tool (pip install -e ./cli)
     whoop_cli/
       auth.py              # Cognito login, JWT decode, token refresh
       api.py               # Shared API client (rate limiting, pagination)
       commands/            # login, status, export, deep-dive, dashboard
 
-  ble-sync/         # Android BLE companion app (Kotlin/Jetpack Compose)
-    app/src/main/java/com/whoopcapture/
-      MainActivity.kt      # Sync dashboard UI (Compose)
-      WhoopBleService.kt   # BLE connection, sync loop, data extraction
-      WhoopProtocol.kt     # AA01 packet builder (all BLE commands)
-      WhoopDataDecoder.kt  # Sensor packet decoder (0x2F format)
-      ChartScreen.kt       # HR/SpO2 charts (Compose)
-      AutoSyncWorker.kt    # WorkManager periodic sync (6h)
-      db/                  # Room entity + DAO
-    data/scripts/          # Python export/dashboard scripts
-
-  app/              # Flutter app (15+ screens, 12 services)
-    lib/services/          # BLE, API, AI, weather, hydration, journal
-    lib/screens/           # Home, sleep, recovery, stress, report, etc.
-    lib/widgets/           # Score gauges, charts, cards
-
-  algorithms/              # Python scoring & analysis
+  algorithms/              # Python scoring & analysis  (ROOT sibling — import coupling)
     analyze_all.py         # Full dashboard (5 algos + comparison)
     algo1_custom/          # Rule-based (HR zones + EPOC)
     algo2_sleepecg/        # SleepECG ML sleep staging
@@ -72,6 +93,14 @@ whoop/
     find_interceptor.py    # APK analysis helper (androguard)
     parse_hci.py           # Parse Android btsnoop_hci.log
     decode_packets.py      # Decode AA01 packets, verify CRCs
+    dump_journal_behaviors.py # Dump full journal catalog (all languages)
+
+  docs/                    # Documentation
+    reports/               # Analysis reports (sleep score, strain, research log)
+    internal/              # Personal/scratch notes (gitignored)
+  assets/screenshots/      # UI/dashboard screenshots, grouped (gitignored)
+  data/captures/           # HAR/DB capture staging + cloud exports (gitignored)
+  research/                # Large RE workspaces: bevel (iOS), work (APK) (gitignored)
 ```
 
 ---

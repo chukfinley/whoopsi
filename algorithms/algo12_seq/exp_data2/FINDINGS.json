@@ -1,0 +1,39 @@
+{
+  "avenue": "recover_more_training_nights_by_loosening_coverage_gate",
+  "verdict": "DEAD END — no recoverable nights exist. Premise (21 borderline nights with partial coverage) is false.",
+  "kept_nights_v2": 78,
+  "kept_windows_v2": 38450,
+  "new_nights": 78,
+  "new_windows": 38450,
+  "delta_nights": 0,
+  "gate_breakdown": {
+    "G1_no_gt": 400,
+    "KEPT": 78,
+    "G3_lt30rows": 16,
+    "G4_lt50win": 3,
+    "G2_dup": 2
+  },
+  "gates_in_build_training_data": {
+    "G1": "second_gt is None or len(second_gt) < 600  (GT coverage >=600 labeled seconds)",
+    "G2": "(start_ts,end_ts) already seen  (dedup of identical sleep windows)",
+    "G3": "len(sleep_df) < 30  (>=30 sensor rows INSIDE [start_ts,end_ts])",
+    "G4": "n_windows_this_night < 50  (>=50 windows that got a GT label survive)"
+  },
+  "why_rejected_nights_are_unrecoverable": {
+    "G3_lt30rows_16_nights": "0 or 1 sensor rows inside the GT sleep window. Three sub-cases verified: (a) strap not worn at all near that time (near +/-12h = 0..2 rows): 2026-01-09, 2026-12-18, 2026-01-22; (b) GT window is mid-day (e.g. 2026-03-22 window 06:49-14:08, 2026-03-23 06:04-17:25) so the real overnight data sits ~11h away and never overlaps the window. These are degenerate deep_dive 'last_night' entries pointing at naps/no-sleep days, not recoverable nights.",
+    "G4_lt50win_3_nights": "2026-02-16 (3 win), 2026-03-15 (10 win), 2026-03-16 (10 win). All have 9.5h DAYTIME windows (e.g. 07:58-17:26) with 0.5-1.8% sensor coverage = 23 labelable windows total. Recovering them injects daytime non-sleep windows with near-empty sensor data -> degrades label quality, exactly what was forbidden.",
+    "G2_dup_2_nights": "2026-03-25, 2026-05-22 — identical (start_ts,end_ts) to an already-kept night. True duplicates, correctly dropped."
+  },
+  "total_recoverable_windows": 23,
+  "total_recoverable_windows_note": "23 daytime windows across 3 degenerate nights vs 38450 kept. Net-negative; cannot affect the same-78 test metric since they'd only be in training and are mislabeled daytime data.",
+  "v2_baseline_same78_nested_cv": {
+    "awake": 73.0, "light": 73.2, "deep": 84.0, "rem": 73.0,
+    "overall": 75.5, "min_recall": 73.0
+  },
+  "new_same78": "UNCHANGED — no retrain performed because there is no additional valid sleep data to add. Retraining on +23 daytime windows would only pollute training and cannot change the held-out 78-night recalls.",
+  "dataset_more_npz": "NOT CREATED — would be byte-identical to dataset_aug.npz (same 78 nights). Creating it would be misleading.",
+  "repro": [
+    "OMP_NUM_THREADS=4 python3 algo12_seq/exp_data2/diagnose_gates.py   # -> gate_diag.json",
+    "OMP_NUM_THREADS=4 python3 algo12_seq/exp_data2/check_overlap.py    # window vs sensor overlap"
+  ]
+}

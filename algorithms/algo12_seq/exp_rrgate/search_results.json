@@ -1,0 +1,10 @@
+{
+  "v2_baseline": {
+    "awake": 74.1,
+    "light": 73.5,
+    "deep": 82.8,
+    "rem": 73.4,
+    "overall": 75.49,
+    "min_recall": 73.4
+  }
+}

@@ -76,8 +76,8 @@ def extract_whoop_phases(date_str, whoop_official):
 
     # Search multiple locations for deep dive data
     candidates = [
-        Path(__file__).resolve().parent.parent / "ble-sync" / "data" / "backup" / "api" / "deep_dive" / date_str / "sleep_lastnight.json",
-        Path(__file__).resolve().parent.parent / "ble-sync" / "data" / "whoop_backup" / "deep_dive" / f"{date_str}.json",
+        Path(__file__).resolve().parent.parent / "apps" / "ble-sync" / "data" / "backup" / "api" / "deep_dive" / date_str / "sleep_lastnight.json",
+        Path(__file__).resolve().parent.parent / "apps" / "ble-sync" / "data" / "whoop_backup" / "deep_dive" / f"{date_str}.json",
         Path(__file__).resolve().parent.parent / "whoop_backup" / "deep_dive" / f"{date_str}.json",
     ]
     text = None

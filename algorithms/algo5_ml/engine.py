@@ -85,6 +85,89 @@ def viterbi_decode(log_probs, log_trans, log_init):
     return path
 
 
+def apply_post_processing(phases, timestamps):
+    """Apply physiological constraints after Viterbi decoding.
+
+    phases: list of int (0=awake, 1=light, 2=deep, 3=rem)
+    timestamps: list of int (unix timestamps for each window)
+    Returns: modified phases list
+    """
+    if not phases or len(phases) < 3:
+        return phases
+
+    phases = list(phases)  # copy
+    sleep_start = timestamps[0] if timestamps else 0
+
+    # Rule 1: No REM in first 50 minutes
+    for i, (p, t) in enumerate(zip(phases, timestamps)):
+        if p == 3 and (t - sleep_start) < 3000:  # 50 min = 3000s
+            phases[i] = 1  # light
+
+    # Rule 2: Minimum segment duration for ALL stages (not just deep)
+    # Isolated short segments get absorbed into surrounding stage
+    # Map: 0=awake, 1=light, 2=deep, 3=rem
+    for stage, min_w in [(2, 5), (3, 4), (0, 3)]:  # deep, rem, awake
+        i = 0
+        while i < len(phases):
+            if phases[i] == stage:
+                j = i
+                while j < len(phases) and phases[j] == stage:
+                    j += 1
+                seg_len = j - i
+                if seg_len < min_w:
+                    # Replace with most common neighbor
+                    before = phases[i-1] if i > 0 else 1  # default light
+                    after = phases[j] if j < len(phases) else 1
+                    replacement = before if before == after else 1  # light as fallback
+                    for k in range(i, j):
+                        phases[k] = replacement
+                i = j
+            else:
+                i += 1
+
+    # Rule 3: First REM can only appear after at least some deep sleep has occurred
+    # (typically after 60-90 min of sleep)
+    first_deep_end = None
+    for i, p in enumerate(phases):
+        if p == 2:  # deep
+            first_deep_end = i
+            break
+
+    if first_deep_end is not None:
+        # No REM before the first deep episode ends
+        for i in range(first_deep_end):
+            if phases[i] == 3:  # rem
+                phases[i] = 1  # convert to light
+
+    # Rule 4: Merge sandwiched segments (A-B-A → A-A-A when B is short)
+    changed = True
+    while changed:
+        changed = False
+        i = 1
+        while i < len(phases) - 1:
+            if phases[i] != phases[i-1] and phases[i] != phases[i+1] and phases[i-1] == phases[i+1]:
+                # Find segment length
+                j = i
+                while j < len(phases) and phases[j] == phases[i]:
+                    j += 1
+                if (j - i) <= 3:  # short sandwich (<=6 min)
+                    for k in range(i, j):
+                        phases[k] = phases[i-1]
+                    changed = True
+                    i = j
+                else:
+                    i += 1
+            else:
+                i += 1
+
+    # Rule 5: Awake gap bridging (2 awake segments separated by 1 non-awake → merge)
+    for i in range(1, len(phases) - 1):
+        if phases[i] != 0 and phases[i-1] == 0 and phases[i+1] == 0:
+            phases[i] = 0  # bridge the gap
+
+    return phases
+
+
 def _smooth_predictions(predictions, kernel_size=3):
     """Apply median filter to remove impossible sleep stage transitions."""
     if len(predictions) < kernel_size:
@@ -172,8 +255,10 @@ class MLScoringEngine(BaseAlgorithm):
         self.max_hr = max_hr
         self.phase_model = None
         self.score_models = {}
+        self.score_models_v2 = {}
         self._is_trained = False
         self.score_feature_names = []
+        self.score_feature_names_v2 = []
         self.log_trans = None  # Learned transition matrix (log)
         self.log_init = None  # Learned initial probs (log)
 
@@ -210,6 +295,18 @@ class MLScoringEngine(BaseAlgorithm):
                 for i in range(len(night_labels) - 1):
                     counts[night_labels[i], night_labels[i + 1]] += 1
             trans = counts / counts.sum(axis=1, keepdims=True)
+
+            # Boost self-transitions to enforce longer segments
+            for ii in range(K):
+                boost = 1.5
+                trans[ii, ii] = min(0.95, trans[ii, ii] * boost)
+                off_diag_sum = trans[ii].sum() - trans[ii, ii]
+                if off_diag_sum > 0:
+                    scale = (1.0 - trans[ii, ii]) / off_diag_sum
+                    for jj in range(K):
+                        if jj != ii:
+                            trans[ii, jj] *= scale
+
             self.log_trans = np.log(np.clip(trans, 1e-10, 1.0))
 
             # Initial state probs
@@ -323,6 +420,26 @@ class MLScoringEngine(BaseAlgorithm):
             if feat_indices:
                 X_all = np.array(all_vecs)
                 proba = self.phase_model.predict_proba(X_all)
+
+                # Context blending: smooth probabilities with recent predictions.
+                # Creates autoregressive context — if last windows were "deep",
+                # boost "deep" probability for current window too.
+                alpha_ctx = 0.3
+                lookback = 3
+                for i in range(1, len(proba)):
+                    prev_avg = np.zeros(proba.shape[1])
+                    count = 0
+                    for offset in range(1, lookback + 1):
+                        if i >= offset:
+                            prev_avg += proba[i - offset]
+                            count += 1
+                    if count > 0:
+                        prev_avg /= count
+                        proba[i] = (1 - alpha_ctx) * proba[i] + alpha_ctx * prev_avg
+                # Re-normalize
+                row_sums = proba.sum(axis=1, keepdims=True)
+                proba = proba / np.maximum(row_sums, 1e-10)
+
                 log_probs = np.log(np.clip(proba, 1e-10, 1.0))
                 viterbi_path = viterbi_decode(log_probs, self.log_trans, self.log_init)
 
@@ -467,7 +584,38 @@ class MLScoringEngine(BaseAlgorithm):
             self.score_models[target_name] = pipeline
 
     def _predict_daily_scores(self, sensor_df, day):
-        """Predict recovery, sleep, strain from daily features."""
+        """Predict recovery, sleep, strain from daily features.
+
+        If v2 score models are loaded (score_models_v2), use them with the v2
+        feature pipeline (detected sleep window, confirmed-deep RHR/HRV,
+        HR-zone integrals). Otherwise fall back to legacy v1 features.
+        """
+        # ---- V2 PATH ----
+        if getattr(self, "score_models_v2", None):
+            try:
+                from algo5_ml.features_v2 import compute_daily_features_v2
+                from algo5_ml.sleep_gate import SleepGate
+
+                if not hasattr(self, "_v2_gate"):
+                    self._v2_gate = SleepGate().load()
+
+                feats = compute_daily_features_v2(
+                    sensor_df, day, gate=self._v2_gate, phase_engine=self,
+                )
+                vec = [float(feats.get(n, 0.0)) for n in self.score_feature_names_v2]
+                X = np.array([vec])
+                X = np.nan_to_num(X, nan=0.0)
+
+                rec = float(self.score_models_v2["recovery"].predict(X)[0]) if "recovery" in self.score_models_v2 else None
+                slp = float(self.score_models_v2["sleep"].predict(X)[0]) if "sleep" in self.score_models_v2 else None
+                strn = float(self.score_models_v2["strain"].predict(X)[0]) if "strain" in self.score_models_v2 else None
+                return rec, slp, strn
+            except Exception as e:
+                # fall through to v1 on any v2 failure (e.g. day with no sleep)
+                import logging
+                logging.debug(f"v2 score prediction failed for {day}: {e}; falling back to v1")
+
+        # ---- V1 FALLBACK ----
         if not self.score_models:
             return None, None, None
 
@@ -533,6 +681,18 @@ class MLScoringEngine(BaseAlgorithm):
         names_path = path / "score_feature_names.joblib"
         if names_path.exists():
             self.score_feature_names = joblib.load(names_path)
+
+        # --- V2 score models (preferred if present) ---
+        self.score_models_v2 = {}
+        for name in ("recovery", "sleep", "strain"):
+            p = path / f"score_{name}_v2.joblib"
+            if p.exists():
+                self.score_models_v2[name] = joblib.load(p)
+        v2_names = path / "score_feature_names_v2.joblib"
+        if v2_names.exists():
+            self.score_feature_names_v2 = joblib.load(v2_names)
+        else:
+            self.score_feature_names_v2 = []
 
     def _get_sleep_window(self, df, day):
         """Get sleep window: 20:00 prev day to 12:00 current day."""

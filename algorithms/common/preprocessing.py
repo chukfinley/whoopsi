@@ -24,14 +24,89 @@ def compute_rhr(df: pd.DataFrame, window_sec: int = 300) -> float:
     return best if best < 999 else 60.0
 
 
-def compute_hrv_rmssd(df: pd.DataFrame, method: str = "sws") -> float:
+def rmssd_zepp(rr, ts=None, max_gap_sec: int = 12) -> float:
+    """RMSSD (ms) with the Zepp/Huami artifact filter — the validated
+    deep-locked recipe (see algo_zepp_recovery/rmssd_m3_combined.py).
+
+    1. physiological window: keep RR in [0.75, 1.5] x mean(RR)
+    2. ectopic rejection: drop |RR - mean| > 3 SD
+    3. RMSSD over successive differences.  If `ts` (unix seconds, same length
+       as `rr`) is given, successive differences are only computed between
+       temporally adjacent KEPT beats (gap <= max_gap_sec); this prevents the
+       gaps between deep-sleep episodes from inflating RMSSD.
+
+    This matches how Whoop / Zepp sample HRV during slow-wave sleep.  Feed it
+    ONLY the deep-sleep RR beats (deep-locked) to get the ~85-91 ms scale that
+    matches Whoop's reported HRV — no post-hoc scalar required.
+    """
+    rr = np.asarray([x for x in rr if x is not None], dtype=float)
+    if ts is not None:
+        ts = np.asarray(ts, dtype=np.int64)
+        m0 = (rr > 200) & (rr < 2500)
+        rr, ts = rr[m0], ts[m0]
+    else:
+        rr = rr[(rr > 200) & (rr < 2500)]
+    if rr.size < 6:
+        return 0.0
+
+    mean_rr = rr.mean()
+    lo, hi = 0.75 * mean_rr, 1.5 * mean_rr
+    keep = (rr >= lo) & (rr < hi)
+    if keep.sum() >= 5:
+        sub = rr[keep]
+        mm, sd = sub.mean(), sub.std()
+        if sd > 0:
+            keep &= np.abs(rr - mm) <= 3.0 * sd
+    if keep.sum() < 5:
+        return 0.0
+
+    if ts is None:
+        diffs = np.diff(rr[keep])
+        return float(np.sqrt(np.mean(diffs ** 2))) if diffs.size else 0.0
+
+    # segment-aware: pool squared diffs only between adjacent kept beats
+    sq, last_t, last_v = [], None, None
+    for t, v, k in zip(ts, rr, keep):
+        if not k:
+            last_t = last_v = None
+            continue
+        if last_v is not None and (t - last_t) <= max_gap_sec:
+            sq.append((v - last_v) ** 2)
+        last_t, last_v = t, v
+    return float(np.sqrt(np.mean(sq))) if len(sq) >= 5 else 0.0
+
+
+def compute_hrv_rmssd(df: pd.DataFrame, method: str = "sws",
+                      deep_mask=None) -> float:
     """Compute RMSSD from RR intervals.
 
     method='sws': Whoop-style — find the 5-min window with lowest mean HR during sleep,
                   compute RMSSD only from that window. This matches Whoop's approach of
                   measuring HRV during slow-wave sleep (SWS).
     method='all': Compute RMSSD from all valid RR intervals (naive, gives inflated values).
+    method='deep_locked': VALIDATED recipe — restrict to slow-wave-sleep rows
+                  (via `deep_mask`, a boolean array/Series aligned to df, or a
+                  boolean column named 'is_deep'), then apply the Zepp artifact
+                  filter (rmssd_zepp).  Gives the ~85-91 ms scale matching Whoop
+                  HRV (r~0.70 vs Whoop) with NO calibration scalar.  Uses
+                  df['timestamp'] for segment-aware differencing when present.
     """
+    if method == "deep_locked":
+        sub = df
+        if deep_mask is not None:
+            sub = df[np.asarray(deep_mask, dtype=bool)]
+        elif "is_deep" in df.columns:
+            sub = df[df["is_deep"].astype(bool)]
+        # gather RR from whatever columns exist (rr1_ms..rr3_ms)
+        rr_cols = [c for c in ("rr1_ms", "rr2_ms", "rr3_ms") if c in sub.columns]
+        if not rr_cols:
+            return 0.0
+        if "timestamp" in sub.columns and len(rr_cols) == 1:
+            s = sub[["timestamp", rr_cols[0]]].dropna()
+            return rmssd_zepp(s[rr_cols[0]].values, s["timestamp"].values)
+        rr = pd.concat([sub[c] for c in rr_cols]).dropna().values
+        return rmssd_zepp(rr)
+
     rr = df["rr1_ms"].dropna().values
     rr = rr[(rr > 200) & (rr < 2500)]
     if len(rr) < 10:

@@ -1,0 +1,116 @@
+{
+  "target": "sleep_score",
+  "n": 200,
+  "features": [
+    "hours_vs_needed",
+    "consistency",
+    "efficiency",
+    "stress_pct"
+  ],
+  "top": [
+    {
+      "complexity": 20,
+      "loss": 3.3303711,
+      "mae": 3.33,
+      "equation": "(-6.3975234 * ((-0.408493 * sqrt(stress_pct + ((consistency + stress_pct) - log(0.4976853)))) - sqrt(hours_vs_needed))) - (stress_pct - -0.408493)"
+    },
+    {
+      "complexity": 15,
+      "loss": 3.332553,
+      "mae": 3.333,
+      "equation": "(-6.3975234 * ((-0.408493 * sqrt((stress_pct + consistency) + stress_pct)) - sqrt(hours_vs_needed))) - stress_pct"
+    },
+    {
+      "complexity": 13,
+      "loss": 3.3413231,
+      "mae": 3.341,
+      "equation": "(-6.3975234 * ((-0.408493 * sqrt(consistency + stress_pct)) - sqrt(hours_vs_needed))) - stress_pct"
+    },
+    {
+      "complexity": 12,
+      "loss": 3.366188,
+      "mae": 3.366,
+      "equation": "(((stress_pct + consistency) / 4.861045) - (sqrt(hours_vs_needed) * -7.221121)) - stress_pct"
+    },
+    {
+      "complexity": 11,
+      "loss": 3.4005163,
+      "mae": 3.401,
+      "equation": "(((sqrt(consistency) * -0.36695516) - sqrt(hours_vs_needed)) * -6.5630584) - stress_pct"
+    }
+  ],
+  "all": [
+    {
+      "complexity": 20,
+      "loss": 3.3303711,
+      "mae": 3.33,
+      "equation": "(-6.3975234 * ((-0.408493 * sqrt(stress_pct + ((consistency + stress_pct) - log(0.4976853)))) - sqrt(hours_vs_needed))) - (stress_pct - -0.408493)"
+    },
+    {
+      "complexity": 15,
+      "loss": 3.332553,
+      "mae": 3.333,
+      "equation": "(-6.3975234 * ((-0.408493 * sqrt((stress_pct + consistency) + stress_pct)) - sqrt(hours_vs_needed))) - stress_pct"
+    },
+    {
+      "complexity": 13,
+      "loss": 3.3413231,
+      "mae": 3.341,
+      "equation": "(-6.3975234 * ((-0.408493 * sqrt(consistency + stress_pct)) - sqrt(hours_vs_needed))) - stress_pct"
+    },
+    {
+      "complexity": 12,
+      "loss": 3.366188,
+      "mae": 3.366,
+      "equation": "(((stress_pct + consistency) / 4.861045) - (sqrt(hours_vs_needed) * -7.221121)) - stress_pct"
+    },
+    {
+      "complexity": 11,
+      "loss": 3.4005163,
+      "mae": 3.401,
+      "equation": "(((sqrt(consistency) * -0.36695516) - sqrt(hours_vs_needed)) * -6.5630584) - stress_pct"
+    },
+    {
+      "complexity": 10,
+      "loss": 3.4241483,
+      "mae": 3.424,
+      "equation": "(consistency / 4.861045) - ((sqrt(hours_vs_needed) * -7.221121) + stress_pct)"
+    },
+    {
+      "complexity": 8,
+      "loss": 3.789528,
+      "mae": 3.79,
+      "equation": "(consistency / 4.9339886) - (sqrt(hours_vs_needed) * -7.1646385)"
+    },
+    {
+      "complexity": 6,
+      "loss": 4.002212,
+      "mae": 4.002,
+      "equation": "sqrt(hours_vs_needed + consistency) * 6.5985465"
+    },
+    {
+      "complexity": 5,
+      "loss": 4.7863984,
+      "mae": 4.786,
+      "equation": "(efficiency + hours_vs_needed) * 0.43233955"
+    },
+    {
+      "complexity": 4,
+      "loss": 4.7913365,
+      "mae": 4.791,
+      "equation": "sqrt(hours_vs_needed) * 8.300001"
+    },
+    {
+      "complexity": 3,
+      "loss": 7.04505,
+      "mae": 7.045,
+      "equation": "79.00083 - stress_pct"
+    },
+    {
+      "complexity": 1,
+      "loss": 7.515093,
+      "mae": 7.515,
+      "equation": "78.99532"
+    }
+  ]
+}

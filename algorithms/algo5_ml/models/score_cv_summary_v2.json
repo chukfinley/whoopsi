@@ -1,0 +1,102 @@
+{
+  "winners": {
+    "recovery": "xgb",
+    "sleep": "gbr",
+    "strain": "gbr"
+  },
+  "n_samples": 96,
+  "n_features": 53,
+  "feature_cols": [
+    "sleep_consistency",
+    "sleep_window_min",
+    "sleep_onset_hour",
+    "sleep_wake_hour",
+    "rhr_deep",
+    "rhr_sleep_p5",
+    "rhr_sleep_p10",
+    "hrv_rmssd_deep",
+    "hrv_sdnn_deep",
+    "pnn50_deep",
+    "resp_rate",
+    "sleep_hr_mean",
+    "sleep_hr_std",
+    "sleep_movement_mean",
+    "sleep_movement_p90",
+    "spo2_sleep_mean",
+    "spo2_sleep_min",
+    "skin_temp_mean",
+    "skin_temp_std",
+    "det_sleep_min",
+    "det_total_min",
+    "det_efficiency",
+    "det_deep_pct",
+    "det_light_pct",
+    "det_rem_pct",
+    "det_awake_pct",
+    "det_deep_min",
+    "det_rem_min",
+    "det_light_min",
+    "det_awake_min",
+    "z1_min",
+    "z2_min",
+    "z3_min",
+    "z4_min",
+    "z5_min",
+    "hr_reserve_int",
+    "epoc_proxy",
+    "trimp_proxy",
+    "hr_p99",
+    "hr_p95",
+    "hr_p50",
+    "hr_mean_day",
+    "hr_std_day",
+    "movement_mean_day",
+    "movement_p90_day",
+    "n_active_min",
+    "movement_int",
+    "movement_int_active",
+    "steps_proxy",
+    "burst_count",
+    "sustained_active_frac",
+    "sleep_perf_pct",
+    "rmssd_vs_rhr"
+  ],
+  "cv": {
+    "recovery": {
+      "winner": "xgb",
+      "mae": 14.0871018409729,
+      "fold_mae": [
+        14.88415002822876,
+        17.991888284683228,
+        16.033244848251343,
+        13.624346256256104,
+        7.901879787445068
+      ],
+      "mean_bias": 0.6352018356323242
+    },
+    "sleep": {
+      "winner": "gbr",
+      "mae": 7.568306947615946,
+      "fold_mae": [
+        5.578739001945259,
+        8.838690971311543,
+        6.770794120405663,
+        6.991362243463197,
+        9.661948400954067
+      ],
+      "mean_bias": -1.05050552017886
+    },
+    "strain": {
+      "winner": "gbr",
+      "mae": 3.699275729430507,
+      "fold_mae": [
+        3.7882451321859723,
+        3.517202540883783,
+        3.8451203215709118,
+        3.2724368175835625,
+        4.073373834928306
+      ],
+      "mean_bias": 1.0113641677971106
+    }
+  }
+}

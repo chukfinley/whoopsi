@@ -40,15 +40,16 @@ from algo7_mihealth.engine import MiHealthEngine
 from algo8_yasa.engine import YasaEngine
 from algo9_neurokit.engine import NeuroKitEngine
 from algo10_sleepecg_full.engine import SleepECGFullEngine
+from algo_noop.engine import NoopEngine
 
 BERLIN = timedelta(hours=1)
-DEEP_DIVE_DIR = (
-    Path(__file__).resolve().parent.parent
-    / "whoop-companion"
-    / "data"
-    / "whoop_backup"
-    / "deep_dive"
-)
+_ROOT = Path(__file__).resolve().parent.parent
+_DEEP_DIVE_CANDIDATES = [
+    _ROOT / "whoop_backup" / "deep_dive",
+    _ROOT / "whoop-companion" / "data" / "whoop_backup" / "deep_dive",
+    _ROOT / "apps" / "ble-sync" / "data" / "whoop_backup" / "deep_dive",
+]
+DEEP_DIVE_DIR = next((d for d in _DEEP_DIVE_CANDIDATES if d.exists()), _DEEP_DIVE_CANDIDATES[0])
 
 
 def extract_whoop_sleep_stages(date_str):
@@ -441,7 +442,7 @@ def get_sleep_window(df, day):
 
 def analyze_day(
     df, day, hrv_base, rhr_base, a5_engine=None, a6_engine=None, a7_engine=None,
-    a8_engine=None, a9_engine=None, a10_engine=None,
+    a8_engine=None, a9_engine=None, a10_engine=None, noop_engine=None,
 ):
     """Analyze one day with all algorithms."""
     day_df = df[df["date"] == day]
@@ -780,6 +781,32 @@ def analyze_day(
         except Exception as e:
             print(f"    algo10 failed: {e}")
 
+    # Algo NOOP: the NOOP app's own engine (Charge/Rest/Effort), faithful port
+    # of the Flutter/Kotlin analytics. Rolling EWMA baselines live on the
+    # passed-in engine instance and update per-day (days processed in order).
+    noop_algo = {
+        "name": "NOOP app",
+        "id": "algo_noop",
+        "recovery": 58,
+        "sleep_score": 0,
+        "strain": 0,
+        "sleep": {
+            "total_min": 0, "sleep_min": 0, "efficiency": 0,
+            "deep_pct": 0, "light_pct": 0, "rem_pct": 0, "awake_pct": 0,
+            "deep_min": 0, "light_min": 0, "rem_min": 0, "awake_min": 0,
+        },
+        "phases": [],
+    }
+    if noop_engine is not None:
+        try:
+            # The NOOP pipeline self-detects the sleep window inside the calendar
+            # day's samples (like the app's DailyPipeline), so it is fed day_df.
+            res = noop_engine.analyze_day(day_df)
+            if res is not None:
+                noop_algo = res
+        except Exception as e:
+            print(f"    algo_noop failed: {e}")
+
     # HR timeseries (30s resolution for chart)
     ts_chart = []
     for i in range(0, len(day_df), 30):
@@ -843,6 +870,7 @@ def analyze_day(
             a8_algo,
             a9_algo,
             a10_algo,
+            noop_algo,
         ],
         "timeseries": ts_chart,
     }
@@ -916,7 +944,7 @@ def main():
     try:
         from algo5_ml.features import build_training_data
 
-        X, y, night_ids, night_dates = build_training_data(df)
+        X, y, night_ids, night_dates, _timestamps = build_training_data(df)
         if len(X) > 0:
             a5_engine.train_phase_model(X, y, night_ids=night_ids)
             a5_engine.train_score_models(df, gt_df)
@@ -938,20 +966,18 @@ def main():
     a7_engine = MiHealthEngine()
     print("  algo7: ready (no training needed — rule-based phone sleep trace)")
 
-    # Initialize algo8 (YASA Spectral)
-    print("\nInitializing algo8 (YASA Spectral HRV analysis)...")
-    a8_engine = YasaEngine()
-    print("  algo8: ready (YASA-inspired spectral HRV sleep staging)")
+    # Skip slow comparison algorithms (YASA/NeuroKit/SleepECG) — focus on our ML
+    a8_engine = None
+    a9_engine = None
+    a10_engine = None
+    print("\n  Skipping algo8/9/10 (YASA, NeuroKit, SleepECG) — not our algorithms")
 
-    # Initialize algo9 (NeuroKit2)
-    print("\nInitializing algo9 (NeuroKit2 advanced HRV)...")
-    a9_engine = NeuroKitEngine()
-    print("  algo9: ready (NeuroKit2 nonlinear HRV features)")
-
-    # Initialize algo10 (Full SleepECG)
-    print("\nInitializing algo10 (Full SleepECG pipeline)...")
-    a10_engine = SleepECGFullEngine()
-    print("  algo10: ready (SleepECG ML + HR-based NREM split + cycle detection)")
+    # Initialize NOOP engine (faithful port of the app's scoring). Its per-metric
+    # EWMA baselines roll across days, so it must persist across the day loop and
+    # see days oldest -> newest (which `days` already is).
+    print("\nInitializing algo_noop (NOOP app engine — ported Flutter/Kotlin)...")
+    noop_engine = NoopEngine(age=30)
+    print("  algo_noop: ready (rolling EWMA baselines thread across the day loop)")
 
     # Analyze each day
     day_results = []
@@ -968,6 +994,7 @@ def main():
             a8_engine=a8_engine,
             a9_engine=a9_engine,
             a10_engine=a10_engine,
+            noop_engine=noop_engine,
         )
         if result:
             # Add ground truth
@@ -1207,8 +1234,8 @@ function render(idx){{
   const a8=d.algos.find(a=>a.id==='algo8');
   const a9=d.algos.find(a=>a.id==='algo9');
   const a10=d.algos.find(a=>a.id==='algo10');
-  // Primary algo = YASA Spectral
-  const primary=a8||a5;
+  // Primary algo = ML Feature-Based (algo5_ml)
+  const primary=a5||a8;
   const others=d.algos.filter(a=>a!==primary);
   const w=d.whoop||{{}};
   const wRec=parseFloat(w.recovery)||0;
@@ -1242,7 +1269,7 @@ function render(idx){{
         ${{ring(wRec,recCol(wRec))}}
       </div>
       <div class="ring-card" style="border-color:#06b6d422">
-        <div class="label" style="color:#06b6d4">YASA Spectral (Ours)</div>
+        <div class="label" style="color:#06b6d4">ML Sleep Classifier (Ours)</div>
         ${{ring(pRec,recCol(pRec))}}
       </div>
     </div>
@@ -1251,7 +1278,7 @@ function render(idx){{
   // === 2. Score Comparison Row ===
   const phrv=primary.hrv||d.physio.hrv_rmssd;
   const prhr=primary.rhr||d.physio.rhr;
-  h+=`<details class="other-algos" open><summary>Scores — Whoop vs YASA</summary><div class="inner"><div class="card">
+  h+=`<details class="other-algos" open><summary>Scores — Whoop vs Ours</summary><div class="inner"><div class="card">
     <div class="score-grid">
       <div class="score-cell">
         <div class="lbl">Recovery</div>
@@ -1289,8 +1316,8 @@ function render(idx){{
     </div>
   </div></div></details>`;
 
-  // === 3. Sleep Stages Bars — Whoop vs YASA (always open) ===
-  h+=`<details class="other-algos" open><summary>Sleep Stages — Whoop vs YASA</summary><div class="inner"><div class="card"><div class="sleep-compare">`;
+  // === 3. Sleep Stages Bars — Whoop vs Ours (always open) ===
+  h+=`<details class="other-algos" open><summary>Sleep Stages — Whoop vs Ours</summary><div class="inner"><div class="card"><div class="sleep-compare">`;
 
   // Whoop side
   if(ss.deep_time){{
@@ -1299,10 +1326,10 @@ function render(idx){{
     h+=`<div class="sleep-col"><div class="src" style="color:var(--green)">Whoop Official</div><div style="color:var(--dim);font-size:11px;padding:8px 0">No sleep stage data</div></div>`;
   }}
 
-  // YASA side
+  // Our ML side
   if(primary.sleep&&primary.sleep.total_min>0){{
     const ps=primary.sleep;
-    h+=sleepBarHtml('YASA Spectral (Ours)','#06b6d4',ps.deep_min,ps.light_min,ps.rem_min,ps.awake_min);
+    h+=sleepBarHtml('ML Sleep Classifier (Ours)','#06b6d4',ps.deep_min,ps.light_min,ps.rem_min,ps.awake_min);
   }}
 
   h+=`</div></div></div></details>`;
@@ -1325,8 +1352,8 @@ function render(idx){{
   }});
   h+=`</div></div></div></details>`;
 
-  // === 4. Sleep Phase Timeline — Whoop vs YASA ===
-  h+=`<details class="other-algos" open><summary>Sleep Timeline — Whoop vs YASA</summary><div class="inner"><div class="card">`;
+  // === 4. Sleep Phase Timeline — Whoop vs Ours ===
+  h+=`<details class="other-algos" open><summary>Sleep Timeline — Whoop vs Ours</summary><div class="inner"><div class="card">`;
 
   function mergePhases(phases){{
     if(!phases||!phases.length) return [];
@@ -1340,7 +1367,7 @@ function render(idx){{
 
   const tlSources=[];
   if(w.phases&&w.phases.length>0)tlSources.push({{name:'Whoop Official',color:'var(--green)',phases:w.phases,winMin:2}});
-  if(a8&&a8.phases&&a8.phases.length>0)tlSources.push({{name:'YASA Spectral (Ours)',color:'#06b6d4',phases:a8.phases,winMin:1}});
+  if(a5&&a5.phases&&a5.phases.length>0)tlSources.push({{name:'ML Sleep Classifier (Ours)',color:'#06b6d4',phases:a5.phases,winMin:2}});
 
   let allTimes=[];
   tlSources.forEach(s=>s.phases.forEach(p=>allTimes.push(p.time)));
@@ -1390,6 +1417,61 @@ function render(idx){{
     <span><span class="d" style="background:var(--deep)"></span>Deep</span>
   </div></div></div></details>`;
 
+  // === 4a2. Hypnogram (step chart) — Whoop vs Ours ===
+  h+=`<details class="other-algos" open><summary>Hypnogram — Whoop vs Ours</summary><div class="inner"><div class="card">`;
+  if(tlSources.length>0 && allTimes.length>0){{
+    const stageY={{'deep':160,'light':110,'rem':60,'awake':10}};
+    const stageLabel=[['Awake',10],['REM',60],['Light',110],['Deep',160]];
+    const toMin=t=>{{const[hh,mm]=t.split(':').map(Number);return hh*60+mm;}};
+    allTimes.sort();
+    let minT=toMin(allTimes[0]),maxT=toMin(allTimes[allTimes.length-1]);
+    if(maxT<minT) maxT+=24*60;
+    const span=maxT-minT||1;
+    const W=900,H=190,pad=50;
+    const xScale=t=>{{let m=toMin(t);if(m<minT)m+=24*60;return pad+(m-minT)/span*(W-pad-10);}};
+
+    h+=`<svg viewBox="0 0 ${{W}} ${{H}}" style="width:100%;max-width:${{W}}px;height:auto;font-family:monospace;font-size:10px;">`;
+    // Y-axis labels + grid
+    stageLabel.forEach(([lbl,y])=>{{
+      h+=`<text x="${{pad-5}}" y="${{y+4}}" text-anchor="end" fill="#888" font-size="10">${{lbl}}</text>`;
+      h+=`<line x1="${{pad}}" y1="${{y}}" x2="${{W-10}}" y2="${{y}}" stroke="#333" stroke-dasharray="3"/>`;
+    }});
+    // X-axis labels
+    for(let t=minT;t<=maxT;t+=60){{
+      const x=pad+(t-minT)/span*(W-pad-10);
+      const hh=Math.floor((t%1440)/60);
+      h+=`<text x="${{x}}" y="${{H-2}}" text-anchor="middle" fill="#888" font-size="9">${{String(hh).padStart(2,'0')}}:00</text>`;
+      h+=`<line x1="${{x}}" y1="5" x2="${{x}}" y2="${{H-12}}" stroke="#222" stroke-dasharray="2"/>`;
+    }}
+
+    const colors={{'Whoop Official':'#22c55e','ML Sleep Classifier (Ours)':'#06b6d4'}};
+    tlSources.forEach((s,si)=>{{
+      if(!s.phases||!s.phases.length) return;
+      let pts=[];
+      s.phases.forEach(p=>{{
+        const x=xScale(p.time);
+        const y=stageY[p.phase]||110;
+        if(pts.length>0) pts.push(`${{x}},${{pts[pts.length-1].split(',')[1]}}`); // horizontal step
+        pts.push(`${{x}},${{y}}`);
+      }});
+      // extend to end
+      const lastP=s.phases[s.phases.length-1];
+      const lastX=xScale(lastP.time)+s.winMin/span*(W-pad-10)*60;
+      pts.push(`${{lastX}},${{stageY[lastP.phase]||110}}`);
+      const col=colors[s.name]||'#888';
+      h+=`<polyline points="${{pts.join(' ')}}" fill="none" stroke="${{col}}" stroke-width="${{si===0?2:1.5}}" opacity="${{si===0?0.8:0.9}}"/>`;
+    }});
+
+    h+=`</svg>`;
+    h+=`<div class="legend" style="margin-top:6px">
+      <span style="color:#22c55e">━━ Whoop Official</span>
+      <span style="color:#06b6d4">━━ ML Sleep Classifier (Ours)</span>
+    </div>`;
+  }}else{{
+    h+=`<div style="color:var(--dim);font-size:11px;padding:8px 0">No timeline data</div>`;
+  }}
+  h+=`</div></div></details>`;
+
   // === 4b. Other Timelines (collapsed) ===
   const otherTlSrc=[];
   if(a9&&a9.phases&&a9.phases.length>0)otherTlSrc.push({{name:'NeuroKit2 HRV',color:'#8b5cf6',phases:a9.phases,winMin:1}});
@@ -1438,9 +1520,9 @@ function render(idx){{
         <div style="color:#ba68c8">${{ss.rem_time||'-'}}</div>
       </div>`;
     }}
-    // YASA row
+    // Our ML row
     const psl=primary.sleep||{{}};
-    h+=`<div class="compare-row"><div><span class="tag" style="background:#06b6d422;color:#06b6d4">YASA Spectral</span></div>
+    h+=`<div class="compare-row"><div><span class="tag" style="background:#06b6d422;color:#06b6d4">ML Sleep Classifier</span></div>
       <div style="color:${{recCol(pRec)}};font-weight:700">${{pRec}}%</div>
       <div style="font-weight:700">${{primary.sleep_score}}%</div><div style="font-weight:700">${{primary.strain}}</div>
       <div>${{phrv}}ms / ${{prhr}}bpm</div>

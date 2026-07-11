@@ -1,0 +1,63 @@
+{
+  "n_nights_total": 45,
+  "n_nights_with_gt": 39,
+  "assumed_age": 28,
+  "variants": {
+    "HRV-only": {
+      "n": 39,
+      "pearson": 0.224,
+      "spearman": 0.25,
+      "mae": 18.31
+    },
+    "RHR-only": {
+      "n": 39,
+      "pearson": 0.007,
+      "spearman": 0.261,
+      "mae": 29.64
+    },
+    "HRV+RHR": {
+      "n": 39,
+      "pearson": 0.366,
+      "spearman": 0.352,
+      "mae": 18.72
+    },
+    "HRV+RHR+Sleep": {
+      "n": 39,
+      "pearson": 0.24,
+      "spearman": 0.264,
+      "mae": 20.54
+    },
+    "HRV+RHR (Whoop inputs)": {
+      "n": 39,
+      "pearson": 0.7,
+      "spearman": 0.628,
+      "mae": 16.9
+    },
+    "HRV-only (Whoop inputs)": {
+      "n": 39,
+      "pearson": 0.636,
+      "spearman": 0.607,
+      "mae": 16.85
+    },
+    "RHR-only (Whoop inputs)": {
+      "n": 39,
+      "pearson": 0.716,
+      "spearman": 0.601,
+      "mae": 16.85
+    }
+  },
+  "sensor_vs_whoop": {
+    "rmssd_vs_whoop_hrv": {
+      "n": 39,
+      "pearson": 0.253,
+      "spearman": 0.541,
+      "mae": 11.98
+    },
+    "rhr_vs_whoop_rhr": {
+      "n": 32,
+      "pearson": 0.743,
+      "spearman": 0.77,
+      "mae": 3.38
+    }
+  }
+}

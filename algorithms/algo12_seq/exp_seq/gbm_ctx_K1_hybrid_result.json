@@ -1,0 +1,11 @@
+{
+  "hybrid": {
+    "name": "gbm-ctx-K1 + v2 cascade gates",
+    "acc": 0.7562,
+    "min_recall": 0.724,
+    "awake": 0.743,
+    "light": 0.724,
+    "deep": 0.86,
+    "rem": 0.734
+  }
+}

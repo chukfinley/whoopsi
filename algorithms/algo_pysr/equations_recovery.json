@@ -1,0 +1,88 @@
+{
+  "target": "recovery_score",
+  "n": 200,
+  "features": [
+    "hrv",
+    "rhr",
+    "resp_rate",
+    "sleep_perf",
+    "hrv_baseline",
+    "rhr_baseline"
+  ],
+  "top": [
+    {
+      "complexity": 13,
+      "loss": 6.202924,
+      "mae": 6.203,
+      "equation": "(hrv - ((((hrv_baseline + hrv_baseline) - sleep_perf) * 0.6819538) + -44.30289)) * 1.0649501"
+    },
+    {
+      "complexity": 11,
+      "loss": 6.3336205,
+      "mae": 6.334,
+      "equation": "hrv - ((((hrv_baseline + hrv_baseline) - sleep_perf) * 0.69324726) + -49.78291)"
+    },
+    {
+      "complexity": 9,
+      "loss": 6.597229,
+      "mae": 6.597,
+      "equation": "hrv - (hrv_baseline - ((sleep_perf * 0.66825694) + 13.764116))"
+    },
+    {
+      "complexity": 7,
+      "loss": 6.828146,
+      "mae": 6.828,
+      "equation": "(hrv - hrv_baseline) - (sleep_perf * -0.84390324)"
+    },
+    {
+      "complexity": 5,
+      "loss": 8.670023,
+      "mae": 8.67,
+      "equation": "(hrv - hrv_baseline) + 65.99886"
+    }
+  ],
+  "all": [
+    {
+      "complexity": 13,
+      "loss": 6.202924,
+      "mae": 6.203,
+      "equation": "(hrv - ((((hrv_baseline + hrv_baseline) - sleep_perf) * 0.6819538) + -44.30289)) * 1.0649501"
+    },
+    {
+      "complexity": 11,
+      "loss": 6.3336205,
+      "mae": 6.334,
+      "equation": "hrv - ((((hrv_baseline + hrv_baseline) - sleep_perf) * 0.69324726) + -49.78291)"
+    },
+    {
+      "complexity": 9,
+      "loss": 6.597229,
+      "mae": 6.597,
+      "equation": "hrv - (hrv_baseline - ((sleep_perf * 0.66825694) + 13.764116))"
+    },
+    {
+      "complexity": 7,
+      "loss": 6.828146,
+      "mae": 6.828,
+      "equation": "(hrv - hrv_baseline) - (sleep_perf * -0.84390324)"
+    },
+    {
+      "complexity": 5,
+      "loss": 8.670023,
+      "mae": 8.67,
+      "equation": "(hrv - hrv_baseline) + 65.99886"
+    },
+    {
+      "complexity": 3,
+      "loss": 10.94,
+      "mae": 10.94,
+      "equation": "hrv + -28.000021"
+    },
+    {
+      "complexity": 1,
+      "loss": 17.079998,
+      "mae": 17.08,
+      "equation": "64.64974"
+    }
+  ]
+}

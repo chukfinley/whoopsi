@@ -1,0 +1,24 @@
+{
+  "n_feats": 152,
+  "awake_auc": 0.9073897458223171,
+  "rem_auc": 0.9039644449296613,
+  "n_rr": 15,
+  "rr_feats": [
+    "rr_n_zn",
+    "rr_rmssd_zn",
+    "rr_sdnn_zn",
+    "rr_pnn50_zn",
+    "rr_meanhr_zn",
+    "rr_lf_zn",
+    "rr_hf_zn",
+    "rr_lfhf_zn",
+    "rr_totpow_zn",
+    "rr_baevsky_si_zn",
+    "rr_sqrt_si_zn",
+    "rr_median_zn",
+    "rr_iqr_zn",
+    "rr_cvsd_zn",
+    "rr_sampen_zn"
+  ],
+  "n_estimators": 350
+}

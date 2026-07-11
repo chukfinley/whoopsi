@@ -23,13 +23,84 @@
 
 ## What Has Been Built
 
-### 1. BLE Companion App (Kotlin/Android) — DONE
+### 0. HTTPS Traffic Capture (Frida) — ACTIVE, PRIMARY DATA SOURCE
+
+**Architecture**: Official Whoop app on rooted Galaxy A70 (R58M62AJVDF) syncs BLE from strap normally. Frida hooks `SSL_read`/`SSL_write` in `libssl.so` (conscrypt) to capture all HTTPS traffic before encryption. Raw .bin files saved to `/data/local/tmp/whoop_traffic/`. Import script decodes HTTP/2 frames, extracts gzipped AA01 sensor packets, inserts into unified SQLite DB.
+
+**Phone setup**:
+- Rooted Galaxy A70, Magisk, ADB device ID: `R58M62AJVDF`
+- Official Whoop app (`com.whoop.android`) installed and running
+- Frida server + inject at `/data/local/tmp/frida-server` and `frida-inject` (v17.5.2, arm64)
+- Capture script at `/data/local/tmp/whoop_capture.js` — hooks native SSL_read/SSL_write
+- Auto-start via Magisk: `/data/adb/service.d/whoop_capture.sh` — starts frida-server, waits for Whoop app, injects capture, monitors for app restart and re-injects
+- Traffic saved to `/data/local/tmp/whoop_traffic/*.bin` (UP = uploads, DN = downloads)
+
+**Frida 17.x API note**: `Module.findExportByName` does NOT exist. Use:
+```javascript
+var mod = Process.findModuleByName("libssl.so");
+var exps = mod.enumerateExports();
+function findExp(n) { for (var i=0;i<exps.length;i++) if(exps[i].name===n) return exps[i].address; return null; }
+```
+
+**Data flow**:
+1. Whoop app syncs BLE → uploads raw AA01 sensor packets to cloud via HTTP/2 (gzip-compressed)
+2. Frida captures SSL_write/SSL_read → raw .bin files (HTTP/2 binary frames)
+3. `import_traffic_to_db.py` concatenates .bin files → parses HTTP/2 DATA frames → decompresses gzip → splits into 124-byte AA01 records → decodes sensor data → inserts into unified DB
+4. The upload body is the **exact same AA01 0x2F format** as BLE packets (124 bytes each, inner 112 bytes)
+
+**Pull data & update DB (do this every session)**:
+```bash
+# 1. Pull traffic from phone (robust tar method)
+adb -s R58M62AJVDF shell "su -c 'tar -C /data/local/tmp/whoop_traffic -cf /sdcard/whoop_traffic.tar .'"
+adb -s R58M62AJVDF pull /sdcard/whoop_traffic.tar /tmp/whoop_traffic.tar
+tar -xf /tmp/whoop_traffic.tar -C ~/captured_traffic/
+
+# 2. Import into unified DB (deduplicates via UNIQUE on timestamp)
+python3 tools/import_traffic_to_db.py \
+  --traffic ~/captured_traffic/ \
+  --output algorithms/data/raw/whoop_unified.db
+
+# 3. Check coverage — each day should have ~86,400 records (1/sec)
+sqlite3 algorithms/data/raw/whoop_unified.db "
+  SELECT date(timestamp, 'unixepoch', 'localtime') as day, COUNT(*) as cnt
+  FROM sensor_records
+  WHERE timestamp > 1700000000
+  GROUP BY day ORDER BY day;"
+```
+
+**Expected coverage**: ~86,400 records per full day. If a day has significantly less (e.g. <80,000), some data may be missing from that upload session. A few hundred missing records per day is normal (strap off-wrist, charging). More than ~5K missing suggests incomplete upload capture.
+
+**Current unified DB** (`algorithms/data/raw/whoop_unified.db`):
+- 1,892,626 total records
+- Jan 28 – Feb 16, 2026: ~1.2M records (from old BLE capture, ~86K/day, complete)
+- Feb 16-17: gap (trim pointer issue during BLE capture)
+- Mar 13-14: ~170K records (from old BLE capture)
+- Mar 15-19: traffic import now includes additional data after parser fix (HTTP/2 resync)
+- Latest real sensor timestamp in DB: `2026-03-19 20:31:16` (localtime)
+- Latest pull check (2026-03-19): phone had 10,026 files, imported traffic had 4,716 upload files / 18.75 MB, parser decoded 163,604 AA01 records, inserted 130,634 new records
+- Recent day coverage after latest import:
+  - 2026-03-17: 45,325
+  - 2026-03-18: 55,980
+  - 2026-03-19: 48,782 (day still ongoing)
+- Note: Recent days are still below full 86,400/day, so continue running capture and re-pull each session.
+
+**Per-session operator rule (mandatory)**:
+- Every time user says "pull data": run pull → import → coverage check.
+- Always report recent day counts and flag days with `< 80,000` records as potentially incomplete.
+
+**Known issues**:
+- ~600 noise records with garbage timestamps (2020-2106) from old BLE capture — harmless, filter with `WHERE timestamp > 1700000000 AND timestamp < 1800000000`
+- HTTP/2 parser must use robust resync; naive parser undercounts and may stop at first desync.
+- Upload timing: app uploads in bursts, may have already uploaded data before capture starts. Need to keep capture running 24/7
+
+### 1. BLE Companion App (Kotlin/Android) — PAUSED (replaced by traffic capture)
 - Full BLE sync with Whoop 5.0 strap
 - Smart Sync (incremental) and Full Sync (rewind all)
 - Decodes 0x2F sensor packets: HR (from RR intervals), SpO2, accelerometer, gyroscope
 - Room DB stores 1-second-resolution sensor records
 - Auto-syncs every 6h via WorkManager
 - See `ble-sync/CLAUDE.md` for full BLE protocol docs
+- **Note**: No longer primary data source. Traffic capture approach is simpler and more reliable.
 
 ### 2. Whoop CLI (Python) — DONE
 - `pip install -e ./cli`

@@ -1,0 +1,3086 @@
+{
+  "total_count": 309,
+  "offset": 308,
+  "records": [
+    {
+      "id": 7,
+      "title": "Voyage en avion",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous voyagé en avion ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "air-travel"
+    },
+    {
+      "id": 1,
+      "title": "Alcool",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous consommez des boissons alcoolisées ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "alcohol"
+    },
+    {
+      "id": 369,
+      "title": "Don de sang",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous avez donné du sang ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "blood_donation"
+    },
+    {
+      "id": 2,
+      "title": "Caféine",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous consommé de la caféine ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "caffeine"
+    },
+    {
+      "id": 372,
+      "title": "Camping",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous avez campé dehors ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "camping"
+    },
+    {
+      "id": 60,
+      "title": "Dispense de soins",
+      "category": "Mode de Vie",
+      "description": "",
+      "question_text": "Avez-vous pris soin de la santé d'une personne ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "caregiving"
+    },
+    {
+      "id": 350,
+      "title": "Voyage en voiture ou en train",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous avez voyagé en voiture ou en train ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "car_or_train_travel"
+    },
+    {
+      "id": 132,
+      "title": "Famille et amis",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous interagi avec votre famille ou vos amis ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "family-and-friends"
+    },
+    {
+      "id": 186,
+      "title": "Vous alimentez votre bébé la nuit",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous êtes-vous réveillé(e) pour nourrir votre bébé pendant la nuit ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "feeding-baby-at-night"
+    },
+    {
+      "id": 50,
+      "title": "Jeûne intermittent",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous suivi un régime de jeûne intermittent ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "intermittent-fasting"
+    },
+    {
+      "id": 101,
+      "title": "Décalage horaire",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous été en décalage horaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "jet-lag"
+    },
+    {
+      "id": 54,
+      "title": "Masturbation",
+      "category": "Mode de Vie",
+      "description": "",
+      "question_text": "Vous êtes-vous masturbé(e) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "masturbation"
+    },
+    {
+      "id": 99,
+      "title": "Travail de nuit",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous travaillé de nuit ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "night-shifts"
+    },
+    {
+      "id": 44,
+      "title": "Allaitement",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Allaitez-vous ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "nursing"
+    },
+    {
+      "id": 78,
+      "title": "Allaitement d'un nourrisson",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Allaitez-vous un nourrisson ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "nursing-infant"
+    },
+    {
+      "id": 98,
+      "title": "Travail d'astreinte",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous effectué un travail d'astreinte ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "on-call-shift"
+    },
+    {
+      "id": 120,
+      "title": "Temps passé à l'extérieur",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous passez du temps à l'extérieur ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "outdoor-time"
+    },
+    {
+      "id": 42,
+      "title": "Parent",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Élevez-vous un enfant en bas âge ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "parenting"
+    },
+    {
+      "id": 172,
+      "title": "Parent d'un enfant malade",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Êtes-vous le parent d'un enfant malade ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "parenting-sick-child"
+    },
+    {
+      "id": 370,
+      "title": "Don de plasma",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous avez donné du plasma ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "plasma_donation"
+    },
+    {
+      "id": 371,
+      "title": "Don de plaquettes",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous fait un don de plaquettes ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "platelet_donation"
+    },
+    {
+      "id": 83,
+      "title": "Ramadan",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous faites le ramadan ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "ramadan"
+    },
+    {
+      "id": 55,
+      "title": "Statut de la relation",
+      "category": "Mode de Vie",
+      "description": "",
+      "question_text": "Célibataire ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "relationship-status"
+    },
+    {
+      "id": 118,
+      "title": "Travail à distance",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous travaillé à domicile ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "remote-work"
+    },
+    {
+      "id": 4,
+      "title": "Activité sexuelle",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous eu des rapports sexuels ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sexual-activity"
+    },
+    {
+      "id": 196,
+      "title": "Vous partagez votre chambre avec un enfant",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous partagé votre espace de couchage avec un enfant ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "shared-bedroom-with-child"
+    },
+    {
+      "id": 351,
+      "title": "Réseaux sociaux",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous avez utilisé les réseaux sociaux ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "social_media"
+    },
+    {
+      "id": 295,
+      "title": "Bureau debout",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Tu as utilisé un bureau debout ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "standing-desk"
+    },
+    {
+      "id": 152,
+      "title": "Congés",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous pris un jour de congé ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vacation"
+    },
+    {
+      "id": 349,
+      "title": "Jeux vidéo",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous avez joué à des jeux vidéo ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "video_games"
+    },
+    {
+      "id": 117,
+      "title": "Appels professionnels",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous consacré du temps à des appels vidéo professionnels ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "work-calls"
+    },
+    {
+      "id": 102,
+      "title": "Trajet domicile-travail",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Vous êtes-vous rendu(e) au travail ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "work-commute"
+    },
+    {
+      "id": 100,
+      "title": "Travail tardif",
+      "category": "Mode de Vie",
+      "description": null,
+      "question_text": "Avez-vous travaillé tard ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "work-late"
+    },
+    {
+      "id": 139,
+      "title": "Lumière artificielle",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous regardé une lumière artificielle au réveil ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "artificial-light"
+    },
+    {
+      "id": 27,
+      "title": "Lunettes anti-lumière bleue",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous porté des lunettes anti-lumière bleue avant de vous coucher ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "blue-light-blocking-glasses"
+    },
+    {
+      "id": 166,
+      "title": "Lunettes anti-lumière bleue (verres Journée de WHOOP)",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous porté des lunettes anti-lumière bleue (verres Journée de WHOOP) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "blue-light-blocking-glasses-whoop-all-day"
+    },
+    {
+      "id": 165,
+      "title": "Lunettes anti-lumière bleue (verres Soirée de WHOOP)",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Portait des lunettes anti-lumière bleue (verres Soirée de WHOOP)",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "blue-light-blocking-glasses-whoop-evening"
+    },
+    {
+      "id": 385,
+      "title": "Coussin de corps",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Vous avez utilisé un coussin de corps ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "body_pillow"
+    },
+    {
+      "id": 77,
+      "title": "Chat dans la chambre",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Y avait-il un chat dans la chambre quand vous y dormiez ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "cat-in-bedroom"
+    },
+    {
+      "id": 381,
+      "title": "Enfant dans la chambre",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous dormi avec un enfant dans votre chambre ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "child_in_bedroom"
+    },
+    {
+      "id": 58,
+      "title": "Appareil de ventilation en PPC",
+      "category": "Sommeil et santé circadienne",
+      "description": "",
+      "question_text": "Vous avez utilisé un appareil de ventilation en PPC ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "cpap-machine"
+    },
+    {
+      "id": 143,
+      "title": "Vous avez mangé à la lumière du jour",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous pris vos repas pendant la journée ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "daylight-eating"
+    },
+    {
+      "id": 8,
+      "title": "Appareil (p. ex. téléphone) au lit",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous regardé un écran au lit ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "device-in-bed"
+    },
+    {
+      "id": 142,
+      "title": "Tamiser les lumières",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous tamisé les lumières après le coucher du soleil ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "dim-lights"
+    },
+    {
+      "id": 76,
+      "title": "Chien dans la chambre",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Y avait-il un chien dans la chambre quand vous y dormiez ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "dog-in-bedroom"
+    },
+    {
+      "id": 61,
+      "title": "Boules Quies",
+      "category": "Sommeil et santé circadienne",
+      "description": "",
+      "question_text": "Avez-vous porté des bouchons d'oreille pour dormir ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "ear-plugs"
+    },
+    {
+      "id": 179,
+      "title": "Douche chaude avant le coucher",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous pris une douche chaude avant de vous coucher ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "hot-shower-before-bed"
+    },
+    {
+      "id": 75,
+      "title": "Humidificateur",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous utilisé un humidificateur pour dormir ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "humidifier"
+    },
+    {
+      "id": 6,
+      "title": "Repas tardif",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous mangé peu de temps avant l'heure du coucher ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "late-meal"
+    },
+    {
+      "id": 383,
+      "title": "Environnement de sommeil bruyant",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Vous avez dormi dans un environnement bruyant ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "loud_sleep_environment"
+    },
+    {
+      "id": 138,
+      "title": "Soleil matinal",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous regardé la lumière directe du soleil au réveil ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "morning-sunlight"
+    },
+    {
+      "id": 180,
+      "title": "Gouttière dentaire",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous porté une gouttière dentaire pour dormir ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "mouthguard"
+    },
+    {
+      "id": 164,
+      "title": "Ruban adhésif pour la bouche",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous porté du ruban adhésif pour la bouche pour dormir ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "mouth-tape"
+    },
+    {
+      "id": 74,
+      "title": "Dilatateur nasal",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous dormi avec un dilatateur nasal ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "nasal-strip"
+    },
+    {
+      "id": 382,
+      "title": "Gouttière de nuit ou appareil de rétention",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous dormi avec une gouttière de nuit ou un appareil dentaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "nightguard_or_retainer"
+    },
+    {
+      "id": 28,
+      "title": "Lire au lit",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Vous lisez au lit (hors supports numériques) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "read-in-bed"
+    },
+    {
+      "id": 31,
+      "title": "Dormir accompagné(e)",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous partagé votre lit avec quelqu'un ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "shared-bed"
+    },
+    {
+      "id": 59,
+      "title": "Vous dormez en altitude",
+      "category": "Sommeil et santé circadienne",
+      "description": "",
+      "question_text": "Vous avez dormi en altitude ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sleep-at-high-altitude"
+    },
+    {
+      "id": 362,
+      "title": "Troubles du sommeil",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous souffert de troubles du sommeil ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sleep_disruption"
+    },
+    {
+      "id": 174,
+      "title": "Dormir dans une pièce sombre",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous dormi dans une pièce sombre ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sleep-in-dark-room"
+    },
+    {
+      "id": 33,
+      "title": "Dormir seul(e)",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous dormi dans le même lit que d'habitude ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "same-bed"
+    },
+    {
+      "id": 32,
+      "title": "Masque de nuit",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous porté un masque de nuit ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sleep-mask"
+    },
+    {
+      "id": 299,
+      "title": "Ronflement (Partenaire)",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Votre partenaire a-t-il ronflé ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "snoring-partner"
+    },
+    {
+      "id": 34,
+      "title": "Bruit de machine (p. ex. bruits blancs)",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Du bruit a-t-il été diffusé pendant votre sommeil ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sound-machine"
+    },
+    {
+      "id": 140,
+      "title": "Coucher de soleil",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous regardé le coucher du soleil ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sunset"
+    },
+    {
+      "id": 73,
+      "title": "Couverture lestée",
+      "category": "Sommeil et santé circadienne",
+      "description": null,
+      "question_text": "Avez-vous dormi avec une couverture lestée ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "weighted-blanket"
+    },
+    {
+      "id": 18,
+      "title": "Acupuncture",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous eu une séance de thérapie par acupuncture ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "acupuncture"
+    },
+    {
+      "id": 379,
+      "title": "Aromathérapie",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez utilisé l’aromathérapie/les huiles essentielles pour vous détendre ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "aromatherapy"
+    },
+    {
+      "id": 62,
+      "title": "Respiration consciente",
+      "category": "Récupération",
+      "description": "",
+      "question_text": "Avez-vous fait des exercices de respiration ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "breathwork"
+    },
+    {
+      "id": 72,
+      "title": "Chiropracteur",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Êtes-vous allé(e) chez le chiropracteur ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "chiropractor"
+    },
+    {
+      "id": 155,
+      "title": "Douches froides",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous pris une douche froide ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "cold-shower"
+    },
+    {
+      "id": 127,
+      "title": "Thérapie par compression",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous fait de la thérapie par compression ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "compression-therapy"
+    },
+    {
+      "id": 357,
+      "title": "Thérapie par contraste",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez pratiqué la thérapie par contraste (chaud/froid) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "contrast_therapy"
+    },
+    {
+      "id": 360,
+      "title": "Coussin rafraîchissant",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez utilisé un coussin de refroidissement pour la récupération musculaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "cooling_pad"
+    },
+    {
+      "id": 49,
+      "title": "Cryothérapie",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous suivi un traitement par cryothérapie ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "cryotherapy"
+    },
+    {
+      "id": 20,
+      "title": "Ventouses",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous eu une séance de thérapie par ventouses ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "cupping"
+    },
+    {
+      "id": 377,
+      "title": "Bain de sel d'Epsom",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez pris un bain avec des sels d’Epsom ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "epsom_salt_bath"
+    },
+    {
+      "id": 354,
+      "title": "Rouleau de massage",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez utilisé un rouleau en mousse pour la tension musculaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "foam_roller"
+    },
+    {
+      "id": 353,
+      "title": "Ancrage",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous pratiqué l'ancrage ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "grounding_or_earthing"
+    },
+    {
+      "id": 378,
+      "title": "Feuille de mise à la terre",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez dormi avec un drap de mise à la terre ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "grounding_sheet"
+    },
+    {
+      "id": 361,
+      "title": "Coussin chauffant",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez utilisé un coussin chauffant pour la récupération musculaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "heating_pad"
+    },
+    {
+      "id": 157,
+      "title": "Bain à remous",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous passé du temps dans un bain à remous ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "hot-tub"
+    },
+    {
+      "id": 69,
+      "title": "Chambre hyperbare",
+      "category": "Récupération",
+      "description": "",
+      "question_text": "Avez-vous utilisé une chambre hyperbare ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "hyperbaric-chamber"
+    },
+    {
+      "id": 48,
+      "title": "Bain de glace",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous pris un bain de glace ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "ice-bath"
+    },
+    {
+      "id": 358,
+      "title": "Tapis PEMF infrarouge",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez utilisé un tapis PEMF infrarouge ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "infrared_pemf_mat"
+    },
+    {
+      "id": 355,
+      "title": "Table d'inversion",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez utilisé une table d’inversion ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "inversion_table"
+    },
+    {
+      "id": 23,
+      "title": "Massothérapie",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous eu une séance de massage thérapeutique ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "massage-therapy"
+    },
+    {
+      "id": 24,
+      "title": "Méditation",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous médité ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "meditation"
+    },
+    {
+      "id": 356,
+      "title": "Massage par percussion",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez utilisé un appareil de massage à percussion (p. ex. Hypervolt, Theragun) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "percussive_massage"
+    },
+    {
+      "id": 71,
+      "title": "Physiothérapie",
+      "category": "Récupération",
+      "description": "",
+      "question_text": "Avez-vous eu une séance de physiothérapie ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "physical-therapy"
+    },
+    {
+      "id": 126,
+      "title": "Récupération",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous eu la sensation d'avoir récupéré ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "recovery"
+    },
+    {
+      "id": 70,
+      "title": "Thérapie par lumière rouge",
+      "category": "Récupération",
+      "description": "",
+      "question_text": "Avez-vous suivi une thérapie par lumière rouge ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "red-light-therapy"
+    },
+    {
+      "id": 376,
+      "title": "Jour de repos",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous pris un jour de repos ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "rest_day"
+    },
+    {
+      "id": 52,
+      "title": "Sauna",
+      "category": "Récupération",
+      "description": "",
+      "question_text": "Êtes-vous allé(e) au sauna ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sauna"
+    },
+    {
+      "id": 25,
+      "title": "Isolation sensorielle",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous utilisé un caisson d'isolation sensorielle ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sensory-deprivation"
+    },
+    {
+      "id": 359,
+      "title": "Bain sonore",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Vous avez participé à un bain sonore ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sound_bath"
+    },
+    {
+      "id": 53,
+      "title": "Hammam",
+      "category": "Récupération",
+      "description": "",
+      "question_text": "Êtes-vous allé(e) au hammam ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "steam-room"
+    },
+    {
+      "id": 26,
+      "title": "Étirement",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous fait des étirements ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "stretching"
+    },
+    {
+      "id": 296,
+      "title": "Stimulation du nerf vague",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous utilisé un dispositif de stimulation du nerf vague ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vagus-nerve-stimulation"
+    },
+    {
+      "id": 278,
+      "title": "Bain chaud",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous pris un bain chaud ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "warm-bath"
+    },
+    {
+      "id": 163,
+      "title": "Cardio en zone  2",
+      "category": "Récupération",
+      "description": null,
+      "question_text": "Avez-vous fait du cardio en zone 2 ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "zone-2-cardio"
+    },
+    {
+      "id": 135,
+      "title": "Anxiété",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Vous êtes-vous senti(e) nerveux ou anxieux ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "anxiety"
+    },
+    {
+      "id": 209,
+      "title": "Défi",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous rencontré des défis ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "challenge"
+    },
+    {
+      "id": 65,
+      "title": "Contrôle",
+      "category": "Bien-être mental",
+      "description": "",
+      "question_text": "Avez-vous eu l'impression de contrôler votre vie ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "control"
+    },
+    {
+      "id": 137,
+      "title": "Dépression",
+      "category": "Bien-être mental",
+      "description": "",
+      "question_text": "Vous êtes-vous senti(e) déprimé(e) ou triste ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "depression"
+    },
+    {
+      "id": 66,
+      "title": "Efficacité",
+      "category": "Bien-être mental",
+      "description": "",
+      "question_text": "Avez-vous pensé avoir les ressources/compétences nécessaires pour atteindre vos objectifs quotidiens ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "efficacy"
+    },
+    {
+      "id": 92,
+      "title": "État émotionnel/mental",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Vous êtes-vous senti(e) émotionnellement et mentalement stable ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "emotional-mental-state"
+    },
+    {
+      "id": 386,
+      "title": "État de flux",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous ressenti un état de flux ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "flow_state"
+    },
+    {
+      "id": 116,
+      "title": "Gratitude",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous exprimé votre gratitude ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "gratitude"
+    },
+    {
+      "id": 95,
+      "title": "Irritabilité",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Vous êtes-vous senti irrité(e) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "irritability"
+    },
+    {
+      "id": 119,
+      "title": "Tenir un journal",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous tenu un journal de vos pensées ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "journaling"
+    },
+    {
+      "id": 131,
+      "title": "Apprentissage",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous appris quelque chose d'intéressant ou d'important ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "learning"
+    },
+    {
+      "id": 374,
+      "title": "Solitude",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous souffert de solitude ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "loneliness"
+    },
+    {
+      "id": 130,
+      "title": "Progresser",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous progressé vers un objectif important ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "make-progress"
+    },
+    {
+      "id": 94,
+      "title": "Motivation",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Vous êtes-vous senti motivé(e) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "motivation"
+    },
+    {
+      "id": 392,
+      "title": "Surcharge",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Vous vous sentez dépassé(e) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "overwhelm"
+    },
+    {
+      "id": 136,
+      "title": "Positivité",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Vous avez une vision globalement positive de l'avenir ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "positivity"
+    },
+    {
+      "id": 64,
+      "title": "Objectif",
+      "category": "Bien-être mental",
+      "description": "",
+      "question_text": "Avez-vous eu l'impression d'avoir un but dans la vie ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "purpose"
+    },
+    {
+      "id": 393,
+      "title": "Motivation réduite",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Vous rencontrez une baisse de motivation ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "reduced_motivation"
+    },
+    {
+      "id": 352,
+      "title": "Stress relationnel",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous souffert de stress dans une relation ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "relationship_stress"
+    },
+    {
+      "id": 121,
+      "title": "Épanouissement social",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Votre vie sociale a-t-elle été satisfaisante ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "social-fulfillment"
+    },
+    {
+      "id": 266,
+      "title": "Épuisé socialement",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous eu la sensation d'avoir épuisé votre batterie sociale ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "socially-drained"
+    },
+    {
+      "id": 394,
+      "title": "Retrait social",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Vous souffrez d'un retrait social ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "social_withdrawal"
+    },
+    {
+      "id": 273,
+      "title": "Temps seul",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Tu as passé du temps tout seul ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "solo-time"
+    },
+    {
+      "id": 133,
+      "title": "Spiritualité",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Vous êtes-vous adonné(e) à une pratique spirituelle ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "spirituality"
+    },
+    {
+      "id": 46,
+      "title": "Stress",
+      "category": "Bien-être mental",
+      "description": "",
+      "question_text": "Avez-vous été stressé(e) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "stress"
+    },
+    {
+      "id": 96,
+      "title": "Séance de thérapie",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous suivi une séance de thérapie ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "therapy"
+    },
+    {
+      "id": 208,
+      "title": "Menace",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Avez-vous fait face à des menaces ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "threat"
+    },
+    {
+      "id": 395,
+      "title": "Difficultés de concentration",
+      "category": "Bien-être mental",
+      "description": null,
+      "question_text": "Vous avez du mal à vous concentrer ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "trouble_concentrating"
+    },
+    {
+      "id": 90,
+      "title": "Sucres ajoutés",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous ajouté du sucre à vos aliments ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "added-sugar"
+    },
+    {
+      "id": 271,
+      "title": "Collation l'après-midi ",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous mangé une collation l'après-midi ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "afternoon-snack"
+    },
+    {
+      "id": 304,
+      "title": "Mangé avant l'entraînement",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Vous avez mangé avant l'entraînement ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "ate-before-workout"
+    },
+    {
+      "id": 301,
+      "title": "Haricots",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé des haricots ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "beans"
+    },
+    {
+      "id": 269,
+      "title": "Petit déjeuner ",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous pris un petit-déjeuner ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "breakfast"
+    },
+    {
+      "id": 170,
+      "title": "Calcium",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé du calcium ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "calcium"
+    },
+    {
+      "id": 145,
+      "title": "Calories",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous suivi votre consommation de calories ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "calories"
+    },
+    {
+      "id": 85,
+      "title": "Glucides",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé des glucides ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "carbohydrates"
+    },
+    {
+      "id": 300,
+      "title": "Poulet/Volaille",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé du poulet/de la volaille ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "chicken-poultry"
+    },
+    {
+      "id": 86,
+      "title": "Diététique",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous évité les aliments transformés ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "clean-eating"
+    },
+    {
+      "id": 88,
+      "title": "Produits laitiers",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé des produits laitiers ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "dairy"
+    },
+    {
+      "id": 114,
+      "title": "Régime sans produits laitiers",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Vous suivez un régime sans produits laitiers ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "dairy-free-diet"
+    },
+    {
+      "id": 387,
+      "title": "Chocolat noir",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé du chocolat noir ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "dark_chocolate"
+    },
+    {
+      "id": 268,
+      "title": "Dîner ",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous dîné ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "dinner"
+    },
+    {
+      "id": 272,
+      "title": "Collation du soir ",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous mangé une collation en soirée ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "evening-snack"
+    },
+    {
+      "id": 91,
+      "title": "Matières grasses",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé des matières grasses ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "fats"
+    },
+    {
+      "id": 168,
+      "title": "Fibres",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé des fibres ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "fiber"
+    },
+    {
+      "id": 84,
+      "title": "Fruits et légumes",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé des fruits et/ou des légumes ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "fruits-and-veggies"
+    },
+    {
+      "id": 87,
+      "title": "Régime sans gluten",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Vous suivez un régime sans gluten ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "gluten-free-diet"
+    },
+    {
+      "id": 375,
+      "title": "Régime halal",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Suivez-vous un régime halal ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "halal_diet"
+    },
+    {
+      "id": 297,
+      "title": "Tisane",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous bu une tisane ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "herbal-tea"
+    },
+    {
+      "id": 276,
+      "title": "Fait maison",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous mangé des plats faits maison ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "home-cooked"
+    },
+    {
+      "id": 57,
+      "title": "Hydratation",
+      "category": "Nutrition",
+      "description": "",
+      "question_text": "Vous êtes-vous suffisamment hydraté(e) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "hydration"
+    },
+    {
+      "id": 51,
+      "title": "Régime cétogène",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous suivi un régime cétogène ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "ketogenic-diet"
+    },
+    {
+      "id": 113,
+      "title": "Régime casher",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Vous suivez un régime casher ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "kosher-diet"
+    },
+    {
+      "id": 267,
+      "title": "Déjeuner ",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous mangé ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "lunch"
+    },
+    {
+      "id": 169,
+      "title": "Magnésium",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé du magnésium ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "magnesium"
+    },
+    {
+      "id": 14,
+      "title": "Viande",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé de la viande ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "meat"
+    },
+    {
+      "id": 270,
+      "title": "Collation matinale ",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous mangé une collation matinale ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "morning-snack"
+    },
+    {
+      "id": 303,
+      "title": "Noix",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Tu as consommé des noix ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "nuts"
+    },
+    {
+      "id": 15,
+      "title": "Régime paléo",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Vous suivez un régime paléo ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "paleo-diet"
+    },
+    {
+      "id": 274,
+      "title": "Protéine à base de plantes",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous mangé des protéines végétales ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "plant-based-protein"
+    },
+    {
+      "id": 298,
+      "title": "Promenade après le repas",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Tu as marché après un repas ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "post-meal-walk"
+    },
+    {
+      "id": 89,
+      "title": "Protéines",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé des protéines ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "protein"
+    },
+    {
+      "id": 275,
+      "title": "Restaurant",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous mangé au restaurant ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "restaurant"
+    },
+    {
+      "id": 141,
+      "title": "Grignotage",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous grignoté entre les repas ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "snacking"
+    },
+    {
+      "id": 167,
+      "title": "Sodium",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé du sodium ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sodium"
+    },
+    {
+      "id": 277,
+      "title": "Plats à emporter",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous mangé des plats à emporter ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "takeout"
+    },
+    {
+      "id": 302,
+      "title": "Tofu ",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Avez-vous consommé du tofu ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "tofu"
+    },
+    {
+      "id": 115,
+      "title": "Régime végétalien",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Vous suivez un régime végétalien ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "vegan-diet"
+    },
+    {
+      "id": 16,
+      "title": "Régime végétarien",
+      "category": "Nutrition",
+      "description": null,
+      "question_text": "Vous suivez un régime végétarien ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "vegetarian-diet"
+    },
+    {
+      "id": 384,
+      "title": "Champignons adaptogènes",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous consommé des champignons adaptogènes ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "adaptogen_mushrooms"
+    },
+    {
+      "id": 181,
+      "title": "AG1 - Supplément nutritionnel de base",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous testé AG1 ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "ag1"
+    },
+    {
+      "id": 346,
+      "title": "Complément alimentaire d'acide alpha-lipoïque (ALA)",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris des compléments alimentaires à base d'acide alpha-lipoïque (ALA) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "alpha_lipoic_acid"
+    },
+    {
+      "id": 265,
+      "title": "Ashwaganda",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Vous avez pris de l'ashwaganda ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "ashwaganda"
+    },
+    {
+      "id": 159,
+      "title": "Calcium sous forme de complément alimentaire",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris du calcium sous forme de complément alimentaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "calcium-supplement"
+    },
+    {
+      "id": 35,
+      "title": "CBD",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous utilisé de l'huile de CBD (sous une forme ou une autre) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "cbd"
+    },
+    {
+      "id": 104,
+      "title": "Créatine",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris de la créatine ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "creatine"
+    },
+    {
+      "id": 202,
+      "title": "Électrolytes",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris des électrolytes sous forme de complément alimentaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "electrolytes"
+    },
+    {
+      "id": 105,
+      "title": "Huile de poisson",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris de l'huile de poisson ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "fish-oil"
+    },
+    {
+      "id": 340,
+      "title": "Fer",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris des compléments alimentaires de fer ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "iron"
+    },
+    {
+      "id": 347,
+      "title": "Levothyroxine",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris de la lévothyroxine ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "levothyroxine"
+    },
+    {
+      "id": 343,
+      "title": "L-théanine",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris des compléments alimentaires à base de L-théanine ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "l-theanine"
+    },
+    {
+      "id": 36,
+      "title": "Magnésium sous forme de complément alimentaire",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris du magnésium sous forme de complément alimentaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "magnesium-supplement"
+    },
+    {
+      "id": 37,
+      "title": "Mélatonine",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris de la mélatonine sous forme de complément alimentaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "melatonin"
+    },
+    {
+      "id": 106,
+      "title": "Supplément multivitaminé",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris un supplément multivitaminé ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "multivitamin"
+    },
+    {
+      "id": 305,
+      "title": "Supplément Oméga 3",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris des oméga-3 sous forme de complément alimentaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "omega-3-supplement"
+    },
+    {
+      "id": 187,
+      "title": "Vitamines post-partum",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris des compléments alimentaires post-partum ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "postnatal-vitamins"
+    },
+    {
+      "id": 185,
+      "title": "Vitamines prénatales",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris des compléments alimentaires prénataux ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "prenatal-vitamins"
+    },
+    {
+      "id": 107,
+      "title": "Probiotique",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris un probiotique ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "probiotic"
+    },
+    {
+      "id": 344,
+      "title": "Rhodiole",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris de l'extrait de rhodiole ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "rhodiola_rosea"
+    },
+    {
+      "id": 342,
+      "title": "Jus de cerise acidulé",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Vous avez bu du jus de cerise acidulé ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "tart_cherry_juice"
+    },
+    {
+      "id": 108,
+      "title": "Curcuma",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous consommé du curcuma ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "turmeric"
+    },
+    {
+      "id": 341,
+      "title": "Valériane",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Vous avez pris un supplément de valériane pour dormir ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "valerian"
+    },
+    {
+      "id": 109,
+      "title": "Vitamine B12",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris de la vitamine B12 ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vitamin-b-12"
+    },
+    {
+      "id": 110,
+      "title": "Vitamine C",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris de la vitamine C ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vitamin-c"
+    },
+    {
+      "id": 111,
+      "title": "Vitamine D",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris de la vitamine D ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vitamin-d"
+    },
+    {
+      "id": 158,
+      "title": "Zinc",
+      "category": "Compléments alimentaires",
+      "description": null,
+      "question_text": "Avez-vous pris du zinc sous forme de complément alimentaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "zinc"
+    },
+    {
+      "id": 338,
+      "title": "Accutane",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris de l'Accutane ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "accutane"
+    },
+    {
+      "id": 134,
+      "title": "Traitement pour le TDAH",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris un traitement pour le TDAH ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "adhd-medication"
+    },
+    {
+      "id": 263,
+      "title": "Médicament contre les allergies",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris des médicaments contre les allergies ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "allergy-medication"
+    },
+    {
+      "id": 9,
+      "title": "Anxiolytiques",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris des médicaments contre l'anxiété ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "anti-anxiety-medication"
+    },
+    {
+      "id": 10,
+      "title": "Anti-inflammatoires (p. ex. ibuprofène)",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris un anti-inflammatoire non stéroïdien ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "anti-inflammatory-drugs"
+    },
+    {
+      "id": 336,
+      "title": "Bêta-bloquants",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Vous avez pris des médicaments bêtabloquants ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "beta_blockers"
+    },
+    {
+      "id": 63,
+      "title": "Médicaments pour la tension artérielle",
+      "category": "Médicaments et traitements",
+      "description": "",
+      "question_text": "Avez-vous pris des médicaments pour la tension artérielle ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "blood-pressure-medication"
+    },
+    {
+      "id": 103,
+      "title": "Chimiothérapie",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous eu une séance de chimiothérapie ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "chemotherapy"
+    },
+    {
+      "id": 112,
+      "title": "Vaccin anti-COVID 19 (rappel)",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous reçu un rappel de vaccin contre la COVID-19 ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "covid-19-vaccination-booster"
+    },
+    {
+      "id": 67,
+      "title": "Vaccin anti-COVID 19 (première dose)",
+      "category": "Médicaments et traitements",
+      "description": "",
+      "question_text": "Avez-vous reçu une première dose de vaccin contre la COVID-19 ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "covid-19-vaccination-dose-1"
+    },
+    {
+      "id": 68,
+      "title": "Vaccin anti-COVID 19 (deuxième dose)",
+      "category": "Médicaments et traitements",
+      "description": "",
+      "question_text": "Avez-vous reçu une deuxième dose de vaccin contre la COVID-19 ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "covid-19-vaccination-dose-2"
+    },
+    {
+      "id": 203,
+      "title": "GLP-1",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris du GLP-1 ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "glp-1"
+    },
+    {
+      "id": 339,
+      "title": "Ivabradine",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Vous avez pris de l'ivabradine ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "ivabradine"
+    },
+    {
+      "id": 204,
+      "title": "Kétamine",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris de la kétamine ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "ketamine"
+    },
+    {
+      "id": 205,
+      "title": "LSD",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris du LSD (diéthyllysergamide) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "lsd"
+    },
+    {
+      "id": 3,
+      "title": "Marijuana",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous consommé du cannabis ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "marijuana"
+    },
+    {
+      "id": 207,
+      "title": "Nicotine",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous consommé de la nicotine ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "nicotine"
+    },
+    {
+      "id": 11,
+      "title": "Analgésiques sur ordonnance",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris des analgésiques (sur ordonnance) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "prescription-pain-medication"
+    },
+    {
+      "id": 12,
+      "title": "Médicaments pour dormir (sur ordonnance)",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris des médicaments pour dormir (sur ordonnance) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "prescription-sleep-medication"
+    },
+    {
+      "id": 206,
+      "title": "Psilocybine",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris de la psilocybine (champignons hallucinogènes) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "psilocybin"
+    },
+    {
+      "id": 129,
+      "title": "Radiothérapie",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous eu une séance de radiothérapie ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "radiation-therapy"
+    },
+    {
+      "id": 334,
+      "title": "Médicaments ISRS",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris des inhibiteurs sélectifs de la recapture de la sérotonine (ISRS) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "ssri_medication"
+    },
+    {
+      "id": 5,
+      "title": "Tabac",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous consommé du tabac (sous une forme ou une autre) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "tobacco"
+    },
+    {
+      "id": 175,
+      "title": "Médicaments pour la perte de poids",
+      "category": "Médicaments et traitements",
+      "description": null,
+      "question_text": "Avez-vous pris des médicaments pour la perte de poids ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "weight-loss-medication"
+    },
+    {
+      "id": 210,
+      "title": "Acné",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu de l'acné ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "acne"
+    },
+    {
+      "id": 215,
+      "title": "Douleurs au dos",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu des douleurs au dos ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "back-pain"
+    },
+    {
+      "id": 80,
+      "title": "Ballonnements",
+      "category": "Santé et symptômes",
+      "description": "",
+      "question_text": "Avez-vous eu des ballonnements ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "bloating"
+    },
+    {
+      "id": 333,
+      "title": "Selles",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Êtes-vous allé(e) à la selle ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "bowel_movements"
+    },
+    {
+      "id": 221,
+      "title": "Brouillard cérébral",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous ressenti un brouillard cérébral ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "brain-fog"
+    },
+    {
+      "id": 388,
+      "title": "Frissons",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu des frissons ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "chills"
+    },
+    {
+      "id": 367,
+      "title": "Commotion cérébrale",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Vous vous sentez commotionné ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "concussion"
+    },
+    {
+      "id": 364,
+      "title": "Congestion",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Vous vous sentez congestionné ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "congestion"
+    },
+    {
+      "id": 218,
+      "title": "Constipation",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous été constipé(e) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "constipation"
+    },
+    {
+      "id": 56,
+      "title": "Symptômes de la COVID-19",
+      "category": "Santé et symptômes",
+      "description": "",
+      "question_text": "Vous présentez des symptômes de la COVID-19 ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "covid-19-symptoms"
+    },
+    {
+      "id": 366,
+      "title": "Dialyse",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Vous avez reçu un traitement de dialyse ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "dialysis"
+    },
+    {
+      "id": 389,
+      "title": "Diarrhée",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu de la diarrhée ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "diarrhea"
+    },
+    {
+      "id": 247,
+      "title": "Étourdissement / Vertiges",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous ressenti des vertiges ou des étourdissements aujourd'hui ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "dizzy-lightheadedness"
+    },
+    {
+      "id": 390,
+      "title": "Peau sèche",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Votre peau est-elle plus sèche que d’habitude ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "dry_skin"
+    },
+    {
+      "id": 93,
+      "title": "Niveau d'énergie",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Vous êtes-vous senti(e) en forme tout au long de la journée ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "energy-level"
+    },
+    {
+      "id": 211,
+      "title": "Fatigue",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous ressenti de la fatigue ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "fatigue"
+    },
+    {
+      "id": 122,
+      "title": "Fièvre",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu de la fièvre ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "fever"
+    },
+    {
+      "id": 220,
+      "title": "Fringales",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu des fringales ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "food-cravings"
+    },
+    {
+      "id": 368,
+      "title": "Sensibilité alimentaire",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous souffert d'une sensibilité alimentaire ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "food_sensistivity"
+    },
+    {
+      "id": 236,
+      "title": "Oubli",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous déjà eu des pertes de mémoire ou fait des oublis ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "forgetfulness"
+    },
+    {
+      "id": 217,
+      "title": "Gaz",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu des flatulences excessives ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "gas"
+    },
+    {
+      "id": 241,
+      "title": "Éclaircissement/perte de cheveux",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Vous avez remarqué des cheveux clairsemés ou une perte de cheveux ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "hair-thinning-loss"
+    },
+    {
+      "id": 177,
+      "title": "Maux de tête",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu des maux de tête ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "headache"
+    },
+    {
+      "id": 216,
+      "title": "Brûlures d'estomac",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu des brûlures d'estomac ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "heartburn"
+    },
+    {
+      "id": 244,
+      "title": "Palpitations cardiaques",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu des palpitations cardiaques aujourd'hui ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "heart-palpitations"
+    },
+    {
+      "id": 81,
+      "title": "Bouffées de chaleur pendant le sommeil",
+      "category": "Santé et symptômes",
+      "description": "",
+      "question_text": "Avez-vous eu des bouffées de chaleur pendant le sommeil ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "hot-flashes"
+    },
+    {
+      "id": 232,
+      "title": "Bouffées de chaleur pendant la journée",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous ressenti des bouffées de chaleur pendant la journée ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "hot-flashes-during-day"
+    },
+    {
+      "id": 365,
+      "title": "Indigestion",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous souffert d'indigestion ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "indigestion"
+    },
+    {
+      "id": 40,
+      "title": "Blessure",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous une blessure ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "injury"
+    },
+    {
+      "id": 240,
+      "title": "Douleurs ou raideurs articulaires",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Vous avez ressenti des douleurs ou des raideurs articulaires ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "joint-pain-or-stiffness"
+    },
+    {
+      "id": 178,
+      "title": "Migraine",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu une migraine ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "migraine"
+    },
+    {
+      "id": 144,
+      "title": "Symptômes de la variole du singe",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Vous présentez des symptômes de la variole du singe ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "monkeypox-symptoms"
+    },
+    {
+      "id": 214,
+      "title": "Douleurs musculaires/corporelles",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous ressenti des douleurs musculaires ou des courbatures ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "muscle/body-aches"
+    },
+    {
+      "id": 391,
+      "title": "Nausées",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous souffert de nausées ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "nausea"
+    },
+    {
+      "id": 264,
+      "title": "Cauchemar",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous fait un cauchemar ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "nightmare"
+    },
+    {
+      "id": 235,
+      "title": "Sueurs nocturnes",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Votre sommeil est perturbé par des sueurs nocturnes ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "night-sweats"
+    },
+    {
+      "id": 97,
+      "title": "Allergies saisonnières",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous déjà souffert d'allergies saisonnières ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "seasonal-allergies"
+    },
+    {
+      "id": 41,
+      "title": "Maladie",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Vous-êtes vous senti(e) malade ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "sickness"
+    },
+    {
+      "id": 242,
+      "title": "Changements cutanés",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous remarqué des changements cutanés, comme une sécheresse ou une sensibilité ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "skin-changes"
+    },
+    {
+      "id": 363,
+      "title": "Courbatures",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous souffert de douleurs musculaires ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "soreness"
+    },
+    {
+      "id": 233,
+      "title": "Sensibilité à la température",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous ressenti une sensibilité inhabituelle aux changements de température ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "temperature-sensitivity"
+    },
+    {
+      "id": 246,
+      "title": "Picotements / Engourdissements",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous ressenti des picotements ou des engourdissements au niveau des extrémités ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "tingling-numbness"
+    },
+    {
+      "id": 348,
+      "title": "Acouphènes",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous souffert d'acouphènes ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "tinnitus"
+    },
+    {
+      "id": 219,
+      "title": "Vomissements",
+      "category": "Santé et symptômes",
+      "description": null,
+      "question_text": "Avez-vous eu des vomissements ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vomiting"
+    },
+    {
+      "id": 257,
+      "title": "Anti-androgènes",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous pris des médicaments anti-androgènes (par exemple du Spironolactone) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "anti-androgen"
+    },
+    {
+      "id": 245,
+      "title": "Changements d'odeur corporelle",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous remarqué des changements de votre odeur corporelle aujourd'hui ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "body-odor-changes"
+    },
+    {
+      "id": 212,
+      "title": "Croissance des seins",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous remarqué une croissance des seins ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "breast-growth"
+    },
+    {
+      "id": 243,
+      "title": "Douleurs mammaires",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Vous avez ressenti une sensibilité des seins ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "breast-tenderness"
+    },
+    {
+      "id": 397,
+      "title": "Glaire cervicale : rose, marron ou beige",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Votre glaire cervicale est-elle rose, marron ou beige ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "cervical_mucus_pink_brown_or_tan"
+    },
+    {
+      "id": 260,
+      "title": "Clonidine",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous utilisé de la clonidine pour les symptômes de la ménopause (par exemple, les bouffées de chaleur ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "clonidine"
+    },
+    {
+      "id": 123,
+      "title": "Conception",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Essayez-vous d'avoir un bébé ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "conception"
+    },
+    {
+      "id": 248,
+      "title": "Irrégularité du cycle",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous déjà eu des cycles irréguliers ou constaté une absence de règles ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "cycle-irregularity"
+    },
+    {
+      "id": 229,
+      "title": "Libido diminuée",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous ressenti une baisse de la libido ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "decreased-libido"
+    },
+    {
+      "id": 262,
+      "title": "DHEA",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous pris des compléments de DHEA pour renforcer vos glandes surrénales ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "dhea"
+    },
+    {
+      "id": 252,
+      "title": "Œstrogène",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous pris des suppléments ou des patchs contenant uniquement des œstrogènes ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "estrogen"
+    },
+    {
+      "id": 259,
+      "title": "Gabapentine",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous utilisé de la gabapentine pour les symptômes de la ménopause ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "gabapentin"
+    },
+    {
+      "id": 249,
+      "title": "HRT",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous utilisé un traitement hormonal de substitution (THS) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "hrt"
+    },
+    {
+      "id": 228,
+      "title": "Augmentation de la libido",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous ressenti une augmentation de la libido ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "increased-libido"
+    },
+    {
+      "id": 128,
+      "title": "Dosage de l'hormone lutéinisante (LH)",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous fait un dosage de l'hormone lutéinisante ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "luteinizing-hormone-test"
+    },
+    {
+      "id": 82,
+      "title": "Crampes menstruelles",
+      "category": "Santé hormonale",
+      "description": "",
+      "question_text": "Avez-vous des crampes menstruelles ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "menstrual-cramps"
+    },
+    {
+      "id": 43,
+      "title": "Menstruation",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous vos règles ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "menstruation"
+    },
+    {
+      "id": 230,
+      "title": "Sautes d'humeur",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous eu des sautes d'humeur ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "mood-swings"
+    },
+    {
+      "id": 398,
+      "title": "Absence de flux menstruel",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Vous avez eu vos règles mais pas de flux menstruel ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "no_menstrual_flow"
+    },
+    {
+      "id": 79,
+      "title": "Ovulation",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Ovulez-vous ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "ovulation"
+    },
+    {
+      "id": 238,
+      "title": "Rapports sexuels douloureux",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous ressenti une gêne ou une douleur pendant les rapports sexuels ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "painful-intercourse"
+    },
+    {
+      "id": 231,
+      "title": "Douleur pelvienne",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous eu des douleurs pelviennes ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "pelvic-pain"
+    },
+    {
+      "id": 124,
+      "title": "Périménopause",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Ressentez-vous des symptômes de périménopause ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "perimenopause"
+    },
+    {
+      "id": 125,
+      "title": "Postménopause",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Ressentez-vous des symptômes de postménopause ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "postmenopause"
+    },
+    {
+      "id": 45,
+      "title": "Grossesse",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Êtes-vous enceinte ?",
+      "status": "active",
+      "sticky": true,
+      "internal_name": "pregnancy"
+    },
+    {
+      "id": 250,
+      "title": "Progestérone",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous pris des suppléments ou fait des injections de progestérone ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "progesterone"
+    },
+    {
+      "id": 251,
+      "title": "Crèmes à la progestérone",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous utilisé des crèmes à la progestérone en vente libre ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "progesterone-creams"
+    },
+    {
+      "id": 184,
+      "title": "Vous tirez votre lait maternel",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Tirez-vous votre lait maternel ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "pumping"
+    },
+    {
+      "id": 237,
+      "title": "Détérioration de la qualité du sommeil",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous constaté une diminution de la qualité de votre sommeil en raison des symptômes de la ménopause ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "sleep-quality-decline"
+    },
+    {
+      "id": 258,
+      "title": "Gel/crème de testostérone",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous utilisé du gel ou de la crème à la testostérone ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "testosterone-gel-cream"
+    },
+    {
+      "id": 256,
+      "title": "Suppléments de testostérone",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous pris des suppléments de testostérone ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "testosterone-supplements"
+    },
+    {
+      "id": 261,
+      "title": "Médicament pour la thyroïde",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous pris des médicaments pour la thyroïde afin de gérer les déséquilibres hormonaux ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "thyroid-medication"
+    },
+    {
+      "id": 239,
+      "title": "Symptômes urinaires",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous ressenti des symptômes urinaires (par exemple, urgence ou incontinence) ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "urinary-symptoms"
+    },
+    {
+      "id": 223,
+      "title": "Pertes vaginales crémeuses",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous remarqué des pertes vaginales crémeuses ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vaginal-discharge---creamy"
+    },
+    {
+      "id": 224,
+      "title": "Pertes vaginales blanc d'œuf",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous remarqué des pertes vaginales à la consistance d'un blanc d'œuf ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vaginal-discharge---egg-white"
+    },
+    {
+      "id": 225,
+      "title": "Pertes vaginales grises",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous remarqué des pertes vaginales grises ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vaginal-discharge---grey"
+    },
+    {
+      "id": 226,
+      "title": "Pertes vaginales collantes",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous remarqué des pertes vaginales collantes ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vaginal-discharge---sticky"
+    },
+    {
+      "id": 396,
+      "title": "Pertes vaginales - Aqueuses",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous remarqué des pertes vaginales aqueuses ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vaginal-discharge---watery"
+    },
+    {
+      "id": 227,
+      "title": "Sécheresse vaginale",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous ressenti une sécheresse vaginale ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vaginal-dryness"
+    },
+    {
+      "id": 253,
+      "title": "Crème vaginale à l'œstrogène",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous utilisé une crème vaginale à base d'œstrogènes ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vaginal-estrogen-cream"
+    },
+    {
+      "id": 254,
+      "title": "Anneau vaginal libérant des œstrogènes",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous utilisé un anneau vaginal libérant des œstrogènes ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vaginal-estrogen-rings"
+    },
+    {
+      "id": 255,
+      "title": "Comprimés de traitement hormonal vaginal",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous utilisé des comprimés de traitement hormonal vaginal ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vaginal-estrogen-tablets"
+    },
+    {
+      "id": 222,
+      "title": "Saignements vaginaux",
+      "category": "Santé hormonale",
+      "description": null,
+      "question_text": "Avez-vous remarqué des saignements vaginaux ?",
+      "status": "active",
+      "sticky": false,
+      "internal_name": "vaginal-spotting"
+    }
+  ]
+}

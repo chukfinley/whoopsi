@@ -16,19 +16,13 @@ pipeline: adaptive normalization → segment classification → deep postprocess
 → REM detection → awake overlay.
 """
 
-import sys
-from pathlib import Path
 from datetime import timedelta
 from collections import Counter
 
 import numpy as np
 import pandas as pd
 
-# Add sleep_algorithm.py to path
-SLEEP_ALGO_DIR = Path(__file__).resolve().parent.parent.parent.parent / "sleep"
-sys.path.insert(0, str(SLEEP_ALGO_DIR))
-
-from sleep_algorithm import (
+from common.sleep_algorithm import (
     compute_hypnogram,
     SleepPhase,
     SleepResult,

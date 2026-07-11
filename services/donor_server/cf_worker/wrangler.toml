@@ -1,0 +1,9 @@
+name = "whoop-donor"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# R2 bucket to hold donated blobs. Create it once:
+#   npx wrangler r2 bucket create whoop-donor-data
+[[r2_buckets]]
+binding = "DONOR_BUCKET"
+bucket_name = "whoop-donor-data"

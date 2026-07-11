@@ -358,8 +358,8 @@ def extract_whoop_labels(date_str):
     base = Path(__file__).resolve().parent.parent
     algo_dir = Path(__file__).resolve().parent
     candidates = [
-        base / "ble-sync" / "data" / "backup" / "api" / "deep_dive" / date_str / "sleep_lastnight.json",
-        base / "ble-sync" / "data" / "whoop_backup" / "deep_dive" / f"{date_str}.json",
+        base / "apps" / "ble-sync" / "data" / "backup" / "api" / "deep_dive" / date_str / "sleep_lastnight.json",
+        base / "apps" / "ble-sync" / "data" / "whoop_backup" / "deep_dive" / f"{date_str}.json",
         algo_dir / "whoop_backup" / "deep_dive" / f"{date_str}.json",
     ]
     text = None
@@ -966,7 +966,7 @@ def main():
 
     # Also load from ble-sync DB if it has more data
     base = Path(__file__).resolve().parent.parent
-    ble_db = base / "ble-sync" / "data" / "whoop_capture.db"
+    ble_db = base / "apps" / "ble-sync" / "data" / "whoop_capture.db"
     if ble_db.exists():
         print(f"  Also loading from {ble_db}...")
         df2 = load_from_db(ble_db)

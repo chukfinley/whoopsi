@@ -9,14 +9,87 @@ from pathlib import Path
 import requests
 
 COGNITO_URL = "https://api.prod.whoop.com/auth-service/v3/whoop/"
-CLIENT_ID = os.environ.get("WHOOP_COGNITO_CLIENT_ID", "")
-# Extract the Cognito Client ID from the official Whoop APK (decompile and search for "ClientId")
+
+DEFAULT_APP_VERSION = "5.443.0"
+DEFAULT_APP_VERSION_CODE = "426233"
+
+# Real headers used by Whoop Android app. Cloudflare blocks if UA looks suspicious.
+COGNITO_HEADERS = {
+    "Content-Type": "application/x-amz-json-1.1",
+    "X-Amz-Target": "AWSCognitoIdentityProviderService.InitiateAuth",
+    "User-Agent": (
+        "aws-sdk-kotlin/1.6.2 ua/2.1 api/cognito-identity-provider#1.6.2 "
+        "os/android#4.14.190 lang/kotlin#2.3.0 md/javaVersion#0 md/jvmName#Dalvik "
+        "md/jvmVersion#2.1.0 md/androidApiVersion#33 md/androidRelease#13 m/E,N, "
+        f"Whoop-Android\\{DEFAULT_APP_VERSION}"
+    ),
+    "X-Amz-User-Agent": "aws-sdk-kotlin/1.6.2",
+    "amz-sdk-invocation-id": "00000000-0000-0000-0000-000000000000",
+    "amz-sdk-request": "attempt=1; max=1",
+    "Accept-Encoding": "identity",
+    "x-whoop-package-name": "com.whoop.android",
+    "x-whoop-app-version": DEFAULT_APP_VERSION,
+    "x-whoop-app-version-code": DEFAULT_APP_VERSION_CODE,
+    "x-whoop-device-platform": "ANDROID",
+}
+
 TOKEN_DIR = Path.home() / ".whoop"
 TOKEN_FILE = TOKEN_DIR / "token.json"
 
 
+def _resolve_client_id(token_data: dict | None = None) -> str:
+    """Pick ClientId from env > token.json > JWT claim. Raise with hint if none."""
+    cid = os.environ.get("WHOOP_COGNITO_CLIENT_ID", "").strip()
+    if cid:
+        return cid
+    if token_data:
+        cid = token_data.get("client_id", "").strip()
+        if cid:
+            return cid
+        # Last resort: extract from existing access_token
+        claims = decode_jwt(token_data.get("access_token", ""))
+        cid = claims.get("client_id", "").strip()
+        if cid:
+            return cid
+    raise RuntimeError(
+        "Cognito ClientId missing. Set WHOOP_COGNITO_CLIENT_ID env var "
+        "or run `whoop login` (extracts ClientId from JWT)."
+    )
+
+
+def _post_cognito(payload: dict) -> dict:
+    """POST to Cognito with real Whoop headers. Surface useful errors."""
+    try:
+        resp = requests.post(
+            COGNITO_URL, json=payload, headers=COGNITO_HEADERS, timeout=30
+        )
+    except requests.RequestException as e:
+        raise RuntimeError(f"Cognito request failed: {e}")
+
+    ct = resp.headers.get("Content-Type", "")
+    if "json" not in ct:
+        snippet = resp.text[:200].replace("\n", " ")
+        raise RuntimeError(
+            f"Cognito non-JSON response (HTTP {resp.status_code}, {ct}). "
+            f"Likely Cloudflare block. Body: {snippet}"
+        )
+
+    try:
+        body = resp.json()
+    except ValueError:
+        raise RuntimeError(f"Cognito JSON parse failed (HTTP {resp.status_code})")
+
+    if resp.status_code != 200:
+        error = body.get("message") or body.get("__type") or "Unknown error"
+        raise RuntimeError(f"Cognito HTTP {resp.status_code}: {error}")
+
+    return body
+
+
 def decode_jwt(token: str) -> dict:
     """Decode JWT payload without verification."""
+    if not token:
+        return {}
     parts = token.split(".")
     if len(parts) != 3:
         return {}
@@ -29,32 +102,19 @@ def decode_jwt(token: str) -> dict:
 
 def login(email: str, password: str) -> dict:
     """Authenticate via Cognito. Returns token dict for persistence."""
-    resp = requests.post(
-        COGNITO_URL,
-        json={
-            "AuthFlow": "USER_PASSWORD_AUTH",
-            "ClientId": CLIENT_ID,
-            "AuthParameters": {"USERNAME": email, "PASSWORD": password},
-        },
-        headers={
-            "Content-Type": "application/x-amz-json-1.1",
-            "X-Amz-Target": "AWSCognitoIdentityProviderService.InitiateAuth",
-            "User-Agent": "Whoop-Android\\5.430.0",
-        },
-        timeout=30,
-    )
-
-    body = resp.json()
-    if resp.status_code != 200:
-        error = body.get("message", body.get("__type", "Unknown error"))
-        raise RuntimeError(f"Login failed: {error}")
+    client_id = _resolve_client_id()
+    body = _post_cognito({
+        "AuthFlow": "USER_PASSWORD_AUTH",
+        "ClientId": client_id,
+        "AuthParameters": {"USERNAME": email, "PASSWORD": password},
+    })
 
     if body.get("ChallengeName"):
         raise RuntimeError(f"Auth challenge required: {body['ChallengeName']}")
 
     result = body.get("AuthenticationResult", {})
     access = result.get("AccessToken")
-    refresh = result.get("RefreshToken")
+    refresh_tok = result.get("RefreshToken")
     if not access:
         raise RuntimeError("Login succeeded but no access token returned")
 
@@ -64,10 +124,11 @@ def login(email: str, password: str) -> dict:
 
     token_data = {
         "access_token": access,
-        "refresh_token": refresh,
+        "refresh_token": refresh_tok,
         "user_id": user_id,
         "email": email,
         "expires_at": expires_at,
+        "client_id": claims.get("client_id", client_id),
     }
     save_token(token_data)
     return token_data
@@ -79,25 +140,12 @@ def refresh(token_data: dict) -> dict:
     if not rt:
         raise RuntimeError("No refresh token available. Run: whoop login")
 
-    resp = requests.post(
-        COGNITO_URL,
-        json={
-            "AuthFlow": "REFRESH_TOKEN_AUTH",
-            "ClientId": CLIENT_ID,
-            "AuthParameters": {"REFRESH_TOKEN": rt},
-        },
-        headers={
-            "Content-Type": "application/x-amz-json-1.1",
-            "X-Amz-Target": "AWSCognitoIdentityProviderService.InitiateAuth",
-            "User-Agent": "Whoop-Android\\5.430.0",
-        },
-        timeout=30,
-    )
-
-    body = resp.json()
-    if resp.status_code != 200:
-        error = body.get("message", "Refresh failed")
-        raise RuntimeError(f"Token refresh failed: {error}")
+    client_id = _resolve_client_id(token_data)
+    body = _post_cognito({
+        "AuthFlow": "REFRESH_TOKEN_AUTH",
+        "ClientId": client_id,
+        "AuthParameters": {"REFRESH_TOKEN": rt},
+    })
 
     result = body.get("AuthenticationResult", {})
     access = result.get("AccessToken")
@@ -110,6 +158,7 @@ def refresh(token_data: dict) -> dict:
         "user_id", ""
     )
     token_data["expires_at"] = claims.get("exp", int(time.time()) + 86400)
+    token_data["client_id"] = claims.get("client_id", client_id)
     # Refresh token stays the same (long-lived)
     save_token(token_data)
     return token_data
@@ -138,12 +187,22 @@ def get_token() -> dict:
     if not td:
         raise RuntimeError("Not logged in. Run: whoop login")
 
+    # Backfill client_id from access_token JWT if missing (one-time migration)
+    if not td.get("client_id"):
+        claims = decode_jwt(td.get("access_token", ""))
+        cid = claims.get("client_id")
+        if cid:
+            td["client_id"] = cid
+            save_token(td)
+
     # Check expiry (refresh 5 min before actual expiry)
     if td.get("expires_at", 0) < time.time() + 300:
         try:
             td = refresh(td)
-        except RuntimeError:
-            raise RuntimeError("Token expired and refresh failed. Run: whoop login")
+        except RuntimeError as e:
+            raise RuntimeError(
+                f"Token expired and refresh failed: {e}\nRun: whoop login"
+            )
 
     return td
 

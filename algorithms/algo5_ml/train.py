@@ -48,7 +48,7 @@ def train_and_evaluate():
         return
 
     print(f"\nBuilding training data ({WINDOW_SEC}s windows, 50% overlap)...")
-    X, y, night_ids, night_dates = build_training_data(df, overlap=True)
+    X, y, night_ids, night_dates, _timestamps = build_training_data(df, overlap=True)
 
     if len(X) == 0:
         print("No training data! Check deep_dive directory for GT.")
@@ -139,7 +139,7 @@ def train_and_evaluate():
     # Train final model on all data
     print("Training final model on all data...")
     engine = MLScoringEngine()
-    engine.train_phase_model(X, y)
+    engine.train_phase_model(X, y, night_ids=night_ids)
 
     try:
         model = engine.phase_model

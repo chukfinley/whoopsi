@@ -1,0 +1,110 @@
+{
+  "target": "strain",
+  "n": 200,
+  "features": [
+    "zone13_min",
+    "zone45_min",
+    "strength_min",
+    "steps"
+  ],
+  "top": [
+    {
+      "complexity": 14,
+      "loss": 1.0399468,
+      "mae": 1.04,
+      "equation": "sqrt((zone45_min + -13.808401) + (zone13_min + sqrt(steps / 1.8087504))) + sqrt(zone45_min)"
+    },
+    {
+      "complexity": 12,
+      "loss": 1.1251574,
+      "mae": 1.125,
+      "equation": "sqrt((zone13_min + -13.534345) + sqrt(steps / 1.8202815)) + sqrt(zone45_min)"
+    },
+    {
+      "complexity": 10,
+      "loss": 1.3042574,
+      "mae": 1.304,
+      "equation": "log(steps * (sqrt(zone13_min) + 0.10525264)) + sqrt(zone45_min)"
+    },
+    {
+      "complexity": 9,
+      "loss": 1.398853,
+      "mae": 1.399,
+      "equation": "sqrt(zone45_min) + log(steps * (0.10525264 + zone13_min))"
+    },
+    {
+      "complexity": 8,
+      "loss": 1.4341122,
+      "mae": 1.434,
+      "equation": "sqrt(sqrt(steps)) + (sqrt(zone45_min) + -1.8535168)"
+    }
+  ],
+  "all": [
+    {
+      "complexity": 14,
+      "loss": 1.0399468,
+      "mae": 1.04,
+      "equation": "sqrt((zone45_min + -13.808401) + (zone13_min + sqrt(steps / 1.8087504))) + sqrt(zone45_min)"
+    },
+    {
+      "complexity": 12,
+      "loss": 1.1251574,
+      "mae": 1.125,
+      "equation": "sqrt((zone13_min + -13.534345) + sqrt(steps / 1.8202815)) + sqrt(zone45_min)"
+    },
+    {
+      "complexity": 10,
+      "loss": 1.3042574,
+      "mae": 1.304,
+      "equation": "log(steps * (sqrt(zone13_min) + 0.10525264)) + sqrt(zone45_min)"
+    },
+    {
+      "complexity": 9,
+      "loss": 1.398853,
+      "mae": 1.399,
+      "equation": "sqrt(zone45_min) + log(steps * (0.10525264 + zone13_min))"
+    },
+    {
+      "complexity": 8,
+      "loss": 1.4341122,
+      "mae": 1.434,
+      "equation": "sqrt(sqrt(steps)) + (sqrt(zone45_min) + -1.8535168)"
+    },
+    {
+      "complexity": 6,
+      "loss": 1.7100792,
+      "mae": 1.71,
+      "equation": "log(steps * (zone13_min + 0.10508561))"
+    },
+    {
+      "complexity": 5,
+      "loss": 1.7366086,
+      "mae": 1.737,
+      "equation": "(steps * 0.0007253821) - -2.0188365"
+    },
+    {
+      "complexity": 4,
+      "loss": 2.1585107,
+      "mae": 2.159,
+      "equation": "sqrt(zone13_min) + 6.3999953"
+    },
+    {
+      "complexity": 3,
+      "loss": 2.2256968,
+      "mae": 2.226,
+      "equation": "steps * 0.0008767"
+    },
+    {
+      "complexity": 2,
+      "loss": 2.8843224,
+      "mae": 2.884,
+      "equation": "log(steps)"
+    },
+    {
+      "complexity": 1,
+      "loss": 3.0879996,
+      "mae": 3.088,
+      "equation": "7.0867743"
+    }
+  ]
+}

@@ -214,8 +214,8 @@ def get_sleep_window(df, day):
 def extract_whoop_labels(date_str):
     base = Path(__file__).resolve().parent.parent
     candidates = [
-        base / "ble-sync" / "data" / "backup" / "api" / "deep_dive" / date_str / "sleep_lastnight.json",
-        base / "ble-sync" / "data" / "whoop_backup" / "deep_dive" / f"{date_str}.json",
+        base / "apps" / "ble-sync" / "data" / "backup" / "api" / "deep_dive" / date_str / "sleep_lastnight.json",
+        base / "apps" / "ble-sync" / "data" / "whoop_backup" / "deep_dive" / f"{date_str}.json",
     ]
     text = None
     for sln in candidates:

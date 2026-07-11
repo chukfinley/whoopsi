@@ -1,0 +1,8 @@
+{
+  "n_feats": 137,
+  "awake_auc": 0.90245544184422,
+  "rem_auc": 0.9039550746874826,
+  "n_rr": 0,
+  "rr_feats": [],
+  "n_estimators": 350
+}

@@ -21,11 +21,11 @@ DATA_RECOVERY_SUMMARY.md
 README_DATA_RECOVERY.md
 
 # BLE sync app data (backups, exports, dashboards with personal data)
-ble-sync/data/backup/
-ble-sync/data/whoop_backup/
-ble-sync/data/whoop_export/
-ble-sync/data/*.html
-ble-sync/data/*.db
+apps/ble-sync/data/backup/
+apps/ble-sync/data/whoop_backup/
+apps/ble-sync/data/whoop_export/
+apps/ble-sync/data/*.html
+apps/ble-sync/data/*.db
 
 # Algorithm raw data (sensor databases, ground truth scores)
 algorithms/data/raw/
@@ -39,17 +39,17 @@ algorithms/*.html
 # Android
 *.apk
 *.aab
-ble-sync/.gradle/
-ble-sync/app/build/
-ble-sync/build/
-ble-sync/local.properties
+apps/ble-sync/.gradle/
+apps/ble-sync/app/build/
+apps/ble-sync/build/
+apps/ble-sync/local.properties
 
 # Flutter
-app/build/
-app/.dart_tool/
-app/.flutter-plugins
-app/.flutter-plugins-dependencies
-app/.metadata
+apps/app/build/
+apps/app/.dart_tool/
+apps/app/.flutter-plugins
+apps/app/.flutter-plugins-dependencies
+apps/app/.metadata
 
 # Python
 __pycache__/
@@ -146,3 +146,26 @@ algorithms/algo12_seq/daily_scores.json
 algorithms/algo12_seq/preds/
 algorithms/**/__pycache__/
 algorithms/algo5_boost_tune.json
+
+# =============================================================================
+# REPO REORG (2026-07) — relocated buckets
+# =============================================================================
+# Large reverse-engineering workspaces (decompiled IPA/APK, Ghidra) — never commit
+research/
+# Relocated capture staging (HARs, sensor DBs, cloud exports) — already matched by *.har/*.db
+data/captures/
+# Relocated personal/internal notes (were at repo root)
+docs/internal/
+
+# Relocated algorithm scratch (dashboards regenerate, logs are noise)
+algorithms/output/
+
+# =============================================================================
+# BUILD/RUN ARTIFACTS & CACHES (keep on disk, never commit)
+# =============================================================================
+*.log
+*.pkl
+*_cache.json
+*_cache.pkl
+algorithms/**/*.npz
+algorithms/**/*.npy

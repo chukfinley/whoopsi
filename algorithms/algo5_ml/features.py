@@ -18,13 +18,15 @@ from collections import Counter
 
 from common.preprocessing import compute_rhr
 
-DEEP_DIVE_DIR = (
-    Path(__file__).resolve().parent.parent.parent
-    / "whoop-companion"
-    / "data"
-    / "whoop_backup"
-    / "deep_dive"
-)
+# Search multiple locations for deep-dive JSONs
+_PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+_DEEP_DIVE_DIRS = [
+    _PROJECT_ROOT / "whoop_backup" / "deep_dive",          # new location
+    _PROJECT_ROOT / "apps" / "ble-sync" / "data" / "whoop_backup" / "deep_dive",  # old location
+    _PROJECT_ROOT / "whoop-companion" / "data" / "whoop_backup" / "deep_dive",  # legacy
+]
+# Pick the first that exists, or fall back to first
+DEEP_DIVE_DIR = next((d for d in _DEEP_DIVE_DIRS if d.exists()), _DEEP_DIVE_DIRS[0])
 PHASE_MAP = {
     "AWAKE": "awake",
     "LIGHT_SLEEP": "light",
@@ -38,9 +40,12 @@ WINDOW_SEC = 120  # 2-minute windows (was 300)
 STRIDE_SEC = 60  # 1-minute stride (was 150)
 
 
-def compute_lf_hf_ratio(rr_values):
-    """Compute LF/HF ratio from RR intervals using Welch PSD."""
+def compute_lf_hf_ratio(rr_values, return_bands=False):
+    """Compute LF/HF ratio from RR intervals using Welch PSD.
+    If return_bands=True, returns (ratio, vlf, lf, hf, total)."""
     if len(rr_values) < 30:
+        if return_bands:
+            return 1.0, 0.0, 0.0, 0.0, 0.0
         return 1.0
 
     from scipy.interpolate import interp1d
@@ -50,11 +55,15 @@ def compute_lf_hf_ratio(rr_values):
     cumtime = np.cumsum(rr) / 1000.0
     cumtime -= cumtime[0]
     if cumtime[-1] < 15:
+        if return_bands:
+            return 1.0, 0.0, 0.0, 0.0, 0.0
         return 1.0
 
     fs = 4.0
     t_uniform = np.arange(0, cumtime[-1], 1.0 / fs)
     if len(t_uniform) < 32:
+        if return_bands:
+            return 1.0, 0.0, 0.0, 0.0, 0.0
         return 1.0
 
     f_interp = interp1d(cumtime, rr, kind="linear", fill_value="extrapolate")
@@ -63,19 +72,37 @@ def compute_lf_hf_ratio(rr_values):
 
     nperseg = min(128, len(rr_uniform))
     if nperseg < 16:
+        if return_bands:
+            return 1.0, 0.0, 0.0, 0.0, 0.0
         return 1.0
 
     freqs, psd = welch(rr_uniform, fs=fs, nperseg=nperseg)
 
+    vlf_mask = (freqs >= 0.003) & (freqs < 0.04)
     lf_mask = (freqs >= 0.04) & (freqs <= 0.15)
     hf_mask = (freqs >= 0.15) & (freqs <= 0.40)
 
-    lf_power = np.trapezoid(psd[lf_mask], freqs[lf_mask]) if lf_mask.any() else 0
-    hf_power = np.trapezoid(psd[hf_mask], freqs[hf_mask]) if hf_mask.any() else 0
+    vlf_power = float(np.trapezoid(psd[vlf_mask], freqs[vlf_mask])) if vlf_mask.any() else 0.0
+    lf_power = float(np.trapezoid(psd[lf_mask], freqs[lf_mask])) if lf_mask.any() else 0.0
+    hf_power = float(np.trapezoid(psd[hf_mask], freqs[hf_mask])) if hf_mask.any() else 0.0
 
     if hf_power < 1e-10:
-        return 5.0
-    return float(lf_power / hf_power)
+        ratio = 5.0
+    else:
+        ratio = float(lf_power / hf_power)
+
+    if return_bands:
+        return ratio, vlf_power, lf_power, hf_power, lf_power + hf_power + vlf_power
+    return ratio
+
+
+def _find_deep_dive_file(date_str):
+    """Find deep-dive JSON in any of the known directories."""
+    for d in _DEEP_DIVE_DIRS:
+        f = d / f"{date_str}.json"
+        if f.exists():
+            return f
+    return None
 
 
 def _parse_deep_dive_sleep_bounds(date_str):
@@ -85,8 +112,8 @@ def _parse_deep_dive_sleep_bounds(date_str):
     Uses exact ISO timestamps from header for start/end, and fractional
     time_bound_ranges mapped to second-level precision.
     """
-    f = DEEP_DIVE_DIR / f"{date_str}.json"
-    if not f.exists():
+    f = _find_deep_dive_file(date_str)
+    if f is None:
         return None, None, None
 
     data = json.load(open(f))
@@ -158,8 +185,8 @@ def extract_whoop_timeline(date_str):
 
 def extract_stress_timeline(date_str):
     """Extract per-minute stress level from deep_dive sleep_stress graph."""
-    f = DEEP_DIVE_DIR / f"{date_str}.json"
-    if not f.exists():
+    f = _find_deep_dive_file(date_str)
+    if f is None:
         return None
 
     data = json.load(open(f))
@@ -217,10 +244,78 @@ def extract_stress_timeline(date_str):
     return None
 
 
+def _parse_deep_dive_stress(date_str):
+    """Parse stress timeseries from deep_dive JSON.
+
+    Returns dict mapping unix_timestamp (int) -> stress_value (float).
+    Returns empty dict if stress section not found.
+    """
+    f = _find_deep_dive_file(date_str)
+    if f is None:
+        return {}
+
+    data = json.load(open(f))
+    last = data.get("last_night", {})
+
+    # Get sleep start/end timestamps
+    header = last.get("header_section")
+    if not header:
+        return {}
+    dest = header.get("destination")
+    if not dest:
+        return {}
+    params = dest.get("parameters", {})
+    start_str = params.get("start_time")
+    end_str = params.get("end_time")
+    if not start_str or not end_str:
+        return {}
+
+    start = datetime.fromisoformat(start_str.replace("Z", "+00:00"))
+    end = datetime.fromisoformat(end_str.replace("Z", "+00:00"))
+    start_ts = start.timestamp()
+    end_ts = end.timestamp()
+    total_secs = end_ts - start_ts
+    if total_secs <= 0:
+        return {}
+
+    # Find sleep_stress section
+    for section in last.get("sections", []):
+        for item in section.get("items", []):
+            c = item.get("content", {})
+            if c.get("id") != "sleep_stress":
+                continue
+            for cc in c.get("card_content", []):
+                inner = cc.get("content", {})
+                for plot in inner.get("plots", []):
+                    # Search by plot id="stress" for safety, fall back to first plot
+                    plot_data = plot.get("plot", plot)
+                    segments = plot_data.get("segments", [])
+                    if not segments:
+                        continue
+                    points = segments[0].get("points", [])
+                    if not points:
+                        continue
+
+                    stress_ts = {}
+                    for pt in points:
+                        x = pt.get("position_x", 0)
+                        details = pt.get("data_scrubber_details", {})
+                        val_str = details.get("value_display", "0")
+                        try:
+                            stress_val = float(val_str)
+                        except (ValueError, TypeError):
+                            continue
+                        ts = round(start_ts + x * total_secs)
+                        stress_ts[ts] = stress_val
+                    return stress_ts
+
+    return {}
+
+
 def extract_deep_dive_metrics(date_str):
     """Extract all available GT metrics from a deep_dive JSON."""
-    f = DEEP_DIVE_DIR / f"{date_str}.json"
-    if not f.exists():
+    f = _find_deep_dive_file(date_str)
+    if f is None:
         return {}
 
     data = json.load(open(f))
@@ -297,8 +392,31 @@ def extract_deep_dive_metrics(date_str):
     return metrics
 
 
+def _sample_entropy(data, m=2, r_factor=0.2):
+    """Fast sample entropy for short time series."""
+    N = len(data)
+    if N < 10:
+        return 1.0
+    r = r_factor * np.std(data)
+    if r < 1e-10:
+        return 0.0
+    # Use vectorized distance computation for speed
+    def _count(length):
+        templates = np.array([data[i:i+length] for i in range(N - length)])
+        count = 0
+        for i in range(len(templates)):
+            dists = np.max(np.abs(templates[i+1:] - templates[i]), axis=1)
+            count += np.sum(dists < r)
+        return count
+    B = _count(m)
+    A = _count(m + 1)
+    if B == 0:
+        return 0.0
+    return float(-np.log(A / B)) if A > 0 else 2.0
+
+
 def extract_window_features(
-    chunk, rhr, sleep_start_ts=None, sleep_end_ts=None, prev_features=None, history=None
+    chunk, rhr, sleep_start_ts=None, sleep_end_ts=None, prev_features=None, history=None, night_stats=None
 ):
     """Extract features from a single time window of sensor data.
 
@@ -331,6 +449,29 @@ def extract_window_features(
     hr_p90 = float(np.percentile(hr_v, 90)) if len(hr_v) > 4 else hr_max
     hr_above_rhr = hr_mean - rhr
     hr_range = hr_max - hr_min
+
+    # Night-relative HR features (helps identify deep sleep by absolute position in night)
+    if night_stats is not None:
+        night_p5 = night_stats.get("p5", hr_mean)
+        night_p10 = night_stats.get("p10", hr_mean)
+        night_median = night_stats.get("median", hr_mean)
+        night_p95 = night_stats.get("p95", hr_mean)
+        night_range = max(night_p95 - night_p5, 1.0)
+        hr_vs_night_pct = (hr_mean - night_p5) / night_range  # 0=deep (lowest), 1=elevated
+        hr_below_night_p10 = float(np.mean(hr_v < night_p10)) if len(hr_v) > 0 else 0.5
+        hr_vs_night_median = float(hr_mean - night_median)  # negative=deep, positive=REM
+    else:
+        hr_vs_night_pct = 0.5
+        hr_below_night_p10 = 0.0
+        hr_vs_night_median = 0.0
+
+    # Per-night z-scored HR (helps on nights with flat/unusual absolute HR)
+    if night_stats is not None:
+        hr_night_mean = night_stats.get("hr_mean_night", hr_mean)
+        hr_night_std = max(night_stats.get("hr_std_night", 1.0), 0.5)
+        hr_z = float((hr_mean - hr_night_mean) / hr_night_std)
+    else:
+        hr_z = 0.0
 
     if len(hr_v) > 10:
         x = np.arange(len(hr_v))
@@ -378,6 +519,27 @@ def extract_window_features(
     # Normalized HR range (range / rhr)
     hr_range_norm = hr_range / rhr if rhr > 30 else 0.0
 
+    # --- Deep sleep detection features ---
+    # HR stability: inverse of CV, high = very stable HR (deep sleep signature)
+    hr_stability = 1.0 / max(hr_cv, 0.01) if hr_cv > 0 else 100.0
+    hr_stability = min(hr_stability, 100.0)  # cap at 100
+
+    # Binary flag: HR range in window < 5 bpm (very stable → deep)
+    hr_range_below_5 = 1.0 if hr_range < 5.0 else 0.0
+
+    # Combined deep sleep likelihood: low variability + low HR relative to resting
+    _deep_cv = max(0, 1.0 - hr_cv * 10)  # 1.0 when cv<0.1, 0.0 when cv>0.1
+    _deep_hr = max(0, 1.0 - hr_above_rhr / 15.0)  # 1.0 when HR near resting, 0.0 when far
+    deep_likelihood = _deep_cv * _deep_hr  # 0 to 1, high = deep-like
+
+    # Window stability relative to whole-night variability
+    if night_stats is not None:
+        night_hr_range = night_stats.get("p95", 80) - night_stats.get("p5", 50)
+        stability_vs_night = 1.0 - (hr_range / max(night_hr_range, 1.0))  # positive = more stable than average
+        stability_vs_night = max(-1.0, min(1.0, stability_vs_night))
+    else:
+        stability_vs_night = 0.0
+
     # --- HRV / RR features ---
     rmssd = 0.0
     sdnn = 0.0
@@ -386,6 +548,10 @@ def extract_window_features(
     rr_std = 0.0
     rr_trend = 0.0
     lf_hf = 1.0
+    vlf_power = 0.0
+    lf_power_abs = 0.0
+    hf_power_abs = 0.0
+    total_power = 0.0
     hrv_available = 0.0
 
     rr_cv = 0.0
@@ -396,6 +562,7 @@ def extract_window_features(
         hrv_available = 1.0
         diffs = np.diff(rr)
         clean_diffs = diffs[np.abs(diffs) < 300]
+
         if len(clean_diffs) > 2:
             rmssd = float(np.sqrt(np.mean(clean_diffs**2)))
             pnn50 = float(np.sum(np.abs(clean_diffs) > 50) / len(clean_diffs) * 100)
@@ -406,7 +573,7 @@ def extract_window_features(
         if len(rr) > 10:
             x = np.arange(len(rr))
             rr_trend = float(np.polyfit(x, rr, 1)[0]) * len(rr)
-        lf_hf = compute_lf_hf_ratio(rr)
+        lf_hf, vlf_power, lf_power_abs, hf_power_abs, total_power = compute_lf_hf_ratio(rr, return_bands=True)
 
         # RR coefficient of variation — high in REM, low in Deep
         rr_cv = float(rr_std / rr_mean) if rr_mean > 0 else 0.0
@@ -418,6 +585,18 @@ def extract_window_features(
                 rr_counts, _ = np.histogram(rr, bins=rr_bins)
                 rr_probs = rr_counts[rr_counts > 0] / rr_counts.sum()
                 rr_entropy = float(-np.sum(rr_probs * np.log2(rr_probs)))
+
+    # --- Poincaré plot features ---
+    sd1 = sd2 = sd1_sd2_ratio = 0.0
+    if len(rr) > 5:
+        rr_diffs = np.diff(rr)
+        sd1 = float(np.std(rr_diffs) / np.sqrt(2))
+        sd2_sq = 2 * np.var(rr) - sd1**2
+        sd2 = float(np.sqrt(max(sd2_sq, 0.0001)))
+        sd1_sd2_ratio = sd1 / sd2 if sd2 > 0.01 else 1.0
+
+    # --- Sample entropy of RR intervals ---
+    rr_sampen = _sample_entropy(rr) if len(rr) >= 20 else 1.0
 
     # --- Movement features ---
     mv_mean = float(np.mean(mv))
@@ -470,6 +649,47 @@ def extract_window_features(
     spo2_mean = float(np.mean(spo2_vals)) if len(spo2_vals) > 0 else 97.0
     spo2_min = float(np.min(spo2_vals)) if len(spo2_vals) > 0 else 95.0
 
+    # --- Skin temperature features (AS6221 sensor) ---
+    temp_mean = 0.0
+    temp_std = 0.0
+    temp_range = 0.0
+    temp_vs_night = 0.0
+    if 'skin_temp' in chunk.columns:
+        temp_vals = chunk['skin_temp'].values
+        temp_valid = temp_vals[(temp_vals > 25) & (temp_vals < 42)]
+        if len(temp_valid) >= 10:
+            temp_mean = float(np.mean(temp_valid))
+            temp_std = float(np.std(temp_valid))
+            temp_range = float(np.max(temp_valid) - np.min(temp_valid))
+
+    # Night-relative temperature (key for awake detection:
+    # negative = cooler than night median = more likely awake)
+    if night_stats is not None and night_stats.get("temp_median") is not None:
+        if temp_mean > 0:
+            temp_vs_night = float(temp_mean - night_stats["temp_median"])
+
+    # --- PPG optical sensor features ---
+    ppg_amp_mean = 0.0
+    ppg_amp_std = 0.0
+    ppg_amp_cv = 0.0
+    red_ir_ratio = 0.0
+    signal_quality = 0.0
+    if 'ppg_amplitude' in chunk.columns:
+        ppg_amp = chunk['ppg_amplitude'].values
+        ppg_valid = ppg_amp[ppg_amp > 0]
+        if len(ppg_valid) >= 10:
+            ppg_amp_mean = float(np.mean(ppg_valid))
+            ppg_amp_std = float(np.std(ppg_valid))
+            ppg_amp_cv = ppg_amp_std / max(ppg_amp_mean, 1.0)
+        red = chunk['red_led'].values
+        ir = chunk['ir_led'].values
+        red_valid = red[red > 0]
+        ir_valid = ir[ir > 0]
+        red_ir_ratio = float(np.mean(red_valid) / max(np.mean(ir_valid), 1.0)) if len(red_valid) > 5 and len(ir_valid) > 5 else 0.0
+        sig_conf = chunk['signal_conf'].values
+        sig_valid = sig_conf[sig_conf > 0]
+        signal_quality = float(np.mean(sig_valid)) if len(sig_valid) > 5 else 0.0
+
     # --- Temporal features ---
     mid_ts = chunk.iloc[len(chunk) // 2]["timestamp"]
 
@@ -496,6 +716,13 @@ def extract_window_features(
     hr_mv_interaction = hr_above_rhr * mv_mean
     hrv_hr_ratio = rmssd / hr_mean if hr_mean > 0 else 0
     autonomic_balance = lf_hf * mv_mean
+
+    # --- HR local baseline deviation ---
+    hr_above_local_p25 = hr_above_rhr  # default
+    if history and len(history) >= 3:
+        recent_hrs = [h.get("hr_mean", hr_mean) for h in history[-10:]]
+        local_p25 = float(np.percentile(recent_hrs, 25))
+        hr_above_local_p25 = hr_mean - local_p25
 
     # --- Delta from previous window ---
     delta_hr = 0.0
@@ -542,6 +769,36 @@ def extract_window_features(
     hr_dev_from_roll = hr_mean - roll_hr_mean
     hr_dev_from_roll10 = hr_mean - roll10_hr_mean
 
+    # --- 30-minute context features (15 windows x 2 min) ---
+    roll30_hr_trend = 0.0
+    roll30_hrv_std = 0.0
+    roll30_hr_range = 0.0
+    if history and len(history) >= 15:
+        recent_30 = history[-15:]
+        hr_means_30 = [h.get('hr_mean', 0) for h in recent_30]
+        hrv_means_30 = [h.get('rmssd', 0) for h in recent_30]
+
+        roll30_hr_trend = float(np.polyfit(range(len(hr_means_30)), hr_means_30, 1)[0]) if len(hr_means_30) > 2 else 0.0  # HR slope over 30 min
+        roll30_hrv_std = float(np.std(hrv_means_30))  # HRV variability over 30 min
+        roll30_hr_range = float(max(hr_means_30) - min(hr_means_30))  # HR range over 30 min
+
+    # --- 90-minute context features (45 windows = one full sleep cycle) ---
+    roll90_hr_std = 0.0
+    roll90_hrv_trend = 0.0
+    hr_cycle_position = 0.0
+    if history and len(history) >= 45:
+        cycle = history[-45:]
+        hr_means_cycle = [h.get('hr_mean', 0) for h in cycle]
+        hrv_means_cycle = [h.get('rmssd', 0) for h in cycle]
+
+        roll90_hr_std = float(np.std(hr_means_cycle))  # HR variability over full cycle
+        roll90_hrv_trend = float(np.polyfit(range(len(hrv_means_cycle)), hrv_means_cycle, 1)[0]) if len(hrv_means_cycle) > 2 else 0.0  # HRV trend over cycle
+
+        # Position within sleep cycle: is HR currently rising (toward REM) or falling (toward deep)?
+        cycle_first_half = hr_means_cycle[:22]
+        cycle_second_half = hr_means_cycle[22:]
+        hr_cycle_position = float(np.mean(cycle_second_half) - np.mean(cycle_first_half))  # positive = HR rising = approaching REM
+
     # --- Sequence context: values from prev 1-3 windows ---
     prev1_hr = prev_features.get("hr_mean", hr_mean) if prev_features else hr_mean
     prev1_mv = prev_features.get("mv_mean", mv_mean) if prev_features else mv_mean
@@ -550,11 +807,11 @@ def extract_window_features(
     prev2_hr = hr_mean
     prev2_mv = mv_mean
     prev3_hr = hr_mean
-    if history and len(history) >= 1:
-        prev2_hr = history[-1].get("hr_mean", hr_mean)
-        prev2_mv = history[-1].get("mv_mean", mv_mean)
     if history and len(history) >= 2:
-        prev3_hr = history[-2].get("hr_mean", hr_mean)
+        prev2_hr = history[-2].get("hr_mean", hr_mean)
+        prev2_mv = history[-2].get("mv_mean", mv_mean)
+    if history and len(history) >= 3:
+        prev3_hr = history[-3].get("hr_mean", hr_mean)
 
     # HR delta from 2 windows ago to 1 window ago
     prev1_hr_delta = prev1_hr - prev2_hr
@@ -660,6 +917,17 @@ def extract_window_features(
         "gyro_std": gyro_std,
         "spo2_mean": spo2_mean,
         "spo2_min": spo2_min,
+        # Skin temperature (4)
+        "temp_mean": temp_mean,
+        "temp_std": temp_std,
+        "temp_range": temp_range,
+        "temp_vs_night": temp_vs_night,
+        # PPG optical sensor (5)
+        "ppg_amp_mean": ppg_amp_mean,
+        "ppg_amp_std": ppg_amp_std,
+        "ppg_amp_cv": ppg_amp_cv,
+        "red_ir_ratio": red_ir_ratio,
+        "signal_quality": signal_quality,
         # Temporal (6)
         "hours_since_onset": hours_since_onset,
         "fraction_of_night": fraction_of_night,
@@ -689,6 +957,14 @@ def extract_window_features(
         "roll10_mv_mean": roll10_mv_mean,
         "hr_dev_from_roll": hr_dev_from_roll,
         "hr_dev_from_roll10": hr_dev_from_roll10,
+        # 30-min rolling (3)
+        "roll30_hr_trend": roll30_hr_trend,
+        "roll30_hrv_std": roll30_hrv_std,
+        "roll30_hr_range": roll30_hr_range,
+        # 90-min rolling / sleep cycle (3)
+        "roll90_hr_std": roll90_hr_std,
+        "roll90_hrv_trend": roll90_hrv_trend,
+        "hr_cycle_position": hr_cycle_position,
         # Sequence context (9)
         "prev1_hr": prev1_hr,
         "prev1_mv": prev1_mv,
@@ -706,12 +982,36 @@ def extract_window_features(
         "cumulative_deep_proxy": cumulative_deep_proxy,
         "cumulative_rem_proxy": cumulative_rem_proxy,
         "cumulative_awake_proxy": cumulative_awake_proxy,
+        # Poincaré (3)
+        "sd1": sd1,
+        "sd2": sd2,
+        "sd1_sd2_ratio": sd1_sd2_ratio,
+        # Sample entropy (1)
+        "rr_sampen": rr_sampen,
+        # Spectral bands (4)
+        "vlf_power": vlf_power,
+        "lf_power_abs": lf_power_abs,
+        "hf_power_abs": hf_power_abs,
+        "total_power": total_power,
+        # HR local baseline (1)
+        "hr_above_local_p25": hr_above_local_p25,
+        # Night-relative HR (3)
+        "hr_vs_night_pct": hr_vs_night_pct,
+        "hr_below_night_p10": hr_below_night_p10,
+        "hr_vs_night_median": hr_vs_night_median,
+        # Deep sleep detection (4)
+        "hr_stability": hr_stability,
+        "hr_range_below_5": hr_range_below_5,
+        "deep_likelihood": deep_likelihood,
+        "stability_vs_night": stability_vs_night,
+        # Night z-scored (1)
+        "hr_z": hr_z,
     }
     return features
 
 
 FEATURE_NAMES = [
-    # HR (11)
+    # HR basic (11)
     "hr_mean",
     "hr_median",
     "hr_std",
@@ -743,7 +1043,17 @@ FEATURE_NAMES = [
     "hrv_available",
     "rr_cv",
     "rr_entropy",
-    # Movement (12)
+    # Poincaré / entropy (5)
+    "sd1",
+    "sd2",
+    "sd1_sd2_ratio",
+    "rr_sampen",
+    "vlf_power",
+    # Spectral (3)
+    "lf_power_abs",
+    "hf_power_abs",
+    "total_power",
+    # Movement (9)
     "mv_mean",
     "mv_std",
     "mv_max",
@@ -753,6 +1063,7 @@ FEATURE_NAMES = [
     "mv_zcr",
     "mv_active_frac",
     "mv_burst_count",
+    # Accel (3)
     "acc_x_std",
     "acc_y_std",
     "acc_mag_std",
@@ -761,11 +1072,9 @@ FEATURE_NAMES = [
     "gyro_std",
     "spo2_mean",
     "spo2_min",
-    # Temporal (6)
+    # Temporal (4) — circadian removed (hurts daytime sleep, confirmed by ablation)
     "hours_since_onset",
     "fraction_of_night",
-    "circadian_sin",
-    "circadian_cos",
     "ultradian_sin",
     "ultradian_cos",
     # Cross (3)
@@ -777,20 +1086,7 @@ FEATURE_NAMES = [
     "delta_mv",
     "delta_hrv",
     "delta_lf_hf",
-    # 3-window rolling (5)
-    "roll_hr_mean",
-    "roll_hr_std",
-    "roll_mv_mean",
-    "roll_mv_std",
-    "roll_hrv_mean",
-    # 10-window rolling (6)
-    "roll10_hr_mean",
-    "roll10_hr_std",
-    "roll10_lf_hf_mean",
-    "roll10_mv_mean",
-    "hr_dev_from_roll",
-    "hr_dev_from_roll10",
-    # Sequence context (9)
+    # Sequence (9)
     "prev1_hr",
     "prev1_mv",
     "prev1_hrv",
@@ -800,13 +1096,58 @@ FEATURE_NAMES = [
     "prev1_hr_delta",
     "hr_trend_5win",
     "mv_trend_5win",
-    # Sleep architecture (6)
+    # Rolling 3-win (5)
+    "roll_hr_mean",
+    "roll_hr_std",
+    "roll_mv_mean",
+    "roll_mv_std",
+    "roll_hrv_mean",
+    # Rolling 10-win (6)
+    "roll10_hr_mean",
+    "roll10_hr_std",
+    "roll10_lf_hf_mean",
+    "roll10_mv_mean",
+    "hr_dev_from_roll",
+    "hr_dev_from_roll10",
+    # Architecture (6)
     "expected_cycle_phase",
     "sleep_cycle_number",
     "cumulative_sleep_hrs",
     "cumulative_deep_proxy",
     "cumulative_rem_proxy",
     "cumulative_awake_proxy",
+    # Night-relative HR (3)
+    "hr_vs_night_pct",
+    "hr_below_night_p10",
+    "hr_vs_night_median",
+    # HR stability (4)
+    "hr_stability",
+    "hr_range_below_5",
+    "deep_likelihood",
+    "stability_vs_night",
+    # Night-relative local (2)
+    "hr_above_local_p25",
+    "stress_mean",
+    # Temperature (4)
+    "temp_mean",
+    "temp_std",
+    "temp_range",
+    "temp_vs_night",
+    # PPG (5)
+    "ppg_amp_mean",
+    "ppg_amp_std",
+    "ppg_amp_cv",
+    "red_ir_ratio",
+    "signal_quality",
+    # Sleep cycle (6)
+    "roll30_hr_trend",
+    "roll30_hrv_std",
+    "roll30_hr_range",
+    "roll90_hr_std",
+    "roll90_hrv_trend",
+    "hr_cycle_position",
+    # Night z-scored (1)
+    "hr_z",
 ]
 
 
@@ -832,8 +1173,10 @@ def build_training_data(df, overlap=True):
     all_features = []
     all_labels = []
     all_night_ids = []
+    all_timestamps = []
     night_dates = []
     night_idx = 0
+    seen_sleep_windows = set()  # deduplicate nights with same sleep window
 
     for date_str in sensor_dates:
         # Use per-second GT for precise labeling
@@ -841,21 +1184,85 @@ def build_training_data(df, overlap=True):
         if second_gt is None or len(second_gt) < 600:
             continue
 
-        parts = date_str.split("-")
-        day_date = date_cls(int(parts[0]), int(parts[1]), int(parts[2]))
-        day_df = df[df["date"] == day_date]
-        mask = (day_df["timestamp"] >= start_ts) & (day_df["timestamp"] <= end_ts)
-        sleep_df = day_df[mask]
+        # Parse stress timeseries for this night
+        stress_ts = _parse_deep_dive_stress(date_str)
 
-        if len(sleep_df) < WINDOW_SEC:
+        # Skip duplicate sleep windows (e.g., same start_ts appearing under two dates)
+        window_key = (start_ts, end_ts)
+        if window_key in seen_sleep_windows:
             continue
+        seen_sleep_windows.add(window_key)
+
+        # Use timestamp range directly instead of date grouping,
+        # because sleep can span midnight (e.g., 21:00 -> 05:00)
+        mask = (df["timestamp"] >= start_ts) & (df["timestamp"] <= end_ts)
+        sleep_df = df[mask]
+
+        if len(sleep_df) < 30:  # need at least some data
+            continue
+
+        # Compute night-level HR statistics for relative features
+        night_hr = sleep_df["hr"].values if "hr" in sleep_df.columns else np.array([])
+        night_hr_valid = night_hr[(night_hr > 30) & (night_hr < 200)]
+        if len(night_hr_valid) >= 10:
+            night_stats = {
+                "p5": float(np.percentile(night_hr_valid, 5)),
+                "p10": float(np.percentile(night_hr_valid, 10)),
+                "median": float(np.median(night_hr_valid)),
+                "p95": float(np.percentile(night_hr_valid, 95)),
+                # Night-level HR stats for z-scoring (helps on flat-HR nights)
+                "hr_mean_night": float(np.mean(night_hr_valid)),
+                "hr_std_night": float(np.std(night_hr_valid)) if len(night_hr_valid) > 10 else 1.0,
+            }
+        else:
+            night_stats = None
+
+        # Night-level skin temperature stats for relative features
+        if 'skin_temp' in sleep_df.columns:
+            night_temp = sleep_df['skin_temp'].values
+            night_temp_valid = night_temp[(night_temp > 25) & (night_temp < 42)]
+            if len(night_temp_valid) >= 10:
+                if night_stats is None:
+                    night_stats = {}
+                night_stats["temp_median"] = float(np.median(night_temp_valid))
+            elif night_stats is not None:
+                night_stats["temp_median"] = None
+
+        # Normalize to 2s intervals: if data is 1s, downsample to every 2nd row
+        # This ensures consistent feature statistics across all data sources
+        ts_arr = sleep_df["timestamp"].values
+        if len(ts_arr) > 10:
+            med_gap = float(np.median(np.diff(ts_arr[:200])))
+            if med_gap < 1.5:  # 1s data → downsample to 2s
+                sleep_df = sleep_df.iloc[::2].reset_index(drop=True)
+
+        # Detect sample interval (1s or 2s) for time-based windowing
+        timestamps = sleep_df["timestamp"].values
+        if len(timestamps) > 10:
+            median_interval = np.median(np.diff(timestamps[:100]))
+        else:
+            median_interval = 1.0
 
         rhr = compute_rhr(sleep_df)
         prev_feats = None
         history = []
+        n_windows_this_night = 0
 
-        for i in range(0, len(sleep_df) - WINDOW_SEC, stride):
-            chunk = sleep_df.iloc[i : i + WINDOW_SEC]
+        # Use time-based windowing: slide by STRIDE_SEC seconds
+        win_start = int(start_ts)
+        while win_start + WINDOW_SEC <= int(end_ts):
+            win_end = win_start + WINDOW_SEC
+            chunk = sleep_df[
+                (sleep_df["timestamp"] >= win_start)
+                & (sleep_df["timestamp"] < win_end)
+            ]
+
+            # Need enough samples (at least 30s worth of data)
+            min_samples = max(3, int(WINDOW_SEC / median_interval * 0.25))
+            if len(chunk) < min_samples:
+                win_start += stride
+                continue
+
             feats = extract_window_features(
                 chunk,
                 rhr,
@@ -863,15 +1270,15 @@ def build_training_data(df, overlap=True):
                 sleep_end_ts=end_ts,
                 prev_features=prev_feats,
                 history=history,
+                night_stats=night_stats,
             )
             if feats is None:
+                win_start += stride
                 continue
 
             # Get ground truth: majority vote from per-second labels within this window
-            win_start_ts = chunk.iloc[0]["timestamp"]
-            win_end_ts = chunk.iloc[-1]["timestamp"]
             gt_phases = []
-            for s in range(int(win_start_ts), int(win_end_ts) + 1):
+            for s in range(win_start, win_end):
                 p = second_gt.get(s)
                 if p:
                     gt_phases.append(p)
@@ -879,25 +1286,48 @@ def build_training_data(df, overlap=True):
             if not gt_phases:
                 prev_feats = feats
                 history.append(feats)
+                win_start += stride
                 continue
 
             dominant = Counter(gt_phases).most_common(1)[0][0]
             label = PHASE_TO_INT[dominant]
 
+            # Compute average stress for this window from deep-dive stress timeseries
+            if stress_ts:
+                win_stress_vals = [
+                    v for ts, v in stress_ts.items() if win_start <= ts < win_end
+                ]
+                feats["stress_mean"] = (
+                    float(np.mean(win_stress_vals)) if win_stress_vals else 1.0
+                )
+            else:
+                feats["stress_mean"] = 1.0
+
             vec = [feats.get(name, 0.0) for name in FEATURE_NAMES]
             all_features.append(vec)
             all_labels.append(label)
             all_night_ids.append(night_idx)
+            all_timestamps.append(win_start)
             prev_feats = feats
             history.append(feats)
+            n_windows_this_night += 1
+            win_start += stride
 
-        night_dates.append(date_str)
-        night_idx += 1
+        if n_windows_this_night >= 50:  # need enough windows for meaningful evaluation
+            night_dates.append(date_str)
+            night_idx += 1
+        elif n_windows_this_night > 0:
+            # Too few windows — remove this night's data to avoid noisy evaluation
+            all_features = all_features[:-n_windows_this_night]
+            all_labels = all_labels[:-n_windows_this_night]
+            all_night_ids = all_night_ids[:-n_windows_this_night]
+            all_timestamps = all_timestamps[:-n_windows_this_night]
 
     if not all_features:
-        return np.array([]), np.array([]), np.array([]), []
+        return np.array([]), np.array([]), np.array([]), [], np.array([])
 
     X = np.array(all_features)
     y = np.array(all_labels)
     night_ids = np.array(all_night_ids)
-    return X, y, night_ids, night_dates
+    timestamps = np.array(all_timestamps)
+    return X, y, night_ids, night_dates, timestamps

@@ -1,0 +1,50 @@
+{
+  "n_nights_total": 79,
+  "window": "deep_only (our stager: algo12 hybrid OOF, deep recall 86.8%)",
+  "artifact": "zepp ([0.75,1.5]*mean + 3-SD)",
+  "rmssd_cal_scalar_removed": true,
+  "rmssd_vs_whoop_hrv": {
+    "production": {
+      "n": 76,
+      "pearson": 0.702,
+      "spearman": 0.702,
+      "mae": 11.04,
+      "median_pred": 84.6,
+      "median_ratio": 0.929
+    },
+    "ceiling_gt_deep": {
+      "n": 75,
+      "pearson": 0.724,
+      "spearman": 0.731,
+      "mae": 10.89,
+      "median_pred": 84.0,
+      "median_ratio": 0.923
+    }
+  },
+  "recovery_vs_whoop": {
+    "production_hrv_rhr": {
+      "n": 76,
+      "pearson": 0.481,
+      "spearman": 0.541,
+      "mae": 17.22
+    },
+    "production_hrv_only": {
+      "n": 76,
+      "pearson": 0.462,
+      "spearman": 0.527,
+      "mae": 16.45
+    },
+    "ceiling_gt_deep_hrv_rhr": {
+      "n": 76,
+      "pearson": 0.359,
+      "spearman": 0.54,
+      "mae": 18.66
+    },
+    "formula_ceiling_whoop_inputs": {
+      "n": 76,
+      "pearson": 0.706,
+      "spearman": 0.685,
+      "mae": 15.97
+    }
+  }
+}

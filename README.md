@@ -12,8 +12,8 @@ Reverse-engineered BLE protocol, custom Android companion app, alternative Flutt
 
 | Component | What it does | Status |
 |-----------|-------------|--------|
-| [**ble-sync**](ble-sync/) | Android app that connects to the Whoop strap via BLE and downloads raw sensor data (HR, SpO2, accelerometer, gyroscope) at 1-second resolution | Working |
-| [**app**](app/) | Flutter app &mdash; alternative client for the Whoop band with 22 screens, cloud sync, BLE connection | Experimental |
+| [**ble-sync**](apps/ble-sync/) | Android app that connects to the Whoop strap via BLE and downloads raw sensor data (HR, SpO2, accelerometer, gyroscope) at 1-second resolution | Working |
+| [**app**](apps/app/) | Flutter app &mdash; alternative client for the Whoop band with 22 screens, cloud sync, BLE connection | Experimental |
 | [**cli**](cli/) | Python CLI that downloads your data from the Whoop cloud API as JSON files (sleep stages, recovery, strain, trends) | Working |
 | [**algorithms**](algorithms/) | Python scoring algorithms that reproduce Whoop's daily scores from raw sensor data | Working |
 | [**firmware**](firmware/) | Firmware reverse engineering toolkit for the Whoop 5.0 (Ambiq Apollo4 Cortex-M4F) | Research |
@@ -64,7 +64,7 @@ Pull the database to your computer:
 adb shell "run-as com.whoopcapture cat databases/whoop_capture.db" > whoop_capture.db
 ```
 
-See [ble-sync/README.md](ble-sync/) for details on the BLE protocol and sync modes.
+See [ble-sync/README.md](apps/ble-sync/) for details on the BLE protocol and sync modes.
 
 ### 2. Download cloud data via CLI
 
@@ -124,22 +124,23 @@ The Whoop strap uses a proprietary BLE protocol with AA01 framing:
 
 Key commands: `SEND_HISTORICAL_DATA` (0x16), `HISTORICAL_DATA_RESULT` (0x17), `GET_DATA_RANGE` (0x22), sensor packets (0x2F).
 
-Full protocol documentation: [ble-sync/CLAUDE.md](ble-sync/CLAUDE.md)
+Full protocol documentation: [ble-sync/CLAUDE.md](apps/ble-sync/CLAUDE.md)
 
 ---
 
 ## Project Structure
 
 ```
-whoopsi/
-  ble-sync/                # Android BLE sensor capture app (Kotlin/Jetpack Compose)
-    app/src/main/java/     #   BLE service, protocol, data decoder, charts
-    data/scripts/          #   Python export & dashboard scripts
-
-  app/                     # Flutter alternative client app
-    lib/services/          #   BLE, API, AI, weather, hydration, journal
-    lib/screens/           #   22 screens (home, sleep, recovery, strain, ...)
-    lib/widgets/           #   Score gauges, charts, cards
+whoop/
+  apps/
+    ble-sync/              # Android BLE sensor capture app (Kotlin/Jetpack Compose)
+      app/src/main/java/   #   BLE service, protocol, data decoder, charts
+      data/scripts/        #   Python export & dashboard scripts
+    app/                   # Flutter alternative client app
+      lib/services/        #   BLE, API, AI, weather, hydration, journal
+      lib/screens/         #   22 screens (home, sleep, recovery, strain, ...)
+      lib/engine/          #   Dart sleep-staging engine
+  services/donor_server/   # Opt-in donation capture backend
 
   cli/                     # Python CLI for cloud data export
     whoop_cli/commands/    #   login, status, export, deep-dive, dashboard
@@ -155,7 +156,11 @@ whoopsi/
     custom_firmware/       #   Proof-of-concept ARM binary
 
   tools/                   # Standalone analysis scripts
+  docs/                    # Documentation (reports/, internal/, REORG.md)
+  research/                # Large RE workspaces (gitignored)
 ```
+
+See [docs/REORG.md](docs/REORG.md) for the full layout and why some dirs stay put.
 
 ---
 

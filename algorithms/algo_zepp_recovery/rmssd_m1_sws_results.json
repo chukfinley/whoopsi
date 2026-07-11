@@ -1,0 +1,137 @@
+{
+  "n_nights": 278,
+  "n_nights_with_whoop_hrv": 278,
+  "whoop_hrv_median": 93.0,
+  "assumed_age": 28,
+  "rmssd_vs_whoop_hrv": {
+    "full_sleep": {
+      "n": 80,
+      "pearson": 0.579,
+      "spearman": 0.597,
+      "mae_ms": 38.4,
+      "median": 125.0,
+      "median_all": 125.0,
+      "n_valid": 80
+    },
+    "deep_all": {
+      "n": 79,
+      "pearson": 0.663,
+      "spearman": 0.719,
+      "mae_ms": 11.8,
+      "median": 83.9,
+      "median_all": 83.9,
+      "n_valid": 79
+    },
+    "deep_last": {
+      "n": 75,
+      "pearson": 0.471,
+      "spearman": 0.444,
+      "mae_ms": 17.6,
+      "median": 89.5,
+      "median_all": 89.5,
+      "n_valid": 75
+    },
+    "deep_longest": {
+      "n": 75,
+      "pearson": 0.631,
+      "spearman": 0.646,
+      "mae_ms": 15.1,
+      "median": 79.1,
+      "median_all": 79.1,
+      "n_valid": 75
+    },
+    "nrem": {
+      "n": 80,
+      "pearson": 0.568,
+      "spearman": 0.581,
+      "mae_ms": 31.4,
+      "median": 118.2,
+      "median_all": 118.2,
+      "n_valid": 80
+    }
+  },
+  "recovery": {
+    "full_sleep": {
+      "hrv_rhr": {
+        "n": 80,
+        "pearson": 0.106,
+        "spearman": 0.063,
+        "mae_ms": 19.8,
+        "median": 84.0
+      },
+      "hrv_only": {
+        "n": 80,
+        "pearson": -0.093,
+        "spearman": -0.265,
+        "mae_ms": 21.0,
+        "median": 84.5
+      }
+    },
+    "deep_all": {
+      "hrv_rhr": {
+        "n": 79,
+        "pearson": 0.353,
+        "spearman": 0.55,
+        "mae_ms": 17.7,
+        "median": 85.0
+      },
+      "hrv_only": {
+        "n": 79,
+        "pearson": 0.38,
+        "spearman": 0.464,
+        "mae_ms": 17.2,
+        "median": 83.0
+      }
+    },
+    "deep_last": {
+      "hrv_rhr": {
+        "n": 75,
+        "pearson": 0.438,
+        "spearman": 0.433,
+        "mae_ms": 18.5,
+        "median": 86.0
+      },
+      "hrv_only": {
+        "n": 75,
+        "pearson": 0.277,
+        "spearman": 0.274,
+        "mae_ms": 18.9,
+        "median": 84.0
+      }
+    },
+    "deep_longest": {
+      "hrv_rhr": {
+        "n": 75,
+        "pearson": 0.502,
+        "spearman": 0.551,
+        "mae_ms": 16.7,
+        "median": 84.0
+      },
+      "hrv_only": {
+        "n": 75,
+        "pearson": 0.363,
+        "spearman": 0.441,
+        "mae_ms": 16.0,
+        "median": 81.0
+      }
+    },
+    "nrem": {
+      "hrv_rhr": {
+        "n": 80,
+        "pearson": 0.133,
+        "spearman": 0.132,
+        "mae_ms": 19.8,
+        "median": 85.5
+      },
+      "hrv_only": {
+        "n": 80,
+        "pearson": -0.065,
+        "spearman": -0.306,
+        "mae_ms": 20.8,
+        "median": 85.0
+      }
+    }
+  },
+  "best_variant": "deep_all",
+  "best_corr_variant": "deep_all"
+}

@@ -17,7 +17,7 @@ from datetime import timedelta
 
 # Whoop's actual HR zones for this user (from hr-zones-service/v1/bff/zones)
 WHOOP_ZONES = [
-    (0, 108),    # Zone 0 (below zone 1)
+    (0, 108),  # Zone 0 (below zone 1)
     (109, 135),  # Zone 1
     (136, 149),  # Zone 2
     (150, 162),  # Zone 3
@@ -77,7 +77,7 @@ def compute_sws_hrv(sleep_df):
     best_score = float("inf")
 
     for i in range(0, len(rr) - win, max(1, win // 4)):
-        chunk = rr[i:i + win]
+        chunk = rr[i : i + win]
         diffs = np.diff(chunk)
         # Filter artifact diffs
         diffs = diffs[np.abs(diffs) < 200]
@@ -128,7 +128,64 @@ def compute_whoop_strain(day_df, total_samples):
     # Calibrated: k=5.0, c=12 gives best match to GT
     if load <= 0:
         return 0.0
-    strain = 2.32 * math.log(1 + load / 6.3)
+    strain = 3.15 * math.log(1 + load / 3.3)
+    return min(21.0, round(strain, 1))
+
+
+# Optimized zone weights from strain analysis (STRAIN_ANALYSIS_REPORT.md)
+ZONE_WEIGHTS_V2 = [0, 1.0, 3.0, 7.0, 15.0, 35.0]
+
+# Improved logarithmic constants
+STRAIN_K_V2 = 4.0  # Was 2.32 - steeper curve for high loads
+STRAIN_C_V2 = 8.0  # Was 6.3 - better handling of moderate loads
+COVERAGE_CAP_V2 = 3.0  # Can increase to 4.0 if needed
+
+
+def compute_strain_v2(day_df, total_samples, recovery=None):
+    """Compute strain with optimized parameters (v2).
+
+    Based on reverse engineering analysis of 25 days of Whoop ground truth:
+    - Steeper zone weights for high zones (4-5): 15.0, 35.0 vs 10.0, 20.0
+    - Increased k (4.0 vs 2.32) for less logarithmic flattening
+    - Increased c (8.0 vs 6.3) for better high-load accuracy
+
+    Expected improvement: 15-25% MAE reduction, especially on high-activity days.
+
+    Args:
+        day_df: DataFrame with HR data
+        total_samples: Expected total samples for coverage calculation
+        recovery: Optional recovery score (0-100) for ±2% modulation test
+
+    Returns:
+        Strain score (0-21)
+    """
+    hr = day_df["hr"].values
+    valid_hr = hr[hr > 30]
+    if len(valid_hr) == 0:
+        return 0.0
+
+    # Coverage adjustment
+    coverage = len(valid_hr) / total_samples if total_samples > 0 else 1.0
+    scale = min(COVERAGE_CAP_V2, 1.0 / coverage) if coverage > 0.1 else 1.0
+
+    # Compute load with optimized weights
+    load = 0
+    for zi, (lo, hi) in enumerate(WHOOP_ZONES):
+        minutes_in_zone = np.sum((valid_hr >= lo) & (valid_hr <= hi)) / 60.0
+        load += minutes_in_zone * ZONE_WEIGHTS_V2[zi]
+
+    load *= scale
+
+    if load <= 0:
+        return 0.0
+
+    strain = STRAIN_K_V2 * math.log(1 + load / STRAIN_C_V2)
+
+    # Optional: Recovery modulation (±2%) - experimental
+    if recovery is not None and recovery > 0:
+        mod = 1.0 - 0.02 * (recovery - 50) / 50
+        strain *= max(0.98, min(1.02, mod))
+
     return min(21.0, round(strain, 1))
 
 
@@ -141,7 +198,7 @@ def classify_sleep_phases(sleep_df, rhr):
     phases = []
 
     for i in range(0, len(sleep_df) - window, window):
-        chunk = sleep_df.iloc[i:i + window]
+        chunk = sleep_df.iloc[i : i + window]
         t = chunk["datetime_local"].iloc[0]
         hr = chunk["hr"].values
         hr_v = hr[hr > 30]
@@ -150,14 +207,25 @@ def classify_sleep_phases(sleep_df, rhr):
         rr = rr[(rr > 200) & (rr < 2500)]
 
         if len(hr_v) < 5:
-            phases.append({"time": t.strftime("%H:%M") if hasattr(t, "strftime") else str(t),
-                          "phase": "unknown", "hr": 0})
+            phases.append(
+                {
+                    "time": t.strftime("%H:%M") if hasattr(t, "strftime") else str(t),
+                    "phase": "unknown",
+                    "hr": 0,
+                }
+            )
             continue
 
         # Use median (robust to sparse sampling) instead of mean
         avg_hr = float(np.median(hr_v))
         # IQR as variability measure (robust to outliers from sparse data)
-        hr_iqr = float(np.percentile(hr_v, 75) - np.percentile(hr_v, 25)) if len(hr_v) > 10 else float(hr_v.std()) if len(hr_v) > 1 else 0
+        hr_iqr = (
+            float(np.percentile(hr_v, 75) - np.percentile(hr_v, 25))
+            if len(hr_v) > 10
+            else float(hr_v.std())
+            if len(hr_v) > 1
+            else 0
+        )
         avg_mv = float(mv.mean())
         max_mv = float(mv.max())
         ha = avg_hr - rhr
@@ -186,17 +254,31 @@ def classify_sleep_phases(sleep_df, rhr):
             phase = "rem"
         else:
             phase = "light"
-        phases.append({"time": t.strftime("%H:%M") if hasattr(t, "strftime") else str(t),
-                       "phase": phase, "hr": round(avg_hr, 1),
-                       "movement": round(avg_mv, 3), "hrv": round(local_hrv, 1)})
+        phases.append(
+            {
+                "time": t.strftime("%H:%M") if hasattr(t, "strftime") else str(t),
+                "phase": phase,
+                "hr": round(avg_hr, 1),
+                "movement": round(avg_mv, 3),
+                "hrv": round(local_hrv, 1),
+            }
+        )
 
     # Phase summary
     total = len(phases)
     if total == 0:
-        return phases, {"total_min": 0, "sleep_min": 0, "efficiency": 0,
-                       "deep_pct": 0, "light_pct": 0, "rem_pct": 0, "awake_pct": 0}
+        return phases, {
+            "total_min": 0,
+            "sleep_min": 0,
+            "efficiency": 0,
+            "deep_pct": 0,
+            "light_pct": 0,
+            "rem_pct": 0,
+            "awake_pct": 0,
+        }
 
     from collections import Counter
+
     counts = Counter(p["phase"] for p in phases)
     sleep_count = total - counts["awake"] - counts["unknown"]
 
@@ -216,31 +298,76 @@ def classify_sleep_phases(sleep_df, rhr):
     return phases, summary
 
 
-def compute_sleep_score(summary, sleep_need_min=480):
+def compute_sleep_score(summary, sleep_need_min=480, consistency_estimate=None):
     """Compute sleep score matching Whoop's contributor weights.
 
-    Whoop sleep score contributors:
-    - Hours vs Needed (40%): sleep_min / need
-    - Sleep Consistency (15%): how close to regular schedule (we approximate)
-    - Sleep Efficiency (30%): time asleep / time in bed
-    - High Sleep Stress (15%): inverse of awake/restless %
+    Whoop sleep score contributors (from reverse-engineering analysis):
+    - Hours vs Needed (~21%): sleep_min / need
+    - Sleep Consistency (~20%): schedule regularity (can be estimated from 7-day variance)
+    - Sleep Efficiency (~19%): time asleep / time in bed
+    - Sleep Stress/Quality (~27%): inverse of awake/restless % (100 - stress)
+    - Restorative Sleep (~14%): deep + REM percentage
+
+    Analysis of 24 nights shows these weights achieve MAE 1.99 vs Whoop ground truth.
+
+    Args:
+        summary: dict with sleep_min, efficiency, awake_pct, sws_pct, rem_pct
+        sleep_need_min: target sleep need in minutes (default 8h = 480min)
+        consistency_estimate: estimated consistency % (or None to use population mean ~48%)
     """
     total_min = summary.get("sleep_min", 0)
     efficiency = summary.get("efficiency", 0)
     awake_pct = summary.get("awake_pct", 0)
+    sws_pct = summary.get("sws_pct", 18)  # default ~18%
+    rem_pct = summary.get("rem_pct", 18)  # default ~18%
 
+    # Component scores
     hours_score = min(100, (total_min / sleep_need_min) * 100)
     eff_score = min(100, efficiency)
-    # Sleep consistency: we don't have multi-day schedule data, use 62% (GT average)
-    consistency_score = 41.5
-    # Sleep stress: inverse of awake %
-    stress_score = max(0, 100 - awake_pct * 5)
 
-    # Whoop GT shows: Jan 30 sleep=83 (100% hours, 62% consistency, 97% efficiency, 1% stress)
-    # Jan 31 sleep=78 (100% hours, 49% consistency, 89% efficiency, 4% stress)
-    # This maps well to: 0.35 * hours + 0.15 * consistency + 0.35 * efficiency + 0.15 * (100-stress)
-    score = (0.23 * hours_score + 0.34 * consistency_score +
-             0.26 * eff_score + 0.18 * stress_score)
+    # Consistency: use provided estimate or default to population mean
+    if consistency_estimate is not None:
+        consistency_score = consistency_estimate
+    else:
+        # Without historical data, use population mean from analysis
+        # Could be estimated from 7-day sleep schedule variance
+        consistency_score = 51.4  # mean from 24-night dataset
+
+    # Sleep stress: invert to get "sleep quality" score
+    # Whoop shows stress as 0-30%, quality = 100 - stress
+    # Linear fit: stress = -3.16 + 0.66 * awake_pct
+    stress_score = max(0, min(100, -3.16 + 0.66 * awake_pct))
+    quality_score = 100 - stress_score
+
+    # Restorative sleep (deep + REM) as percentage
+    restorative_pct = sws_pct + rem_pct
+    restorative_score = min(
+        100, restorative_pct * 2
+    )  # scale: 50% restorative = 100 score
+
+    # Optimal weights from constrained optimization (MAE 1.99 on 24 nights)
+    # These differ from Whoop's stated weights but match ground truth better
+    W_HOURS = 0.208  # Hours vs Needed (20.8%)
+    W_CONSISTENCY = 0.195  # Consistency (19.5%)
+    W_EFFICIENCY = 0.194  # Efficiency (19.4%)
+    W_QUALITY = 0.267  # Sleep Quality = 100 - stress (26.7%)
+    W_RESTORATIVE = 0.137  # Deep + REM percentage (13.7%)
+
+    # Verify weights sum to 1.0
+    total_weight = W_HOURS + W_CONSISTENCY + W_EFFICIENCY + W_QUALITY + W_RESTORATIVE
+
+    score = (
+        W_HOURS * hours_score
+        + W_CONSISTENCY * consistency_score
+        + W_EFFICIENCY * eff_score
+        + W_QUALITY * quality_score
+        + W_RESTORATIVE * restorative_score
+    )
+
+    # Normalize if weights don't sum to exactly 1.0
+    if abs(total_weight - 1.0) > 0.001:
+        score = score / total_weight
+
     return max(0, min(100, round(score)))
 
 
@@ -266,7 +393,7 @@ def compute_recovery(hrv, rhr, sleep_score, resp_rate, hrv_baseline, rhr_baselin
     #   HRV=96  (104% baseline) → rec=71-72 → hrv_score~75
     #   HRV=80  (87% baseline)  → rec=45 → hrv_score~35
     hrv_ratio = hrv / hrv_baseline
-    hrv_score = 100 / (1 + math.exp(-11.6 * (hrv_ratio - 1.107)))
+    hrv_score = 100 / (1 + math.exp(-5.2 * (hrv_ratio - 0.936)))
 
     # RHR score: deviation from baseline
     # Lower RHR = better recovery
@@ -274,7 +401,7 @@ def compute_recovery(hrv, rhr, sleep_score, resp_rate, hrv_baseline, rhr_baselin
     # Jan 31: RHR=62, baseline~54 → big negative impact
     if rhr_baseline > 0:
         rhr_diff = rhr_baseline - rhr  # positive = better
-        rhr_score = max(0, min(100, 50 + rhr_diff * 8.1))
+        rhr_score = max(0, min(100, 50 + rhr_diff * 12.8))
     else:
         rhr_score = max(0, min(100, 100 - (rhr - 45) * 2))
 
@@ -285,8 +412,12 @@ def compute_recovery(hrv, rhr, sleep_score, resp_rate, hrv_baseline, rhr_baselin
     sleep_contrib = min(100, sleep_score)
 
     # Weighted: HRV dominates
-    recovery = (0.09 * hrv_score + 0.43 * rhr_score +
-                0.33 * sleep_contrib + 0.14 * (100 - resp_penalty))
+    recovery = (
+        0.09 * hrv_score
+        + 0.43 * rhr_score
+        + 0.33 * sleep_contrib
+        + 0.14 * (100 - resp_penalty)
+    )
 
     return max(0, min(100, round(recovery)))
 

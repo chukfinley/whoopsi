@@ -1,0 +1,162 @@
+{
+  "n_nights_rr": 44,
+  "n_nights_hrv_gt": 38,
+  "n_nights_recovery_gt": 38,
+  "assumed_age": 28,
+  "whoop_hrv_median_ms": 90.0,
+  "median_beats_per_night": 1744,
+  "rmssd_vs_whoop_hrv": {
+    "raw (no filter)": {
+      "n": 38,
+      "pearson": 0.664,
+      "spearman": 0.645,
+      "mae": 64.3,
+      "median_pred": 151.5
+    },
+    "zepp baseline (0.75-1.5x + 3SD)": {
+      "n": 38,
+      "pearson": 0.647,
+      "spearman": 0.664,
+      "mae": 45.37,
+      "median_pred": 132.0
+    },
+    "malik 15% (exclude)": {
+      "n": 38,
+      "pearson": 0.596,
+      "spearman": 0.667,
+      "mae": 11.15,
+      "median_pred": 81.9
+    },
+    "malik 20% (exclude)": {
+      "n": 38,
+      "pearson": 0.59,
+      "spearman": 0.647,
+      "mae": 10.93,
+      "median_pred": 97.1
+    },
+    "malik 25% (exclude)": {
+      "n": 38,
+      "pearson": 0.581,
+      "spearman": 0.628,
+      "mae": 21.41,
+      "median_pred": 109.1
+    },
+    "malik 20% (interp)": {
+      "n": 38,
+      "pearson": 0.331,
+      "spearman": 0.409,
+      "mae": 15.08,
+      "median_pred": 77.9
+    },
+    "kubios k=3 (exclude)": {
+      "n": 38,
+      "pearson": 0.663,
+      "spearman": 0.646,
+      "mae": 63.21,
+      "median_pred": 150.7
+    },
+    "kubios k=4 (exclude)": {
+      "n": 38,
+      "pearson": 0.664,
+      "spearman": 0.645,
+      "mae": 64.3,
+      "median_pred": 151.5
+    },
+    "kubios k=5 (exclude)": {
+      "n": 38,
+      "pearson": 0.664,
+      "spearman": 0.645,
+      "mae": 64.3,
+      "median_pred": 151.5
+    },
+    "absolute dRR<=100 (exclude)": {
+      "n": 38,
+      "pearson": 0.409,
+      "spearman": 0.335,
+      "mae": 33.53,
+      "median_pred": 54.8
+    },
+    "absolute dRR<=150 (exclude)": {
+      "n": 38,
+      "pearson": 0.463,
+      "spearman": 0.449,
+      "mae": 15.28,
+      "median_pred": 76.6
+    },
+    "absolute dRR<=200 (exclude)": {
+      "n": 38,
+      "pearson": 0.466,
+      "spearman": 0.526,
+      "mae": 8.74,
+      "median_pred": 92.6
+    },
+    "combined malik20+abs200+3SD (exclude)": {
+      "n": 38,
+      "pearson": 0.485,
+      "spearman": 0.503,
+      "mae": 9.15,
+      "median_pred": 91.6
+    },
+    "combined malik15+abs150+3SD (exclude)": {
+      "n": 38,
+      "pearson": 0.551,
+      "spearman": 0.564,
+      "mae": 14.7,
+      "median_pred": 76.6
+    },
+    "combined malik20+abs200+3SD (interp)": {
+      "n": 38,
+      "pearson": -0.008,
+      "spearman": 0.008,
+      "mae": 22.52,
+      "median_pred": 68.2
+    },
+    "combined malik15+abs150+2.5SD (exclude)": {
+      "n": 38,
+      "pearson": 0.563,
+      "spearman": 0.588,
+      "mae": 14.98,
+      "median_pred": 76.4
+    }
+  },
+  "best_config": "combined malik20+abs200+3SD (exclude)",
+  "closest_median_config": "combined malik20+abs200+3SD (exclude)",
+  "recovery_vs_whoop": {
+    "M2 best (combined malik20+abs200+3SD (exclude)) | rec_hrv_only": {
+      "n": 38,
+      "pearson": 0.256,
+      "spearman": 0.223,
+      "mae": 18.5,
+      "median_pred": 88.0
+    },
+    "M2 best (combined malik20+abs200+3SD (exclude)) | rec_hrv_rhr": {
+      "n": 38,
+      "pearson": 0.345,
+      "spearman": 0.285,
+      "mae": 19.53,
+      "median_pred": 90.0
+    },
+    "zepp baseline (full-night) | rec_hrv_only": {
+      "n": 38,
+      "pearson": -0.142,
+      "spearman": -0.227,
+      "mae": 19.84,
+      "median_pred": 83.0
+    },
+    "zepp baseline (full-night) | rec_hrv_rhr": {
+      "n": 38,
+      "pearson": 0.101,
+      "spearman": -0.014,
+      "mae": 19.39,
+      "median_pred": 85.0
+    }
+  },
+  "scale_gap_analysis": {
+    "raw_median_ms": 151.5,
+    "best_median_ms": 91.6,
+    "whoop_median_ms": 90.0,
+    "gap_raw_to_whoop_ms": 61.5,
+    "gap_closed_ms": 59.9,
+    "pct_of_gap_closed_by_artifact_rejection": 97.4
+  }
+}

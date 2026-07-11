@@ -1,0 +1,266 @@
+{
+  "n_nights": 81,
+  "whoop_target_median_ms": 91.0,
+  "windows": [
+    "whole_night",
+    "deep_light",
+    "deep_only",
+    "last_deep"
+  ],
+  "artifacts": [
+    "zepp",
+    "malik20",
+    "kubios25",
+    "abscap150",
+    "zepp+malik"
+  ],
+  "grid_vs_whoop_hrv": {
+    "whole_night|zepp": {
+      "n": 81,
+      "pearson": 0.54,
+      "spearman": 0.581,
+      "mae": 35.53,
+      "median_pred": 122.3,
+      "median_ratio": 1.344
+    },
+    "whole_night|malik20": {
+      "n": 80,
+      "pearson": 0.493,
+      "spearman": 0.595,
+      "mae": 12.1,
+      "median_pred": 88.0,
+      "median_ratio": 0.967
+    },
+    "whole_night|kubios25": {
+      "n": 81,
+      "pearson": 0.472,
+      "spearman": 0.569,
+      "mae": 34.04,
+      "median_pred": 121.6,
+      "median_ratio": 1.337
+    },
+    "whole_night|abscap150": {
+      "n": 80,
+      "pearson": 0.334,
+      "spearman": 0.539,
+      "mae": 17.21,
+      "median_pred": 72.2,
+      "median_ratio": 0.794
+    },
+    "whole_night|zepp+malik": {
+      "n": 79,
+      "pearson": 0.469,
+      "spearman": 0.594,
+      "mae": 11.69,
+      "median_pred": 89.2,
+      "median_ratio": 0.98
+    },
+    "deep_light|zepp": {
+      "n": 81,
+      "pearson": 0.519,
+      "spearman": 0.572,
+      "mae": 28.22,
+      "median_pred": 113.9,
+      "median_ratio": 1.252
+    },
+    "deep_light|malik20": {
+      "n": 80,
+      "pearson": 0.5,
+      "spearman": 0.62,
+      "mae": 12.73,
+      "median_pred": 88.8,
+      "median_ratio": 0.976
+    },
+    "deep_light|kubios25": {
+      "n": 81,
+      "pearson": 0.444,
+      "spearman": 0.548,
+      "mae": 30.52,
+      "median_pred": 117.9,
+      "median_ratio": 1.296
+    },
+    "deep_light|abscap150": {
+      "n": 80,
+      "pearson": 0.346,
+      "spearman": 0.595,
+      "mae": 16.6,
+      "median_pred": 73.9,
+      "median_ratio": 0.812
+    },
+    "deep_light|zepp+malik": {
+      "n": 79,
+      "pearson": 0.462,
+      "spearman": 0.613,
+      "mae": 12.28,
+      "median_pred": 89.4,
+      "median_ratio": 0.982
+    },
+    "deep_only|zepp": {
+      "n": 79,
+      "pearson": 0.705,
+      "spearman": 0.711,
+      "mae": 11.34,
+      "median_pred": 81.5,
+      "median_ratio": 0.896
+    },
+    "deep_only|malik20": {
+      "n": 80,
+      "pearson": 0.59,
+      "spearman": 0.677,
+      "mae": 13.35,
+      "median_pred": 75.9,
+      "median_ratio": 0.834
+    },
+    "deep_only|kubios25": {
+      "n": 80,
+      "pearson": 0.503,
+      "spearman": 0.53,
+      "mae": 16.32,
+      "median_pred": 90.5,
+      "median_ratio": 0.994
+    },
+    "deep_only|abscap150": {
+      "n": 80,
+      "pearson": 0.501,
+      "spearman": 0.687,
+      "mae": 20.0,
+      "median_pred": 69.4,
+      "median_ratio": 0.763
+    },
+    "deep_only|zepp+malik": {
+      "n": 79,
+      "pearson": 0.64,
+      "spearman": 0.685,
+      "mae": 12.64,
+      "median_pred": 75.4,
+      "median_ratio": 0.829
+    },
+    "last_deep|zepp": {
+      "n": 76,
+      "pearson": 0.474,
+      "spearman": 0.443,
+      "mae": 17.46,
+      "median_pred": 88.7,
+      "median_ratio": 0.975
+    },
+    "last_deep|malik20": {
+      "n": 76,
+      "pearson": 0.437,
+      "spearman": 0.386,
+      "mae": 14.24,
+      "median_pred": 86.6,
+      "median_ratio": 0.952
+    },
+    "last_deep|kubios25": {
+      "n": 76,
+      "pearson": 0.458,
+      "spearman": 0.435,
+      "mae": 19.98,
+      "median_pred": 90.3,
+      "median_ratio": 0.993
+    },
+    "last_deep|abscap150": {
+      "n": 76,
+      "pearson": 0.445,
+      "spearman": 0.361,
+      "mae": 14.88,
+      "median_pred": 75.6,
+      "median_ratio": 0.831
+    },
+    "last_deep|zepp+malik": {
+      "n": 76,
+      "pearson": 0.459,
+      "spearman": 0.399,
+      "mae": 14.15,
+      "median_pred": 85.4,
+      "median_ratio": 0.939
+    }
+  },
+  "ranking_composite": "pearson - |median_ratio - 1|",
+  "winner": {
+    "combo": "deep_only|zepp",
+    "window": "deep_only",
+    "artifact": "zepp",
+    "metrics": {
+      "n": 79,
+      "pearson": 0.705,
+      "spearman": 0.711,
+      "mae": 11.34,
+      "median_pred": 81.5,
+      "median_ratio": 0.896
+    }
+  },
+  "window_lever_only": {
+    "combo": "deep_only|zepp",
+    "metrics": {
+      "n": 79,
+      "pearson": 0.705,
+      "spearman": 0.711,
+      "mae": 11.34,
+      "median_pred": 81.5,
+      "median_ratio": 0.896
+    }
+  },
+  "recovery_ladder": [
+    {
+      "label": "whole-night baseline (zepp)",
+      "combo": "whole_night|zepp",
+      "rmssd_vs_whoophrv": {
+        "n": 81,
+        "pearson": 0.54,
+        "spearman": 0.581,
+        "mae": 35.53,
+        "median_pred": 122.3,
+        "median_ratio": 1.344
+      },
+      "recovery_hrv_rhr": {
+        "n": 81,
+        "pearson": 0.011,
+        "spearman": -0.111,
+        "mae": 20.59
+      }
+    },
+    {
+      "label": "lever B only / artifact (whole_night|malik20)",
+      "combo": "whole_night|malik20",
+      "rmssd_vs_whoophrv": {
+        "n": 80,
+        "pearson": 0.493,
+        "spearman": 0.595,
+        "mae": 12.1,
+        "median_pred": 88.0,
+        "median_ratio": 0.967
+      },
+      "recovery_hrv_rhr": {
+        "n": 81,
+        "pearson": 0.319,
+        "spearman": 0.537,
+        "mae": 18.86
+      }
+    },
+    {
+      "label": "lever A only / window (deep_only|zepp)",
+      "combo": "deep_only|zepp",
+      "rmssd_vs_whoophrv": {
+        "n": 79,
+        "pearson": 0.705,
+        "spearman": 0.711,
+        "mae": 11.34,
+        "median_pred": 81.5,
+        "median_ratio": 0.896
+      },
+      "recovery_hrv_rhr": {
+        "n": 81,
+        "pearson": 0.26,
+        "spearman": 0.513,
+        "mae": 18.21
+      }
+    }
+  ],
+  "recovery_ceiling_whoop_inputs": {
+    "n": 81,
+    "pearson": 0.699,
+    "spearman": 0.687,
+    "mae": 15.12
+  }
+}

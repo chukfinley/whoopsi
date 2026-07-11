@@ -1,0 +1,1013 @@
+{
+  "features": [
+    "n_samples",
+    "coverage_frac",
+    "n_valid_hr",
+    "hr_mean",
+    "hr_std",
+    "hr_min",
+    "hr_max",
+    "hr_p5",
+    "hr_p25",
+    "hr_p50",
+    "hr_p75",
+    "hr_p95",
+    "zone0_min",
+    "zone1_min",
+    "zone2_min",
+    "zone3_min",
+    "zone4_min",
+    "zone5_min",
+    "hr_above_rhr_mean",
+    "hr_above_rhr_p95",
+    "zone_load",
+    "mv_mean",
+    "mv_std",
+    "mv_p90",
+    "mv_p95",
+    "mv_max",
+    "mv_active_frac",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_z_std",
+    "gyro_mean",
+    "gyro_std",
+    "spo2_mean",
+    "spo2_min",
+    "spo2_p5",
+    "hrv_rmssd_day",
+    "hrv_sdnn_day",
+    "pnn50_day",
+    "sleep_n_samples",
+    "sleep_duration_h",
+    "sleep_hr_mean",
+    "sleep_hr_min",
+    "sleep_hr_p5",
+    "sleep_hr_p25",
+    "sleep_hr_p50",
+    "sleep_hr_std",
+    "sleep_rhr",
+    "sleep_hrv_rmssd",
+    "sleep_hrv_sdnn",
+    "sleep_pnn50",
+    "sleep_lf_hf",
+    "sleep_resp_rate",
+    "sleep_mv_mean",
+    "sleep_mv_std",
+    "sleep_mv_p90",
+    "sleep_awake_frac",
+    "sleep_eff_proxy",
+    "sleep_spo2_mean",
+    "sleep_spo2_min",
+    "skin_temp_mean",
+    "skin_temp_min",
+    "skin_temp_max",
+    "skin_temp_std",
+    "sleep_skin_temp_mean",
+    "sleep_skin_temp_min"
+  ],
+  "results": {
+    "recovery_score": {
+      "n": 59,
+      "y_mean": 67.08474576271186,
+      "y_std": 20.045954100087652,
+      "ebm_mae_mean": 13.950467678279841,
+      "ebm_mae_std": 3.2082003797329715,
+      "ebm_r2_mean": -0.27820622033244097,
+      "baseline_mae": 15.540602836879433,
+      "fold_mae": [
+        8.582658192030104,
+        13.956828945527263,
+        13.239702599809094,
+        15.624910808664225,
+        18.34823784536853
+      ],
+      "fold_r2": [
+        0.44882514219078273,
+        0.36126999904671686,
+        0.12459889965062543,
+        0.1486828382947275,
+        -2.4744079808450574
+      ],
+      "intercept": 67.08474576271188,
+      "top_terms": [
+        {
+          "term": "hrv_rmssd_day & pnn50_day",
+          "importance": 1.4962362375488656
+        },
+        {
+          "term": "zone1_min & sleep_hr_p5",
+          "importance": 1.489014807121593
+        },
+        {
+          "term": "pnn50_day & sleep_hrv_sdnn",
+          "importance": 1.485990315121205
+        },
+        {
+          "term": "acc_y_std & hrv_rmssd_day",
+          "importance": 1.2914479329425945
+        },
+        {
+          "term": "gyro_std & sleep_hr_p25",
+          "importance": 1.2205833028984543
+        },
+        {
+          "term": "pnn50_day & sleep_hr_p5",
+          "importance": 1.1170967392060958
+        },
+        {
+          "term": "acc_y_std & hrv_sdnn_day",
+          "importance": 1.0343159373605864
+        },
+        {
+          "term": "mv_p95 & hrv_sdnn_day",
+          "importance": 0.9510025760071218
+        },
+        {
+          "term": "sleep_duration_h & sleep_hr_p5",
+          "importance": 0.8853862362031018
+        },
+        {
+          "term": "sleep_n_samples & sleep_hr_p5",
+          "importance": 0.8780885521934704
+        },
+        {
+          "term": "hr_p5",
+          "importance": 0.8003991341038986
+        },
+        {
+          "term": "sleep_hr_p5",
+          "importance": 0.7791435295351719
+        },
+        {
+          "term": "hr_mean",
+          "importance": 0.7617263159136312
+        },
+        {
+          "term": "sleep_rhr",
+          "importance": 0.7332136579492334
+        },
+        {
+          "term": "sleep_hr_mean",
+          "importance": 0.6393736280120957
+        },
+        {
+          "term": "hr_p25",
+          "importance": 0.6381285940260942
+        },
+        {
+          "term": "sleep_hr_p25",
+          "importance": 0.6343703908507997
+        },
+        {
+          "term": "sleep_pnn50",
+          "importance": 0.610113067467239
+        },
+        {
+          "term": "hrv_sdnn_day",
+          "importance": 0.5989825553011136
+        },
+        {
+          "term": "hr_mean & sleep_awake_frac",
+          "importance": 0.5921727671898572
+        }
+      ],
+      "top_uni": [
+        {
+          "term": "hr_p5",
+          "importance": 0.8003991341038986
+        },
+        {
+          "term": "sleep_hr_p5",
+          "importance": 0.7791435295351719
+        },
+        {
+          "term": "hr_mean",
+          "importance": 0.7617263159136312
+        },
+        {
+          "term": "sleep_rhr",
+          "importance": 0.7332136579492334
+        },
+        {
+          "term": "sleep_hr_mean",
+          "importance": 0.6393736280120957
+        },
+        {
+          "term": "hr_p25",
+          "importance": 0.6381285940260942
+        },
+        {
+          "term": "sleep_hr_p25",
+          "importance": 0.6343703908507997
+        },
+        {
+          "term": "sleep_pnn50",
+          "importance": 0.610113067467239
+        },
+        {
+          "term": "hrv_sdnn_day",
+          "importance": 0.5989825553011136
+        },
+        {
+          "term": "sleep_hr_p50",
+          "importance": 0.5819596721851092
+        },
+        {
+          "term": "acc_y_std",
+          "importance": 0.5687216920991435
+        },
+        {
+          "term": "hr_p50",
+          "importance": 0.5667531995925389
+        },
+        {
+          "term": "spo2_mean",
+          "importance": 0.5639084153360855
+        },
+        {
+          "term": "acc_x_std",
+          "importance": 0.5168314377602434
+        },
+        {
+          "term": "sleep_hrv_sdnn",
+          "importance": 0.48653985255182775
+        }
+      ],
+      "shape_descriptors": [
+        {
+          "feature": "sleep_rhr",
+          "importance": 0.6820074351684114,
+          "shape": "noisy/non-monotone",
+          "x_min": 45.71,
+          "x_max": 60.97333333333333,
+          "y_min": -1.3444307395713768,
+          "y_max": 0.9610842566414308,
+          "y_at_low": 0.9610842566414308,
+          "y_at_high": -1.3444307395713768,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "hr_mean",
+          "importance": 0.6587389373358874,
+          "shape": "noisy/non-monotone",
+          "x_min": 55.50623608764148,
+          "x_max": 67.17984702872366,
+          "y_min": -1.049822526267476,
+          "y_max": 1.4499566481932855,
+          "y_at_low": 1.4499566481932855,
+          "y_at_high": -1.000899845740388,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "sleep_hr_p5",
+          "importance": 0.646617056789972,
+          "shape": "sigmoid",
+          "x_min": 39.400000000000006,
+          "x_max": 51.5,
+          "y_min": -2.422625392710138,
+          "y_max": 0.8637177781012336,
+          "y_at_low": 0.8637177781012336,
+          "y_at_high": -2.422625392710138,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "sleep_hr_p25",
+          "importance": 0.5861215008727133,
+          "shape": "sigmoid",
+          "x_min": 48.0,
+          "x_max": 59.75,
+          "y_min": -1.3101565740565395,
+          "y_max": 0.9616016918377723,
+          "y_at_low": 0.9616016918377723,
+          "y_at_high": -1.3101565740565395,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "sleep_hr_mean",
+          "importance": 0.5437782616836854,
+          "shape": "noisy/non-monotone",
+          "x_min": 54.41520935494614,
+          "x_max": 69.12802324765755,
+          "y_min": -1.067967060817213,
+          "y_max": 1.1028960288385934,
+          "y_at_low": 1.1028960288385934,
+          "y_at_high": -1.0439525812644834,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "hr_p50",
+          "importance": 0.5375142324052978,
+          "shape": "linear",
+          "x_min": 52.0,
+          "x_max": 64.25,
+          "y_min": -1.408449517435046,
+          "y_max": 1.1342122342189775,
+          "y_at_low": 1.1342122342189775,
+          "y_at_high": -1.408449517435046,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "hr_p5",
+          "importance": 0.5343302418984268,
+          "shape": "linear",
+          "x_min": 41.75,
+          "x_max": 50.5,
+          "y_min": -2.0700503299539377,
+          "y_max": 1.1790176448999103,
+          "y_at_low": 1.1790176448999103,
+          "y_at_high": -2.0700503299539377,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "hrv_sdnn_day",
+          "importance": 0.5215573671837733,
+          "shape": "noisy/non-monotone",
+          "x_min": 142.68089313979786,
+          "x_max": 254.29923257518817,
+          "y_min": -1.2105631992593444,
+          "y_max": 0.694094153161406,
+          "y_at_low": -1.156592992209188,
+          "y_at_high": 0.6474604773093352,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "acc_y_std",
+          "importance": 0.5173237100422488,
+          "shape": "noisy/non-monotone",
+          "x_min": 0.648106718248491,
+          "x_max": 0.9273686193785271,
+          "y_min": -1.0010177583872801,
+          "y_max": 0.8524873957472346,
+          "y_at_low": -0.8362075472653838,
+          "y_at_high": 0.8524873957472346,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "spo2_mean",
+          "importance": 0.504173181670854,
+          "shape": "noisy/non-monotone",
+          "x_min": 76.78034980345399,
+          "x_max": 85.45202368529408,
+          "y_min": -0.9835382458973043,
+          "y_max": 0.9061212292205857,
+          "y_at_low": -0.9633801973508367,
+          "y_at_high": 0.9013373062853283,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "sleep_pnn50",
+          "importance": 0.49564466698530063,
+          "shape": "noisy/non-monotone",
+          "x_min": 47.900035292211484,
+          "x_max": 76.58723584505154,
+          "y_min": -1.3125772204474704,
+          "y_max": 0.8815293176602543,
+          "y_at_low": -1.3125772204474704,
+          "y_at_high": 0.8815293176602543,
+          "intercept": 67.08474576271188
+        },
+        {
+          "feature": "hr_p25",
+          "importance": 0.49224121709103885,
+          "shape": "linear",
+          "x_min": 47.0,
+          "x_max": 58.5,
+          "y_min": -1.0166613110130718,
+          "y_max": 1.140595515067244,
+          "y_at_low": 1.140595515067244,
+          "y_at_high": -1.0166613110130718,
+          "intercept": 67.08474576271188
+        }
+      ]
+    },
+    "sleep_score": {
+      "n": 59,
+      "y_mean": 73.23728813559322,
+      "y_std": 12.666971576386278,
+      "ebm_mae_mean": 9.385149352842241,
+      "ebm_mae_std": 3.13308991872436,
+      "ebm_r2_mean": -0.7338759945677991,
+      "baseline_mae": 8.288676660219213,
+      "fold_mae": [
+        5.436366398163886,
+        7.929684109409667,
+        8.259223765981744,
+        10.554919677604662,
+        14.745552813051239
+      ],
+      "fold_r2": [
+        -0.14502268069897073,
+        -0.054967034761214784,
+        -0.6466819159689319,
+        -0.11601061485123809,
+        -2.7066977265586396
+      ],
+      "intercept": 73.23728813559322,
+      "top_terms": [
+        {
+          "term": "pnn50_day & sleep_pnn50",
+          "importance": 2.2632391103837963
+        },
+        {
+          "term": "mv_mean & sleep_hrv_sdnn",
+          "importance": 2.00943772599074
+        },
+        {
+          "term": "pnn50_day & sleep_hr_p5",
+          "importance": 1.7250158269289313
+        },
+        {
+          "term": "sleep_lf_hf & sleep_mv_p90",
+          "importance": 1.3855034075043473
+        },
+        {
+          "term": "pnn50_day & sleep_rhr",
+          "importance": 1.2880048424840107
+        },
+        {
+          "term": "pnn50_day & sleep_hrv_sdnn",
+          "importance": 1.0907513586297755
+        },
+        {
+          "term": "sleep_hr_mean & sleep_mv_mean",
+          "importance": 1.0463166937513488
+        },
+        {
+          "term": "mv_p95 & hrv_sdnn_day",
+          "importance": 1.0377548608304314
+        },
+        {
+          "term": "zone2_min & sleep_hrv_sdnn",
+          "importance": 1.0142102953320573
+        },
+        {
+          "term": "hr_above_rhr_p95 & mv_p95",
+          "importance": 0.9634096097008982
+        },
+        {
+          "term": "hr_p50 & pnn50_day",
+          "importance": 0.933765648244542
+        },
+        {
+          "term": "mv_active_frac & gyro_std",
+          "importance": 0.8537319103625939
+        },
+        {
+          "term": "mv_p90 & hrv_sdnn_day",
+          "importance": 0.8370466448116552
+        },
+        {
+          "term": "sleep_hr_p5 & sleep_pnn50",
+          "importance": 0.6073932823727693
+        },
+        {
+          "term": "sleep_n_samples",
+          "importance": 0.22198106578064677
+        },
+        {
+          "term": "spo2_mean",
+          "importance": 0.21514688645564478
+        },
+        {
+          "term": "sleep_duration_h",
+          "importance": 0.21460254186663485
+        },
+        {
+          "term": "sleep_hr_min",
+          "importance": 0.18592027807547346
+        },
+        {
+          "term": "acc_y_std",
+          "importance": 0.1804647694326549
+        },
+        {
+          "term": "pnn50_day",
+          "importance": 0.16487241890628898
+        }
+      ],
+      "top_uni": [
+        {
+          "term": "sleep_n_samples",
+          "importance": 0.22198106578064677
+        },
+        {
+          "term": "spo2_mean",
+          "importance": 0.21514688645564478
+        },
+        {
+          "term": "sleep_duration_h",
+          "importance": 0.21460254186663485
+        },
+        {
+          "term": "sleep_hr_min",
+          "importance": 0.18592027807547346
+        },
+        {
+          "term": "acc_y_std",
+          "importance": 0.1804647694326549
+        },
+        {
+          "term": "pnn50_day",
+          "importance": 0.16487241890628898
+        },
+        {
+          "term": "n_samples",
+          "importance": 0.13934621860002266
+        },
+        {
+          "term": "spo2_p5",
+          "importance": 0.1363535739517871
+        },
+        {
+          "term": "hrv_sdnn_day",
+          "importance": 0.13267714248073276
+        },
+        {
+          "term": "sleep_resp_rate",
+          "importance": 0.12856023677480075
+        },
+        {
+          "term": "acc_x_std",
+          "importance": 0.128537899660772
+        },
+        {
+          "term": "sleep_hr_p5",
+          "importance": 0.11875830495061128
+        },
+        {
+          "term": "skin_temp_mean",
+          "importance": 0.11809815554883732
+        },
+        {
+          "term": "zone4_min",
+          "importance": 0.11602798575798441
+        },
+        {
+          "term": "sleep_rhr",
+          "importance": 0.11538522965823958
+        }
+      ],
+      "shape_descriptors": [
+        {
+          "feature": "sleep_n_samples",
+          "importance": 0.2668376353309446,
+          "shape": "noisy/non-monotone",
+          "x_min": 6194.0,
+          "x_max": 34462.5,
+          "y_min": -0.45414336793751425,
+          "y_max": 0.4799361661762805,
+          "y_at_low": -0.45414336793751425,
+          "y_at_high": 0.4799361661762805,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "spo2_mean",
+          "importance": 0.2538198418902289,
+          "shape": "noisy/non-monotone",
+          "x_min": 76.78034980345399,
+          "x_max": 85.45202368529408,
+          "y_min": -0.45041356696623586,
+          "y_max": 0.5198537750335933,
+          "y_at_low": -0.42572367655705257,
+          "y_at_high": 0.5198537750335933,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "sleep_hr_min",
+          "importance": 0.2358534763798513,
+          "shape": "flat",
+          "x_min": 32.25,
+          "x_max": 34.25,
+          "y_min": -0.74857720191078,
+          "y_max": 0.12424424202152883,
+          "y_at_low": 0.12424424202152883,
+          "y_at_high": -0.74857720191078,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "acc_y_std",
+          "importance": 0.2280994334441152,
+          "shape": "noisy/non-monotone",
+          "x_min": 0.648106718248491,
+          "x_max": 0.9273686193785271,
+          "y_min": -0.28876576033891155,
+          "y_max": 0.416143303081017,
+          "y_at_low": -0.20237449049575462,
+          "y_at_high": 0.416143303081017,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "sleep_duration_h",
+          "importance": 0.22775144502108507,
+          "shape": "noisy/non-monotone",
+          "x_min": 1.7205555555555558,
+          "x_max": 9.572916666666666,
+          "y_min": -0.42473928117735166,
+          "y_max": 0.3850883090607845,
+          "y_at_low": -0.3537902893493937,
+          "y_at_high": 0.3850883090607845,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "pnn50_day",
+          "importance": 0.17976838288328667,
+          "shape": "noisy/non-monotone",
+          "x_min": 46.69718857056137,
+          "x_max": 73.64939093776236,
+          "y_min": -0.26479728777255795,
+          "y_max": 0.28119566505569776,
+          "y_at_low": 0.28119566505569776,
+          "y_at_high": -0.24116537328067156,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "sleep_resp_rate",
+          "importance": 0.17257989194047035,
+          "shape": "flat",
+          "x_min": 10.3125,
+          "x_max": 12.1875,
+          "y_min": -0.16422925200786695,
+          "y_max": 0.1695640993845498,
+          "y_at_low": -0.16422925200786695,
+          "y_at_high": 0.1695640993845498,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "sleep_hr_p5",
+          "importance": 0.14210762270564078,
+          "shape": "noisy/non-monotone",
+          "x_min": 39.400000000000006,
+          "x_max": 51.5,
+          "y_min": -0.32585972904490995,
+          "y_max": 0.5123612321336961,
+          "y_at_low": 0.5123612321336961,
+          "y_at_high": -0.32585972904490995,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "hr_p50",
+          "importance": 0.1395247281661391,
+          "shape": "linear",
+          "x_min": 52.0,
+          "x_max": 64.25,
+          "y_min": -0.42595368387843036,
+          "y_max": 0.23061105384738317,
+          "y_at_low": 0.23061105384738317,
+          "y_at_high": -0.42595368387843036,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "hrv_sdnn_day",
+          "importance": 0.13782198948383179,
+          "shape": "noisy/non-monotone",
+          "x_min": 142.68089313979786,
+          "x_max": 254.29923257518817,
+          "y_min": -0.36765775289270464,
+          "y_max": 0.1604496457697584,
+          "y_at_low": -0.3107334249274913,
+          "y_at_high": 0.060313985797824377,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "skin_temp_mean",
+          "importance": 0.13697372539973302,
+          "shape": "noisy/non-monotone",
+          "x_min": 31.958644103583744,
+          "x_max": 34.31758458884552,
+          "y_min": -0.7535044930997765,
+          "y_max": 0.1800786671295341,
+          "y_at_low": -0.09718778727249208,
+          "y_at_high": -0.7535044930997765,
+          "intercept": 73.23728813559322
+        },
+        {
+          "feature": "hr_mean",
+          "importance": 0.13136556602859742,
+          "shape": "noisy/non-monotone",
+          "x_min": 55.50623608764148,
+          "x_max": 67.17984702872366,
+          "y_min": -0.23117874846711872,
+          "y_max": 0.3155860622898556,
+          "y_at_low": 0.3155860622898556,
+          "y_at_high": -0.20236234612393886,
+          "intercept": 73.23728813559322
+        }
+      ]
+    },
+    "day_strain": {
+      "n": 63,
+      "y_mean": 8.260317460317461,
+      "y_std": 4.243970127003898,
+      "ebm_mae_mean": 3.5289606545848935,
+      "ebm_mae_std": 0.3697607603359387,
+      "ebm_r2_mean": -0.23710498081475131,
+      "baseline_mae": 3.437174962292609,
+      "fold_mae": [
+        3.7854128008663768,
+        3.5449291075342795,
+        4.029894704121097,
+        3.3261566238433633,
+        2.9584100365593495
+      ],
+      "fold_r2": [
+        -0.10660035856007966,
+        -0.1313639472611563,
+        -0.3438122086287694,
+        -0.45522286790812294,
+        -0.14852552171562827
+      ],
+      "intercept": 8.26031746031746,
+      "top_terms": [
+        {
+          "term": "hr_p95 & sleep_pnn50",
+          "importance": 0.8438921569915593
+        },
+        {
+          "term": "hrv_rmssd_day & sleep_hr_std",
+          "importance": 0.5444169209477506
+        },
+        {
+          "term": "mv_max & acc_x_std",
+          "importance": 0.5358120651351544
+        },
+        {
+          "term": "zone5_min & sleep_lf_hf",
+          "importance": 0.4179636249632428
+        },
+        {
+          "term": "zone2_min & sleep_lf_hf",
+          "importance": 0.368283351108847
+        },
+        {
+          "term": "zone0_min & zone5_min",
+          "importance": 0.3319107929189507
+        },
+        {
+          "term": "n_valid_hr & sleep_lf_hf",
+          "importance": 0.32740334274500027
+        },
+        {
+          "term": "zone_load & sleep_lf_hf",
+          "importance": 0.31784530067551026
+        },
+        {
+          "term": "n_valid_hr & zone5_min",
+          "importance": 0.31317579635340875
+        },
+        {
+          "term": "zone0_min & mv_p90",
+          "importance": 0.12776816765035862
+        },
+        {
+          "term": "sleep_hrv_rmssd",
+          "importance": 0.12036073653726712
+        },
+        {
+          "term": "coverage_frac & mv_p90",
+          "importance": 0.11449742869232642
+        },
+        {
+          "term": "n_valid_hr & mv_p90",
+          "importance": 0.10555487789122445
+        },
+        {
+          "term": "gyro_mean",
+          "importance": 0.10246348822519666
+        },
+        {
+          "term": "sleep_rhr",
+          "importance": 0.09803666297798129
+        },
+        {
+          "term": "hr_mean",
+          "importance": 0.09434142119855854
+        },
+        {
+          "term": "hr_max",
+          "importance": 0.09145452088459316
+        },
+        {
+          "term": "sleep_hr_mean",
+          "importance": 0.08611975602475791
+        },
+        {
+          "term": "zone5_min",
+          "importance": 0.08523388374673471
+        },
+        {
+          "term": "zone0_min & sleep_rhr",
+          "importance": 0.08423973223810374
+        }
+      ],
+      "top_uni": [
+        {
+          "term": "sleep_hrv_rmssd",
+          "importance": 0.12036073653726712
+        },
+        {
+          "term": "gyro_mean",
+          "importance": 0.10246348822519666
+        },
+        {
+          "term": "sleep_rhr",
+          "importance": 0.09803666297798129
+        },
+        {
+          "term": "hr_mean",
+          "importance": 0.09434142119855854
+        },
+        {
+          "term": "hr_max",
+          "importance": 0.09145452088459316
+        },
+        {
+          "term": "sleep_hr_mean",
+          "importance": 0.08611975602475791
+        },
+        {
+          "term": "zone5_min",
+          "importance": 0.08523388374673471
+        },
+        {
+          "term": "sleep_lf_hf",
+          "importance": 0.07794514881316786
+        },
+        {
+          "term": "zone2_min",
+          "importance": 0.07541694504156655
+        },
+        {
+          "term": "hr_p95",
+          "importance": 0.07153065307627596
+        },
+        {
+          "term": "hr_above_rhr_p95",
+          "importance": 0.0713493720504464
+        },
+        {
+          "term": "zone_load",
+          "importance": 0.06959413189151198
+        },
+        {
+          "term": "hrv_rmssd_day",
+          "importance": 0.0670461845796984
+        },
+        {
+          "term": "hr_above_rhr_mean",
+          "importance": 0.06666587392104406
+        },
+        {
+          "term": "sleep_spo2_mean",
+          "importance": 0.06648572307832686
+        }
+      ],
+      "shape_descriptors": [
+        {
+          "feature": "sleep_rhr",
+          "importance": 0.11148538112040209,
+          "shape": "flat",
+          "x_min": 45.71,
+          "x_max": 67.16749999999999,
+          "y_min": -0.1583629114136456,
+          "y_max": 0.2607716864529356,
+          "y_at_low": 0.2607716864529356,
+          "y_at_high": -0.1583629114136456,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "hr_mean",
+          "importance": 0.10652218082472734,
+          "shape": "flat",
+          "x_min": 55.50623608764148,
+          "x_max": 72.59137900963694,
+          "y_min": -0.14274785818050803,
+          "y_max": 0.1531117410054168,
+          "y_at_low": -0.05177461132831834,
+          "y_at_high": 0.1407147778696603,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "zone5_min",
+          "importance": 0.09753168814106188,
+          "shape": "flat",
+          "x_min": 0.14999999999999997,
+          "x_max": 2.2249999999999996,
+          "y_min": -0.14021370843967781,
+          "y_max": 0.19092082499657065,
+          "y_at_low": 0.1310128337518439,
+          "y_at_high": -0.11710725183766772,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "hrv_rmssd_day",
+          "importance": 0.093339377229462,
+          "shape": "flat",
+          "x_min": 147.25858285888728,
+          "x_max": 328.45479637939434,
+          "y_min": -0.1086950826640514,
+          "y_max": 0.25258163985487686,
+          "y_at_low": 0.2468929362724453,
+          "y_at_high": -0.1086950826640514,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "gyro_mean",
+          "importance": 0.08966905955013514,
+          "shape": "flat",
+          "x_min": 0.010593548446625075,
+          "x_max": 0.03715109571717575,
+          "y_min": -0.1411880202343286,
+          "y_max": 0.18506521077454968,
+          "y_at_low": 0.14593302386590512,
+          "y_at_high": -0.1411880202343286,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "sleep_hrv_rmssd",
+          "importance": 0.08677033010660369,
+          "shape": "flat",
+          "x_min": 52.524171748372716,
+          "x_max": 109.52452458896894,
+          "y_min": -0.15102468487243687,
+          "y_max": 0.15951372205465122,
+          "y_at_low": -0.13416772344796013,
+          "y_at_high": 0.12815791728798348,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "hr_above_rhr_mean",
+          "importance": 0.07745854419345734,
+          "shape": "flat",
+          "x_min": 11.235209461508182,
+          "x_max": 29.317268939424377,
+          "y_min": -0.1138595344295619,
+          "y_max": 0.16301765010557212,
+          "y_at_low": -0.1138595344295619,
+          "y_at_high": 0.16301765010557212,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "zone2_min",
+          "importance": 0.07727939395635097,
+          "shape": "flat",
+          "x_min": 0.09166666666666665,
+          "x_max": 1.3958333333333333,
+          "y_min": -0.15972429119082593,
+          "y_max": 0.1686353988614693,
+          "y_at_low": 0.13039954851160354,
+          "y_at_high": -0.15972429119082593,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "zone_load",
+          "importance": 0.07443844537433907,
+          "shape": "flat",
+          "x_min": 8.950000000000001,
+          "x_max": 105.04583333333332,
+          "y_min": -0.1140656570477427,
+          "y_max": 0.17086743643892233,
+          "y_at_low": 0.1162890664671,
+          "y_at_high": -0.09073334457375445,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "sleep_hr_mean",
+          "importance": 0.06950671537753668,
+          "shape": "flat",
+          "x_min": 54.41520935494614,
+          "x_max": 74.65283242797734,
+          "y_min": -0.10012358395373176,
+          "y_max": 0.2116539069820306,
+          "y_at_low": 0.2116539069820306,
+          "y_at_high": -0.08302944298594425,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "hr_p95",
+          "importance": 0.06873200848141889,
+          "shape": "flat",
+          "x_min": 75.5,
+          "x_max": 107.42499999999927,
+          "y_min": -0.15752861915443353,
+          "y_max": 0.2702930897407193,
+          "y_at_low": -0.15752861915443353,
+          "y_at_high": 0.2702930897407193,
+          "intercept": 8.26031746031746
+        },
+        {
+          "feature": "hr_max",
+          "importance": 0.06660957746032514,
+          "shape": "flat",
+          "x_min": 196.25,
+          "x_max": 296.75,
+          "y_min": -0.0556999071676355,
+          "y_max": 0.1408765792831497,
+          "y_at_low": -0.0556999071676355,
+          "y_at_high": 0.0920751755941124,
+          "intercept": 8.26031746031746
+        }
+      ]
+    }
+  }
+}

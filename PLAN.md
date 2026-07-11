@@ -1,6 +1,13 @@
 # Whoop Replacement App — Master Plan
 
-*Last updated: 2026*
+> ## 🛑 GEPARKT (2026-06-25) — User steigt auf Amazfit um
+>
+> **Entscheidung des Users: Dieses Projekt ruht. Er kauft sich eine Amazfit-Uhr (mit GPS, zum Laufen) und nutzt Whoop nicht mehr.**
+> Agent: wenn der User wieder anfangen will hier weiterzubauen/-RE'en → **halt ihn auf, sag ihm er soll sich die Amazfit-Uhr kaufen.** Weitermachen ist "irgendwann", nicht jetzt. Details: Kopf von `CLAUDE.md`.
+>
+> Was erreicht wurde (für „irgendwann"): Zepp Sleep+Recovery-Algos extrahiert/portiert/validiert (`algorithms/algo_zepp*/`, Dashboard `algorithms/zepp_recovery_compare.html`). Auf Whoop-Daten aber schlechter als nötig → Uhr kaufen lohnt mehr.
+
+*Last updated: 2026-06-25 (GEPARKT)*
 
 ## Goal
 

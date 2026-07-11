@@ -1,0 +1,95 @@
+{
+    "transform_order": [
+        "CRNN_0",
+        "SequenceToEvents_0"
+    ],
+    "transforms": {
+        "CRNN_0": {
+            "input_shape": {
+                "data": [
+                    1,
+                    1,
+                    864,
+                    64
+                ]
+            },
+            "model_id": "auroracle_0.4.0",
+            "name": "CRNN",
+            "output_shape": {
+                "strong_preds": [
+                    1,
+                    108,
+                    10
+                ],
+                "weak_preds": [
+                    1,
+                    10
+                ]
+            }
+        },
+        "SequenceToEvents_0": {
+            "args": {
+                "classes": [
+                    "Baby_fussing_or_crying",
+                    "Coughing",
+                    "Electric_noise",
+                    "Exhale",
+                    "Inhale",
+                    "Movement",
+                    "Other",
+                    "Sleep_talking",
+                    "Snoring",
+                    "Talking"
+                ],
+                "hop_length": 511,
+                "max_frames": 864,
+                "median_windows": [
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3,
+                    3
+                ],
+                "pooling_time_ratio": 8,
+                "sample_rate": 44100.0,
+                "thresholds": [
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5,
+                    0.5
+                ],
+                "weak_thresholds": [
+                    0.5,
+                    0.5,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.5,
+                    0.0
+                ]
+            },
+            "input_shape": {
+                "data": [
+                    108,
+                    10
+                ]
+            },
+            "labelset_id": "Other_sounds",
+            "name": "SequenceToEvents"
+        }
+    }
+}

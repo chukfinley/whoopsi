@@ -1,0 +1,2 @@
+claude --resume 62647381-4409-489c-b36c-2ffa52ff5a1d  # Reverse-Engineer IPA-Datei und Algorithmus extrahieren
+claude --resume 36274305-3b7f-44cd-97fa-26e8f0ecec83  # Bevel-App-Reverse-Engineering dokumentiert und validiert

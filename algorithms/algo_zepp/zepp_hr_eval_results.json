@@ -1,0 +1,1432 @@
+{
+  "n_nights": 76,
+  "scored_minutes": 37891,
+  "overall_acc": 52.7,
+  "kappa": 0.196,
+  "rem_flag": 1,
+  "per_stage": {
+    "awake": {
+      "recall": 0.0,
+      "precision": 0.0,
+      "support": 2341
+    },
+    "light": {
+      "recall": 0.86,
+      "precision": 0.592,
+      "support": 18523
+    },
+    "deep": {
+      "recall": 0.002,
+      "precision": 0.13,
+      "support": 8674
+    },
+    "rem": {
+      "recall": 0.48,
+      "precision": 0.369,
+      "support": 8353
+    }
+  },
+  "confusion": [
+    [
+      0,
+      1369,
+      8,
+      964
+    ],
+    [
+      0,
+      15934,
+      67,
+      2522
+    ],
+    [
+      0,
+      5296,
+      14,
+      3364
+    ],
+    [
+      0,
+      4324,
+      19,
+      4010
+    ]
+  ],
+  "stages": [
+    "awake",
+    "light",
+    "deep",
+    "rem"
+  ],
+  "algo12_baseline": 76.9,
+  "per_night": [
+    {
+      "date": "2026-01-28",
+      "overlap": 432,
+      "acc": 55.3,
+      "kappa": 0.288,
+      "gt": {
+        "awake": 32,
+        "light": 195,
+        "deep": 139,
+        "rem": 152
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 292,
+        "deep": 0,
+        "rem": 140
+      }
+    },
+    {
+      "date": "2026-01-29",
+      "overlap": 486,
+      "acc": 48.1,
+      "kappa": 0.237,
+      "gt": {
+        "awake": 33,
+        "light": 157,
+        "deep": 144,
+        "rem": 153
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 369,
+        "deep": 0,
+        "rem": 117
+      }
+    },
+    {
+      "date": "2026-01-30",
+      "overlap": 588,
+      "acc": 61.4,
+      "kappa": 0.347,
+      "gt": {
+        "awake": 8,
+        "light": 260,
+        "deep": 121,
+        "rem": 200
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 406,
+        "deep": 0,
+        "rem": 184
+      }
+    },
+    {
+      "date": "2026-02-02",
+      "overlap": 482,
+      "acc": 52.3,
+      "kappa": 0.133,
+      "gt": {
+        "awake": 14,
+        "light": 241,
+        "deep": 131,
+        "rem": 97
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 404,
+        "deep": 0,
+        "rem": 78
+      }
+    },
+    {
+      "date": "2026-02-04",
+      "overlap": 459,
+      "acc": 47.5,
+      "kappa": 0.148,
+      "gt": {
+        "awake": 23,
+        "light": 210,
+        "deep": 122,
+        "rem": 105
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 312,
+        "deep": 0,
+        "rem": 147
+      }
+    },
+    {
+      "date": "2026-02-05",
+      "overlap": 456,
+      "acc": 44.7,
+      "kappa": 0.112,
+      "gt": {
+        "awake": 23,
+        "light": 224,
+        "deep": 125,
+        "rem": 85
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 288,
+        "deep": 0,
+        "rem": 168
+      }
+    },
+    {
+      "date": "2026-02-06",
+      "overlap": 204,
+      "acc": 36.8,
+      "kappa": 0.148,
+      "gt": {
+        "awake": 4,
+        "light": 61,
+        "deep": 96,
+        "rem": 44
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 110,
+        "deep": 0,
+        "rem": 95
+      }
+    },
+    {
+      "date": "2026-02-07",
+      "overlap": 622,
+      "acc": 48.4,
+      "kappa": 0.048,
+      "gt": {
+        "awake": 6,
+        "light": 345,
+        "deep": 135,
+        "rem": 137
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 446,
+        "deep": 0,
+        "rem": 179
+      }
+    },
+    {
+      "date": "2026-02-08",
+      "overlap": 352,
+      "acc": 49.1,
+      "kappa": 0.186,
+      "gt": {
+        "awake": 26,
+        "light": 151,
+        "deep": 114,
+        "rem": 62
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 280,
+        "deep": 0,
+        "rem": 72
+      }
+    },
+    {
+      "date": "2026-02-10",
+      "overlap": 614,
+      "acc": 59.4,
+      "kappa": 0.333,
+      "gt": {
+        "awake": 36,
+        "light": 294,
+        "deep": 152,
+        "rem": 133
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 414,
+        "deep": 0,
+        "rem": 200
+      }
+    },
+    {
+      "date": "2026-02-11",
+      "overlap": 563,
+      "acc": 47.1,
+      "kappa": 0.176,
+      "gt": {
+        "awake": 32,
+        "light": 219,
+        "deep": 149,
+        "rem": 164
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 386,
+        "deep": 0,
+        "rem": 177
+      }
+    },
+    {
+      "date": "2026-02-12",
+      "overlap": 457,
+      "acc": 51.0,
+      "kappa": 0.107,
+      "gt": {
+        "awake": 24,
+        "light": 235,
+        "deep": 118,
+        "rem": 81
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 371,
+        "deep": 0,
+        "rem": 86
+      }
+    },
+    {
+      "date": "2026-02-13",
+      "overlap": 574,
+      "acc": 58.2,
+      "kappa": 0.267,
+      "gt": {
+        "awake": 28,
+        "light": 334,
+        "deep": 98,
+        "rem": 115
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 346,
+        "deep": 0,
+        "rem": 228
+      }
+    },
+    {
+      "date": "2026-02-14",
+      "overlap": 623,
+      "acc": 50.2,
+      "kappa": 0.166,
+      "gt": {
+        "awake": 22,
+        "light": 282,
+        "deep": 162,
+        "rem": 158
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 470,
+        "deep": 0,
+        "rem": 153
+      }
+    },
+    {
+      "date": "2026-02-15",
+      "overlap": 531,
+      "acc": 46.1,
+      "kappa": 0.126,
+      "gt": {
+        "awake": 17,
+        "light": 217,
+        "deep": 115,
+        "rem": 183
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 330,
+        "deep": 0,
+        "rem": 201
+      }
+    },
+    {
+      "date": "2026-03-13",
+      "overlap": 526,
+      "acc": 58.9,
+      "kappa": 0.28,
+      "gt": {
+        "awake": 22,
+        "light": 266,
+        "deep": 117,
+        "rem": 122
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 382,
+        "deep": 0,
+        "rem": 144
+      }
+    },
+    {
+      "date": "2026-03-14",
+      "overlap": 649,
+      "acc": 48.7,
+      "kappa": 0.186,
+      "gt": {
+        "awake": 52,
+        "light": 277,
+        "deep": 147,
+        "rem": 174
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 419,
+        "deep": 0,
+        "rem": 230
+      }
+    },
+    {
+      "date": "2026-03-18",
+      "overlap": 0,
+      "acc": 0.0,
+      "kappa": 0.0,
+      "gt": {
+        "awake": 48,
+        "light": 411,
+        "deep": 170,
+        "rem": 179
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 0,
+        "deep": 0,
+        "rem": 0
+      }
+    },
+    {
+      "date": "2026-03-19",
+      "overlap": 495,
+      "acc": 32.9,
+      "kappa": -0.108,
+      "gt": {
+        "awake": 42,
+        "light": 240,
+        "deep": 115,
+        "rem": 101
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 336,
+        "deep": 84,
+        "rem": 76
+      }
+    },
+    {
+      "date": "2026-03-20",
+      "overlap": 519,
+      "acc": 56.8,
+      "kappa": 0.263,
+      "gt": {
+        "awake": 31,
+        "light": 230,
+        "deep": 116,
+        "rem": 143
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 430,
+        "deep": 0,
+        "rem": 89
+      }
+    },
+    {
+      "date": "2026-03-24",
+      "overlap": 529,
+      "acc": 54.8,
+      "kappa": 0.25,
+      "gt": {
+        "awake": 45,
+        "light": 259,
+        "deep": 115,
+        "rem": 111
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 358,
+        "deep": 0,
+        "rem": 171
+      }
+    },
+    {
+      "date": "2026-03-25",
+      "overlap": 529,
+      "acc": 54.8,
+      "kappa": 0.25,
+      "gt": {
+        "awake": 45,
+        "light": 259,
+        "deep": 115,
+        "rem": 111
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 358,
+        "deep": 0,
+        "rem": 171
+      }
+    },
+    {
+      "date": "2026-03-28",
+      "overlap": 464,
+      "acc": 68.8,
+      "kappa": 0.261,
+      "gt": {
+        "awake": 29,
+        "light": 302,
+        "deep": 73,
+        "rem": 61
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 403,
+        "deep": 0,
+        "rem": 64
+      }
+    },
+    {
+      "date": "2026-03-30",
+      "overlap": 825,
+      "acc": 53.9,
+      "kappa": 0.221,
+      "gt": {
+        "awake": 88,
+        "light": 413,
+        "deep": 142,
+        "rem": 183
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 557,
+        "deep": 8,
+        "rem": 260
+      }
+    },
+    {
+      "date": "2026-04-01",
+      "overlap": 485,
+      "acc": 56.5,
+      "kappa": 0.182,
+      "gt": {
+        "awake": 28,
+        "light": 275,
+        "deep": 108,
+        "rem": 75
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 371,
+        "deep": 0,
+        "rem": 116
+      }
+    },
+    {
+      "date": "2026-04-02",
+      "overlap": 377,
+      "acc": 56.8,
+      "kappa": 0.288,
+      "gt": {
+        "awake": 7,
+        "light": 163,
+        "deep": 91,
+        "rem": 117
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 259,
+        "deep": 0,
+        "rem": 118
+      }
+    },
+    {
+      "date": "2026-04-03",
+      "overlap": 284,
+      "acc": 38.7,
+      "kappa": 0.116,
+      "gt": {
+        "awake": 3,
+        "light": 77,
+        "deep": 100,
+        "rem": 105
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 179,
+        "deep": 0,
+        "rem": 107
+      }
+    },
+    {
+      "date": "2026-04-04",
+      "overlap": 826,
+      "acc": 66.8,
+      "kappa": 0.357,
+      "gt": {
+        "awake": 37,
+        "light": 458,
+        "deep": 126,
+        "rem": 206
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 641,
+        "deep": 0,
+        "rem": 188
+      }
+    },
+    {
+      "date": "2026-04-05",
+      "overlap": 639,
+      "acc": 54.5,
+      "kappa": 0.174,
+      "gt": {
+        "awake": 34,
+        "light": 331,
+        "deep": 123,
+        "rem": 152
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 484,
+        "deep": 0,
+        "rem": 155
+      }
+    },
+    {
+      "date": "2026-04-06",
+      "overlap": 636,
+      "acc": 54.1,
+      "kappa": 0.147,
+      "gt": {
+        "awake": 55,
+        "light": 319,
+        "deep": 120,
+        "rem": 143
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 545,
+        "deep": 0,
+        "rem": 91
+      }
+    },
+    {
+      "date": "2026-04-07",
+      "overlap": 535,
+      "acc": 58.3,
+      "kappa": 0.292,
+      "gt": {
+        "awake": 26,
+        "light": 262,
+        "deep": 144,
+        "rem": 104
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 394,
+        "deep": 0,
+        "rem": 141
+      }
+    },
+    {
+      "date": "2026-04-08",
+      "overlap": 246,
+      "acc": 52.8,
+      "kappa": 0.136,
+      "gt": {
+        "awake": 8,
+        "light": 116,
+        "deep": 81,
+        "rem": 42
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 232,
+        "deep": 0,
+        "rem": 14
+      }
+    },
+    {
+      "date": "2026-04-09",
+      "overlap": 231,
+      "acc": 36.8,
+      "kappa": 0.147,
+      "gt": {
+        "awake": 11,
+        "light": 95,
+        "deep": 104,
+        "rem": 22
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 120,
+        "deep": 0,
+        "rem": 111
+      }
+    },
+    {
+      "date": "2026-04-10",
+      "overlap": 439,
+      "acc": 49.0,
+      "kappa": 0.225,
+      "gt": {
+        "awake": 23,
+        "light": 163,
+        "deep": 141,
+        "rem": 113
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 334,
+        "deep": 0,
+        "rem": 107
+      }
+    },
+    {
+      "date": "2026-04-11",
+      "overlap": 463,
+      "acc": 41.9,
+      "kappa": -0.024,
+      "gt": {
+        "awake": 43,
+        "light": 208,
+        "deep": 82,
+        "rem": 131
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 422,
+        "deep": 0,
+        "rem": 41
+      }
+    },
+    {
+      "date": "2026-04-12",
+      "overlap": 539,
+      "acc": 59.2,
+      "kappa": 0.33,
+      "gt": {
+        "awake": 34,
+        "light": 297,
+        "deep": 107,
+        "rem": 102
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 302,
+        "deep": 0,
+        "rem": 237
+      }
+    },
+    {
+      "date": "2026-04-13",
+      "overlap": 403,
+      "acc": 49.1,
+      "kappa": 0.081,
+      "gt": {
+        "awake": 17,
+        "light": 249,
+        "deep": 108,
+        "rem": 30
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 277,
+        "deep": 0,
+        "rem": 126
+      }
+    },
+    {
+      "date": "2026-04-14",
+      "overlap": 497,
+      "acc": 63.8,
+      "kappa": 0.362,
+      "gt": {
+        "awake": 22,
+        "light": 263,
+        "deep": 106,
+        "rem": 107
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 344,
+        "deep": 0,
+        "rem": 153
+      }
+    },
+    {
+      "date": "2026-04-15",
+      "overlap": 510,
+      "acc": 50.4,
+      "kappa": 0.219,
+      "gt": {
+        "awake": 43,
+        "light": 235,
+        "deep": 133,
+        "rem": 100
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 327,
+        "deep": 0,
+        "rem": 183
+      }
+    },
+    {
+      "date": "2026-04-16",
+      "overlap": 620,
+      "acc": 60.5,
+      "kappa": 0.311,
+      "gt": {
+        "awake": 21,
+        "light": 324,
+        "deep": 124,
+        "rem": 152
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 407,
+        "deep": 0,
+        "rem": 213
+      }
+    },
+    {
+      "date": "2026-04-17",
+      "overlap": 392,
+      "acc": 46.7,
+      "kappa": 0.115,
+      "gt": {
+        "awake": 13,
+        "light": 186,
+        "deep": 119,
+        "rem": 75
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 286,
+        "deep": 0,
+        "rem": 106
+      }
+    },
+    {
+      "date": "2026-04-18",
+      "overlap": 375,
+      "acc": 64.0,
+      "kappa": 0.279,
+      "gt": {
+        "awake": 16,
+        "light": 242,
+        "deep": 73,
+        "rem": 45
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 273,
+        "deep": 0,
+        "rem": 102
+      }
+    },
+    {
+      "date": "2026-04-19",
+      "overlap": 429,
+      "acc": 62.9,
+      "kappa": 0.289,
+      "gt": {
+        "awake": 22,
+        "light": 240,
+        "deep": 72,
+        "rem": 96
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 327,
+        "deep": 0,
+        "rem": 102
+      }
+    },
+    {
+      "date": "2026-04-20",
+      "overlap": 704,
+      "acc": 60.1,
+      "kappa": 0.276,
+      "gt": {
+        "awake": 39,
+        "light": 386,
+        "deep": 120,
+        "rem": 160
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 486,
+        "deep": 0,
+        "rem": 218
+      }
+    },
+    {
+      "date": "2026-04-21",
+      "overlap": 521,
+      "acc": 40.9,
+      "kappa": 0.091,
+      "gt": {
+        "awake": 32,
+        "light": 205,
+        "deep": 139,
+        "rem": 146
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 321,
+        "deep": 0,
+        "rem": 200
+      }
+    },
+    {
+      "date": "2026-04-22",
+      "overlap": 437,
+      "acc": 51.7,
+      "kappa": 0.224,
+      "gt": {
+        "awake": 32,
+        "light": 205,
+        "deep": 114,
+        "rem": 87
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 291,
+        "deep": 0,
+        "rem": 147
+      }
+    },
+    {
+      "date": "2026-04-23",
+      "overlap": 172,
+      "acc": 33.7,
+      "kappa": -0.018,
+      "gt": {
+        "awake": 3,
+        "light": 69,
+        "deep": 94,
+        "rem": 7
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 152,
+        "deep": 0,
+        "rem": 25
+      }
+    },
+    {
+      "date": "2026-04-24",
+      "overlap": 167,
+      "acc": 28.7,
+      "kappa": 0.062,
+      "gt": {
+        "awake": 11,
+        "light": 50,
+        "deep": 85,
+        "rem": 22
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 113,
+        "deep": 0,
+        "rem": 55
+      }
+    },
+    {
+      "date": "2026-04-25",
+      "overlap": 911,
+      "acc": 51.3,
+      "kappa": 0.215,
+      "gt": {
+        "awake": 130,
+        "light": 449,
+        "deep": 133,
+        "rem": 200
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 533,
+        "deep": 0,
+        "rem": 378
+      }
+    },
+    {
+      "date": "2026-04-26",
+      "overlap": 498,
+      "acc": 50.2,
+      "kappa": 0.148,
+      "gt": {
+        "awake": 42,
+        "light": 250,
+        "deep": 104,
+        "rem": 103
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 355,
+        "deep": 0,
+        "rem": 145
+      }
+    },
+    {
+      "date": "2026-04-27",
+      "overlap": 550,
+      "acc": 37.5,
+      "kappa": 0.023,
+      "gt": {
+        "awake": 37,
+        "light": 267,
+        "deep": 141,
+        "rem": 106
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 316,
+        "deep": 0,
+        "rem": 234
+      }
+    },
+    {
+      "date": "2026-04-28",
+      "overlap": 640,
+      "acc": 50.0,
+      "kappa": 0.11,
+      "gt": {
+        "awake": 44,
+        "light": 352,
+        "deep": 102,
+        "rem": 143
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 426,
+        "deep": 8,
+        "rem": 207
+      }
+    },
+    {
+      "date": "2026-04-29",
+      "overlap": 546,
+      "acc": 49.3,
+      "kappa": 0.193,
+      "gt": {
+        "awake": 105,
+        "light": 243,
+        "deep": 113,
+        "rem": 86
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 408,
+        "deep": 0,
+        "rem": 138
+      }
+    },
+    {
+      "date": "2026-04-30",
+      "overlap": 556,
+      "acc": 49.1,
+      "kappa": 0.189,
+      "gt": {
+        "awake": 41,
+        "light": 241,
+        "deep": 127,
+        "rem": 148
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 358,
+        "deep": 0,
+        "rem": 198
+      }
+    },
+    {
+      "date": "2026-05-01",
+      "overlap": 385,
+      "acc": 61.6,
+      "kappa": 0.312,
+      "gt": {
+        "awake": 20,
+        "light": 207,
+        "deep": 91,
+        "rem": 68
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 284,
+        "deep": 0,
+        "rem": 101
+      }
+    },
+    {
+      "date": "2026-05-02",
+      "overlap": 731,
+      "acc": 47.3,
+      "kappa": 0.091,
+      "gt": {
+        "awake": 86,
+        "light": 389,
+        "deep": 136,
+        "rem": 121
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 510,
+        "deep": 8,
+        "rem": 213
+      }
+    },
+    {
+      "date": "2026-05-03",
+      "overlap": 514,
+      "acc": 54.7,
+      "kappa": 0.234,
+      "gt": {
+        "awake": 31,
+        "light": 263,
+        "deep": 122,
+        "rem": 99
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 349,
+        "deep": 0,
+        "rem": 165
+      }
+    },
+    {
+      "date": "2026-05-07",
+      "overlap": 499,
+      "acc": 50.7,
+      "kappa": 0.178,
+      "gt": {
+        "awake": 1,
+        "light": 230,
+        "deep": 132,
+        "rem": 137
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 338,
+        "deep": 0,
+        "rem": 161
+      }
+    },
+    {
+      "date": "2026-05-09",
+      "overlap": 486,
+      "acc": 46.7,
+      "kappa": 0.135,
+      "gt": {
+        "awake": 20,
+        "light": 200,
+        "deep": 129,
+        "rem": 138
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 389,
+        "deep": 0,
+        "rem": 100
+      }
+    },
+    {
+      "date": "2026-05-11",
+      "overlap": 250,
+      "acc": 45.2,
+      "kappa": 0.222,
+      "gt": {
+        "awake": 14,
+        "light": 104,
+        "deep": 97,
+        "rem": 36
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 139,
+        "deep": 0,
+        "rem": 111
+      }
+    },
+    {
+      "date": "2026-05-12",
+      "overlap": 531,
+      "acc": 51.2,
+      "kappa": 0.135,
+      "gt": {
+        "awake": 13,
+        "light": 271,
+        "deep": 130,
+        "rem": 118
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 399,
+        "deep": 0,
+        "rem": 134
+      }
+    },
+    {
+      "date": "2026-05-13",
+      "overlap": 600,
+      "acc": 48.2,
+      "kappa": 0.146,
+      "gt": {
+        "awake": 40,
+        "light": 276,
+        "deep": 125,
+        "rem": 160
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 397,
+        "deep": 0,
+        "rem": 205
+      }
+    },
+    {
+      "date": "2026-05-14",
+      "overlap": 588,
+      "acc": 63.8,
+      "kappa": 0.205,
+      "gt": {
+        "awake": 33,
+        "light": 361,
+        "deep": 102,
+        "rem": 93
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 500,
+        "deep": 0,
+        "rem": 88
+      }
+    },
+    {
+      "date": "2026-05-15",
+      "overlap": 636,
+      "acc": 61.2,
+      "kappa": 0.289,
+      "gt": {
+        "awake": 59,
+        "light": 344,
+        "deep": 124,
+        "rem": 110
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 486,
+        "deep": 0,
+        "rem": 150
+      }
+    },
+    {
+      "date": "2026-05-16",
+      "overlap": 547,
+      "acc": 52.5,
+      "kappa": 0.129,
+      "gt": {
+        "awake": 42,
+        "light": 287,
+        "deep": 104,
+        "rem": 115
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 425,
+        "deep": 0,
+        "rem": 122
+      }
+    },
+    {
+      "date": "2026-05-17",
+      "overlap": 596,
+      "acc": 56.4,
+      "kappa": 0.225,
+      "gt": {
+        "awake": 35,
+        "light": 324,
+        "deep": 115,
+        "rem": 123
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 417,
+        "deep": 0,
+        "rem": 186
+      }
+    },
+    {
+      "date": "2026-05-18",
+      "overlap": 434,
+      "acc": 59.2,
+      "kappa": 0.16,
+      "gt": {
+        "awake": 7,
+        "light": 253,
+        "deep": 107,
+        "rem": 68
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 366,
+        "deep": 0,
+        "rem": 68
+      }
+    },
+    {
+      "date": "2026-05-19",
+      "overlap": 638,
+      "acc": 54.9,
+      "kappa": 0.134,
+      "gt": {
+        "awake": 39,
+        "light": 351,
+        "deep": 118,
+        "rem": 131
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 508,
+        "deep": 0,
+        "rem": 130
+      }
+    },
+    {
+      "date": "2026-05-20",
+      "overlap": 562,
+      "acc": 54.4,
+      "kappa": 0.193,
+      "gt": {
+        "awake": 50,
+        "light": 299,
+        "deep": 118,
+        "rem": 96
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 414,
+        "deep": 0,
+        "rem": 148
+      }
+    },
+    {
+      "date": "2026-05-21",
+      "overlap": 393,
+      "acc": 49.6,
+      "kappa": 0.216,
+      "gt": {
+        "awake": 16,
+        "light": 181,
+        "deep": 119,
+        "rem": 78
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 241,
+        "deep": 0,
+        "rem": 152
+      }
+    },
+    {
+      "date": "2026-05-22",
+      "overlap": 393,
+      "acc": 49.6,
+      "kappa": 0.216,
+      "gt": {
+        "awake": 16,
+        "light": 181,
+        "deep": 119,
+        "rem": 78
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 241,
+        "deep": 0,
+        "rem": 152
+      }
+    },
+    {
+      "date": "2026-05-23",
+      "overlap": 525,
+      "acc": 49.3,
+      "kappa": 0.139,
+      "gt": {
+        "awake": 48,
+        "light": 235,
+        "deep": 107,
+        "rem": 136
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 429,
+        "deep": 0,
+        "rem": 96
+      }
+    },
+    {
+      "date": "2026-05-24",
+      "overlap": 663,
+      "acc": 53.4,
+      "kappa": 0.209,
+      "gt": {
+        "awake": 57,
+        "light": 317,
+        "deep": 126,
+        "rem": 164
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 473,
+        "deep": 0,
+        "rem": 190
+      }
+    },
+    {
+      "date": "2026-05-25",
+      "overlap": 427,
+      "acc": 49.6,
+      "kappa": 0.205,
+      "gt": {
+        "awake": 15,
+        "light": 194,
+        "deep": 94,
+        "rem": 125
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 200,
+        "deep": 0,
+        "rem": 228
+      }
+    },
+    {
+      "date": "2026-05-26",
+      "overlap": 365,
+      "acc": 54.5,
+      "kappa": 0.22,
+      "gt": {
+        "awake": 21,
+        "light": 183,
+        "deep": 107,
+        "rem": 55
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 279,
+        "deep": 0,
+        "rem": 86
+      }
+    },
+    {
+      "date": "2026-05-27",
+      "overlap": 521,
+      "acc": 56.8,
+      "kappa": 0.212,
+      "gt": {
+        "awake": 24,
+        "light": 257,
+        "deep": 111,
+        "rem": 130
+      },
+      "zepp": {
+        "awake": 0,
+        "light": 441,
+        "deep": 0,
+        "rem": 88
+      }
+    }
+  ]
+}
