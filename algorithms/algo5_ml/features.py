@@ -648,6 +648,10 @@ def extract_window_features(
     )
     spo2_mean = float(np.mean(spo2_vals)) if len(spo2_vals) > 0 else 97.0
     spo2_min = float(np.min(spo2_vals)) if len(spo2_vals) > 0 else 95.0
+    # SpO2 variability — low + stable in deep sleep, more variable in wake/REM
+    # (per-minute SpO2 variance separated Deep at AUC ~0.71 in Zepp-native probing)
+    spo2_std = float(np.std(spo2_vals)) if len(spo2_vals) > 1 else 0.0
+    spo2_range = float(np.max(spo2_vals) - np.min(spo2_vals)) if len(spo2_vals) > 0 else 0.0
 
     # --- Skin temperature features (AS6221 sensor) ---
     temp_mean = 0.0
@@ -917,6 +921,8 @@ def extract_window_features(
         "gyro_std": gyro_std,
         "spo2_mean": spo2_mean,
         "spo2_min": spo2_min,
+        "spo2_std": spo2_std,
+        "spo2_range": spo2_range,
         # Skin temperature (4)
         "temp_mean": temp_mean,
         "temp_std": temp_std,
@@ -1072,6 +1078,8 @@ FEATURE_NAMES = [
     "gyro_std",
     "spo2_mean",
     "spo2_min",
+    "spo2_std",
+    "spo2_range",
     # Temporal (4) — circadian removed (hurts daytime sleep, confirmed by ablation)
     "hours_since_onset",
     "fraction_of_night",

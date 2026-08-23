@@ -53,6 +53,8 @@
     "gyro_std",
     "spo2_mean",
     "spo2_min",
+    "spo2_std",
+    "spo2_range",
     "hours_since_onset",
     "fraction_of_night",
     "ultradian_sin",
