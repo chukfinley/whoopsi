@@ -43,6 +43,27 @@ Each row = one optimizer/eval run. **APPEND a new row whenever you run `optimize
 | 2026-05-17 (full LONO) | 60 | 29,431 | 75.6% | 33-52% | ~75% | ~80% | ~75% | HistGBT+Viterbi reported number. |
 | 2026-05-17 (CRF alt) | 60 | 29,431 | 64.6% | 16% | 75% | 71% | 50% | sklearn-crfsuite — REJECTED. |
 
+### algo_sleepwindow — Sleep WINDOW detector (onset/offset/duration only, NOT staging)
+User idea 2026-07-13: don't classify phases — one model that only detects when
+sleep starts/ends, matched to Whoop's official window, runnable on any donor's
+raw stream. Binary sleep/wake per 2-min epoch → longest-bout decoder.
+
+| Date | Nights | Config | correct@±30min | correct@±60min | median onset err | median wake err |
+|---|---:|---|---:|---:|---:|---:|
+| 2026-07-13 baseline heuristic | 88 | Dart port (validate_sleep_window.py) | — | 27/88 (31%) | 10 | 8 |
+| 2026-07-13 HistGBT base (19 feat) | 77 | thr0.35/bridge15/min_run30 | 46/77 (60%) | 59/77 (77%) | 12 | 12 |
+| **2026-07-13 CHAMPION (base+resp, 23 feat)** | **77** | **thr0.3/bridge20/min_run30, longest-bout** | **54/77 (70%)** | **62/77 (81%)** | **8** | **9.4** |
+
+CHAMPION found by 30-agent parallel idea sweep (`algo_sleepwindow/ideas_workflow.js`).
+Real win = respiration-stability features (idea #5: rolling variance of hr_std =
+breathing regularity, LF-oscillation of hr_z_roll). HR-percentile (#10) helped
+edge precision only; circadian decoder (#27) was redundant with good features;
+heavy models (RF/ExtraTrees/MLP) starved under 30-way CPU contention (no numbers).
+Remaining errors are genuine outliers (Whoop merges evening naps into 15h windows).
+Deploy: `predict.py train` → `predict.py detect --db <sensor.db> --date <d|all>`.
+Files: `algo_sleepwindow/{detect,lib,predict,combined_best}.py`, `variants/idea_*.py`,
+`models/window_model.joblib`, `README.md`.
+
 ### Score-Reverse-Engineering Experiments (per-target MAE)
 Welle 1+2 (2026-05-17). All trained on the same ~60 trainable nights.
 
@@ -144,6 +165,18 @@ python3 -m http.server 8080     # serves from this dir
 | algo_tabpfn | TabPFN-V2 regressor | Underperforms | Skip (license-gated for v2.5+) |
 | algo_ebm | Explainable Boosting (InterpretML) | Curves only | Diagnostic only |
 | algo5_crf | CRF over algo5 features | 64.6% | Rejected |
+| **zepp-native** | Zepp's ORIGINAL arm64 lib run under qemu (`services/zepp-native/`) | **62.1%** (deep-inject) / 49.8% raw | **Ceiling-tested — see below** |
+
+### zepp-native (2026-08-23) — ran Zepp's real binary; algo12 remains the answer
+`services/zepp-native/` runs Zepp/Huami's ORIGINAL `libdataProcess.so` under
+qemu-aarch64 (NDK harness + dlsym; APK/.so fetched at deploy = legal separation).
+Result on 77 nights (honest, real binary): Zepp own **49.8%**, Zepp + Whoop-derived
+deep signal **62.1%** (deep recall 3%→69%), hybrid (Zepp deep/light + algo12
+REM/Awake) 69.4%, **algo12 74.8–76.9%**. Decompile-proven: per-minute HR can't
+separate Deep/Light in Whoop data; the Zepp stager is HR/posture/activity-driven
+(not prob-byte driven); REM/Awake can't be injected (Catch-22 with window
+detection). **No Zepp binary or official band beats algo12 — algo12 (76.9%, all
+stages ≥73%) is the production stager.** Full analysis: `services/zepp-native/ANALYSIS.md`.
 
 ---
 

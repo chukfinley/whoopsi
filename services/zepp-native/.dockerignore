@@ -1,0 +1,6 @@
+assets/
+eval/run_eval.log
+web/compare_data.json
+__pycache__/
+*.pyc
+harness/zeppd

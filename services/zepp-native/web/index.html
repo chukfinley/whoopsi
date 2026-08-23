@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zepp-Native vs Whoop</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#12151a;--mut:#5b6472;--line:#e4e7ec;--accent:#3b82f6;
+    --awake:#e5484d;--light:#5b9bd5;--deep:#2b4b8f;--rem:#8b5cf6;--none:#cbd2dc;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1116;--card:#161b22;--ink:#e6edf3;--mut:#9aa4b2;--line:#232a33;--none:#333b45;}}
+  :root[data-theme="dark"]{--bg:#0e1116;--card:#161b22;--ink:#e6edf3;--mut:#9aa4b2;--line:#232a33;--none:#333b45;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:1150px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-size:26px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 12px}
+  .sub{color:var(--mut);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+  .note{border-left:3px solid var(--accent);padding:12px 14px;background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:0 8px 8px 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat .n{font-size:26px;font-weight:700}.stat .l{color:var(--mut);font-size:12px}
+  .stat .d{font-size:12px;font-weight:600}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:right;padding:6px 9px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0;font-size:13px;color:var(--mut)}
+  .chip{display:inline-flex;align-items:center;gap:6px}.sw{width:12px;height:12px;border-radius:3px}
+  .hyp{display:block;width:100%;height:16px;border-radius:3px}
+  .hyprow{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;margin:3px 0}
+  .hyprow .lab{color:var(--mut);font-size:11px}
+  .night{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:9px 0;background:var(--card)}
+  .night h4{margin:0 0 7px;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .scroll{overflow-x:auto}.muted{color:var(--mut)}
+  textarea{width:100%;min-height:80px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Zepp-Native vs Whoop</h1>
+  <p class="sub">Zepp's <b>original</b> arm64 algorithm run under emulation, and what it takes to make it work on Whoop data. Scored vs Whoop ground truth.</p>
+  <div class="note" id="finding">Loading…</div>
+
+  <h2>Accuracy by mode</h2>
+  <div class="grid" id="stats"></div>
+
+  <h2>Per-stage recall</h2>
+  <div class="card scroll"><table id="perstage"></table></div>
+
+  <h2>Live run — your own HR</h2>
+  <div class="card">
+    <p class="muted">Paste per-minute heart rate (comma/newline separated, bpm). Runs Zepp's native stager.</p>
+    <textarea id="hrin" placeholder="58, 57, 55, 54, ..."></textarea>
+    <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button id="runbtn">Run native Zepp</button><span id="livesum" class="muted"></span>
+    </div>
+    <div id="liveout" style="margin-top:10px"></div>
+  </div>
+
+  <h2>Per-night hypnograms</h2>
+  <div class="legend" id="legend"></div>
+  <div id="nights"></div>
+</div>
+<script>
+const COLOR={W:'var(--awake)',L:'var(--light)',D:'var(--deep)',R:'var(--rem)','-':'var(--none)'};
+const L2C={awake:'W',light:'L',deep:'D',rem:'R',none:'-'};
+const MODE_LABEL={gt:'Whoop',zepp_baseline:'Zepp base',zepp_deep:'Zepp+deep',hybrid:'Hybrid',algo12:'algo12'};
+function hypSVG(s){s=s||'';let r='',i=0,n=s.length||1;
+  while(i<n){let j=i;while(j<n&&s[j]===s[i])j++;const x=(i/n*100).toFixed(3),w=((j-i)/n*100).toFixed(3);
+    r+=`<rect x="${x}%" y="0" width="${w}%" height="100%" fill="${COLOR[s[i]]||'var(--none)'}"/>`;i=j;}
+  return `<svg class="hyp" preserveAspectRatio="none" viewBox="0 0 100 16">${r}</svg>`;}
+function tbl(el,rows){el.innerHTML=rows.map(r=>'<tr>'+r.map((c,i)=>`<${i==0?'th':'td'}>${c}</${i==0?'th':'td'}>`).join('')+'</tr>').join('');}
+async function load(){
+  document.getElementById('legend').innerHTML=['awake','light','deep','rem'].map(s=>`<span class="chip"><span class="sw" style="background:${COLOR[L2C[s]]}"></span>${s}</span>`).join('');
+  let d; try{d=await(await fetch('compare-data')).json();}catch(e){document.getElementById('finding').textContent='No data — run eval/run_eval_enhanced.py';return;}
+  const A=d.aggregate, modes=d.modes;
+  const base=A.zepp_baseline.acc, deep=A.zepp_deep.acc, hyb=A.hybrid?A.hybrid.acc:null, a12=A.algo12?A.algo12.acc:d.algo12_decoded;
+  document.getElementById('finding').innerHTML=
+    `<b>Finding.</b> Zepp's own staging on Whoop data = <b>${base}%</b> (per-minute HR can't separate Deep/Light). Injecting Whoop-HRV-derived <b>deep</b> probabilities into the algo's deepProb byte lifts it to <b>${deep}%</b> (Deep recall 3%→~69%). REM & Awake are computed in-code and can't be injected, so pure Zepp caps here. The <b>hybrid</b> (Zepp deep/light + algo12 REM/Awake) reaches <b>${hyb}%</b>; our own <b>algo12</b> = <b>${a12}%</b> and remains the best stager. Conclusion: the bottleneck is not the band or more binaries — it's that Zepp's phone lib is a smoother needing band-computed probs, and we classify Whoop's signal better ourselves.`;
+  const cardMode={zepp_baseline:'Zepp (own)',zepp_deep:'Zepp + deep-probs',hybrid:'Hybrid',algo12:'algo12 (ours)'};
+  document.getElementById('stats').innerHTML=modes.map(m=>`<div class="stat"><div class="n">${A[m].acc}%</div><div class="l">${cardMode[m]||m}</div><div class="d muted">κ ${A[m].kappa}</div></div>`).join('');
+  const rows=[['stage',...modes.map(m=>cardMode[m]||m),'support']];
+  for(const s of d.stages){const r=[s];for(const m of modes)r.push((A[m].per_stage[s].recall*100).toFixed(0)+'%');r.push(A[modes[0]].per_stage[s].support);rows.push(r);}
+  tbl(document.getElementById('perstage'),rows);
+  const order=['gt',...modes];
+  document.getElementById('nights').innerHTML=d.nights.map(n=>`<div class="night">
+    <h4><span>${n.date}</span><span class="muted">${modes.map(m=>MODE_LABEL[m]+' '+(n.acc[m]??'-')+'%').join(' · ')}</span></h4>
+    ${order.map(m=>`<div class="hyprow"><span class="lab">${MODE_LABEL[m]}</span>${hypSVG(n.hypno[m])}</div>`).join('')}
+  </div>`).join('');
+}
+document.getElementById('runbtn').onclick=async()=>{
+  const hr=document.getElementById('hrin').value.trim().split(/[\s,;]+/).map(Number).filter(x=>!isNaN(x));
+  const out=document.getElementById('liveout'),sum=document.getElementById('livesum');
+  if(hr.length<30){sum.textContent='need >=30 values';return;}
+  sum.textContent='running…';
+  try{const r=await fetch('sleep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({hr,method:'hr_stage',rem:true})});
+    if(!r.ok){sum.textContent='error: '+await r.text();return;}
+    const j=await r.json();const str=j.stages.map(s=>L2C[s]||'-').join('');
+    sum.textContent=`${hr.length} min · `+Object.entries(j.summary.minutes||{}).map(([k,v])=>k+' '+v).join(', ');
+    out.innerHTML=`<div class="hyprow"><span class="lab">Zepp</span>${hypSVG(str)}</div>`;
+  }catch(e){sum.textContent='error: '+e;}
+};
+load();
+</script>
+</body>
+</html>

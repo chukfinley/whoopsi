@@ -62,6 +62,12 @@ whoop/
 
   services/
     donor_server/   # Opt-in donation capture backend (server.py + CF worker)
+    zepp-native/    # Run Zepp's ORIGINAL arm64 algo (libdataProcess.so) under
+                    # qemu-aarch64 via an NDK harness -> FastAPI + web compare UI.
+                    # Ships only a fetcher (APK .so + bionic runtime downloaded at
+                    # deploy = legal separation). See services/zepp-native/README.md.
+                    # Finding: phone lib = 52.7% 4-stage on Whoop data (proven by
+                    # running the real binary); Deep/REM need band-firmware probs.
 
   cli/               # Python CLI tool (pip install -e ./cli)
     whoop_cli/

@@ -1,0 +1,14 @@
+# fetched vendor binaries (never commit — legal separation).
+# fetch/fetch_assets.py re-creates everything; keep only the .gitkeep marker.
+assets/*
+!assets/.gitkeep
+# generated / personal
+web/compare_data.json
+web/*.png
+eval/run_eval.log
+# built harness binary (produced by harness/build.sh or Docker)
+harness/zeppd
+__pycache__/
+*.pyc
+session.txt
+web/hires/

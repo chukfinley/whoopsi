@@ -1,0 +1,25 @@
+{
+  "_generated_by": "fetch_assets.py",
+  "bionic": {
+    "source": "local-sdk",
+    "sysimg_revision": "android-34;google_apis;arm64-v8a r14",
+    "sysimg_sha1": "2fe8b46d419a3400e30f31b0152b241b50c8b99f",
+    "sysimg_url": "https://dl.google.com/android/repository/sys-img/google_apis/arm64-v8a-34_r14.zip"
+  },
+  "libs": {
+    "bundle": "com.huami.watch.hmwatchmanager_10.5.1-play-151901_2arch_affb9b4da7dd751074a67d4a6b44534a_apkmirror.com.apkm",
+    "extracted": {
+      "libHealthCare.so": "6ef4a4d4ddef42746c566e230ac7cad65e97e03a34150836161d64d97ce46c9f",
+      "libJhmSignal.so": "0f579c3893f56d855193c4010c451e3770adc0596b13bff6c6e797fd3cab9dc2",
+      "libdataProcess.so": "6c712edb9a862e2e7371b657e912e8878be2e287a28384ed3b6174beba79ea84",
+      "libreadiness.so": "8d0c9358bc78f689cfe0da0d137123c09ac3c0252a6e7e6e94d8a047bbf41f04",
+      "libsleep_regularity.so": "cf2a010fe03d22509c7b4b8fa4797d3e664d0cd22ea37fbbcf319c8a4775bbb1"
+    },
+    "libcxx_shared_source": "/home/user/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/aarch64-linux-android/libc++_shared.so"
+  },
+  "qemu": {
+    "deb": "qemu-user-static_1%3a8.2.2+ds-0ubuntu1.18_amd64.deb",
+    "deb_sha256": "5bb397f66063efa349f6fd5cb3b68cd96f29edd0994e4ba5115cf0859a716bf0",
+    "source": "apt-get download qemu-user-static"
+  }
+}
