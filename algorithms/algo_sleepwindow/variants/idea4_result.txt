@@ -1,0 +1,9 @@
+=== Idea #4: Proper HRV feature set ===
+[idea4_hrv] correct@30=53/77 (69%) | @60=63/77 (82%) | onErr=8 wakeErr=9 | thr=0.35 bridge=45 min_run=30 | feats=25
+
+correct@30 = 53/77 (69%)
+correct@60 = 63/77 (82%)
+median onset err = 8.2 min
+median wake  err = 9.2 min
+n_features = 25
+best params: thr=0.35 bridge=45 min_run=30

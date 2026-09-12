@@ -190,3 +190,9 @@ data/zepp_in*.json
 data/zepp_out*.json
 data/*.log
 data/*.png
+
+# algo_sleepwindow caches (personal sensor data, regenerable)
+algorithms/algo_sleepwindow/night_cache.pkl
+algorithms/algo_sleepwindow/oof_*.npz
+algorithms/algo_sleepwindow/dashboard.html
+algorithms/algo_sleepwindow/models/

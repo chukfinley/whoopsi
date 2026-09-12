@@ -1,0 +1,12 @@
+{
+  "correct30": 48,
+  "correct60": 59,
+  "n": 77,
+  "median_onset_err": 9.611833333969116,
+  "median_wake_err": 9.290000001589457,
+  "n_features": 24,
+  "best_params": "thr=0.3/bridge=10/min_run=30",
+  "beats_baseline": true,
+  "baseline30": 46,
+  "baseline60": 59
+}

@@ -154,3 +154,40 @@ als Cross-Check. Für Produktion: algo12.
 Reproduktion: `eval/run_eval_enhanced.py` → `web/compare_data.json` → Dashboard.
 Deep-Prob-Quelle: algo12 OOF `p4[:,2]`; eingespeist in algo-Record Byte5
 (`>=0.4 → 255`). Prob-Mechanik: `harness/SLEEPINFO_LAYOUT.md`.
+
+---
+
+## Zepp 10.8.1 (2026-09-13): no new sleep algorithm
+
+Checked because a newer app could mean a newer stager. It does not.
+
+Pulled `10.8.1-play` (both the APKPure `.xapk` and the APKMirror `.apkm` with the
+arm64 split) and diffed `libdataProcess.so` against the pinned `10.5.1-play`. At app
+level exactly **12 symbols appear and 4 change linkage** — the staging entry points
+(`csRunSleepAlgo`, `HeartRateClass::sleep_stage`, `combineTwoSleepAlgorithmResults`,
+`DataProcess::processData`) are untouched.
+
+What is new:
+
+- `DataProcess::setFirmwareVersion(const char*)` + `DataProcess::shouldRunSleepAlgo()`
+  — the phone library now asks the band's firmware version whether it should run the
+  sleep algorithm at all. More evidence that the real stager lives in band firmware.
+- `restHeartRateByLinearRegression` gains a shipped model: `featureMean`, `featureStd`,
+  `linearRegressionModel` (8 doubles each, standardised linear regression for resting HR):
+
+  ```
+  mean = [28.201, 0.7786, 171.824, 66.673, 59.873, 60.770, 0.0650, 0.0232]   # age, sex, cm, kg, HR stats, 2 HRV-ish
+  std  = [ 8.595, 0.4152,   7.627, 12.884,  6.356,  6.152, 0.0235, 0.0214]
+  coef = [-0.0617, -0.1019, -0.0541, -0.0388, 3.8678, 1.0020, -0.2595, -0.0337]
+  ```
+- `psiSleepFeature2Range` — nine (min, max) float32 clamp ranges for a "PSI sleep
+  feature" set: (20,900) (0,0.0079) (0,0.1583) (0,517.5) (1062,2008) (0.0234,0.3095)
+  (0,0.3095) (1598,2217) (0.1974,1.0).
+- `libreadiness.so` shrank from 133 KB to 14 KB in 10.8.1 — the readiness/recovery
+  algorithm we ported is no longer in the app's native code. Our extraction of it
+  (`algorithms/algo_zepp_recovery/`) came from 10.5.1 and is now the only copy we have.
+
+**Proof it changes nothing for us:** the 10.8.1 arm64 `libdataProcess.so` (same guarded
+`APPLogPrintf` patch, its site moved to `0x31520`) was run through `apps/zepp-kt` on the
+same 85 nights: full pipeline **40.1 %**, window-locked stager **52.7 %**, kappa **0.19**
+— identical to 10.5.1, to the decimal. The APK version is not the limiting factor.
