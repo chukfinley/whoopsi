@@ -25,6 +25,7 @@ import sys
 import json
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -33,7 +34,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from algo5_ml.features import _parse_deep_dive_sleep_bounds  # noqa: E402
 
-BERLIN = timedelta(hours=1)
+# Real zone, NOT a fixed +1h: a fixed offset shifts every summer (CEST)
+# night by 60 minutes, which showed up as the "time jump" in earlier runs.
+TZ = ZoneInfo("Europe/Berlin")
 HR_MISSING = 254
 
 # Activity is derived from GYRO (rotational motion), NOT accel-`movement`.
@@ -52,12 +55,19 @@ DEFAULT_PERSON = dict(gender=1, height=178, weight=75, age=30, goal=8000)
 
 
 def _local_dt(ts):
-    return datetime.fromtimestamp(ts, timezone.utc).replace(tzinfo=None) + BERLIN
+    """Wall-clock time in the user's timezone (DST-correct)."""
+    return datetime.fromtimestamp(ts, TZ).replace(tzinfo=None)
 
 
 def _local_midnight_ts(local_dt):
-    midnight_local = datetime(local_dt.year, local_dt.month, local_dt.day)
-    return int((midnight_local - BERLIN).replace(tzinfo=timezone.utc).timestamp())
+    """Epoch seconds of local midnight of that day (DST-correct)."""
+    midnight_local = datetime(local_dt.year, local_dt.month, local_dt.day, tzinfo=TZ)
+    return int(midnight_local.timestamp())
+
+
+def local_utc_offset_min(ts):
+    """Minutes east of UTC in effect at `ts` (60 in CET, 120 in CEST)."""
+    return int(datetime.fromtimestamp(ts, TZ).utcoffset().total_seconds() // 60)
 
 
 def _per_minute_features(df_day, midnight_ts):

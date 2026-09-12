@@ -48,6 +48,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -59,8 +60,9 @@ from algo5_ml.features import _parse_deep_dive_sleep_bounds  # noqa: E402
 
 from algo_zepp.zepp_ctypes import HR_MISSING  # noqa: E402
 
-# Local timezone offset used throughout the repo (Berlin = UTC+1, naive).
-BERLIN = timedelta(hours=1)
+# Real zone, NOT a fixed +1h: a fixed offset shifts every summer (CEST)
+# night by 60 minutes, which showed up as the "time jump" in earlier runs.
+TZ = ZoneInfo("Europe/Berlin")
 
 # Activity encoding scale (see module docstring; calibrated to this DB's
 # movement distribution: median ~0.29, p90 ~1.0).
@@ -71,15 +73,18 @@ DEFAULT_PERSON = dict(gender=1, height=178, weight=75, age=30, goal=8000)
 
 
 def _local_dt(ts: int) -> datetime:
-    """unix ts → naive local datetime (UTC+1), matching repo convention."""
-    return datetime.fromtimestamp(ts, timezone.utc).replace(tzinfo=None) + BERLIN
+    """unix ts -> naive local wall-clock datetime (DST-correct)."""
+    return datetime.fromtimestamp(ts, TZ).replace(tzinfo=None)
 
 
 def _local_midnight_ts(local_dt: datetime) -> int:
-    """Return the unix timestamp of local midnight for the given local datetime."""
-    midnight_local = datetime(local_dt.year, local_dt.month, local_dt.day)
-    # convert local-naive midnight back to unix (subtract the +1h offset)
-    return int((midnight_local - BERLIN).replace(tzinfo=timezone.utc).timestamp())
+    """Unix timestamp of local midnight for that day (DST-correct)."""
+    return int(datetime(local_dt.year, local_dt.month, local_dt.day, tzinfo=TZ).timestamp())
+
+
+def local_utc_offset_min(ts: int) -> int:
+    """Minutes east of UTC in effect at `ts` (60 in CET, 120 in CEST)."""
+    return int(datetime.fromtimestamp(ts, TZ).utcoffset().total_seconds() // 60)
 
 
 def _minute_index(ts: int, midnight_ts: int) -> int:

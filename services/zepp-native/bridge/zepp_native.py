@@ -47,9 +47,56 @@ class ZeppNative:
         self.sysroot = sysroot or _env("ZEPP_SYSROOT", str(_ROOT / "assets/sysroot"))
         self.libdir = libdir or _env("ZEPP_LIBDIR", str(_ROOT / "assets/libs"))
         self.harness = harness or _env("ZEPP_HARNESS", str(_ROOT / "harness/zeppd"))
+        # "qemu" (default) or "adb" — run on a real arm64 phone over USB.
+        self.transport = _env("ZEPP_TRANSPORT", "qemu")
+        self.device_dir = _env("ZEPP_DEVICE_DIR", "/data/local/tmp/zepp")
 
     # -- low level ----------------------------------------------------------
     def _run(self, op: str, payload: bytes) -> bytes:
+        if self.transport == "adb":
+            return self._run_adb(op, payload)
+        return self._run_qemu(op, payload)
+
+    def _run_adb(self, op: str, payload: bytes) -> bytes:
+        """Run the harness on a USB-connected arm64 Android phone (no emulation).
+
+        The phone has a real bionic runtime, so the vendor .so runs unpatched and
+        exactly as it does inside the Zepp app. Assets are pushed once (see
+        `push_assets`).
+        """
+        with tempfile.NamedTemporaryFile(suffix=".in", delete=False) as fi:
+            fi.write(payload)
+            in_path = fi.name
+        out_path = in_path + ".out"
+        dev = self.device_dir
+        try:
+            subprocess.run(["adb", "push", in_path, f"{dev}/in.bin"],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            cmd = (f"cd {dev} && LD_LIBRARY_PATH=. ZEPP_LIBDIR=. "
+                   f"./zeppd {op} in.bin out.bin; echo rc=$?")
+            r = subprocess.run(["adb", "shell", cmd], check=True, capture_output=True, text=True)
+            if "rc=0" not in r.stdout:
+                raise RuntimeError(f"zeppd on device failed: {r.stdout.strip()} {r.stderr.strip()}")
+            subprocess.run(["adb", "pull", f"{dev}/out.bin", out_path],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            with open(out_path, "rb") as f:
+                return f.read()
+        finally:
+            for p in (in_path, out_path):
+                try:
+                    os.unlink(p)
+                except OSError:
+                    pass
+
+    def push_assets(self) -> None:
+        """Copy harness + vendor libs to the phone (idempotent)."""
+        subprocess.run(["adb", "shell", "mkdir", "-p", self.device_dir], check=True)
+        files = [self.harness] + [str(p) for p in Path(self.libdir).glob("*.so")]
+        subprocess.run(["adb", "push", *files, self.device_dir + "/"],
+                       check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(["adb", "shell", "chmod", "755", f"{self.device_dir}/zeppd"], check=True)
+
+    def _run_qemu(self, op: str, payload: bytes) -> bytes:
         with tempfile.NamedTemporaryFile(suffix=".in", delete=False) as fi:
             fi.write(payload)
             in_path = fi.name

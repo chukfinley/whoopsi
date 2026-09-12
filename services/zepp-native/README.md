@@ -103,6 +103,21 @@ export ZEPP_HARNESS=$PWD/harness/zeppd
 python3 bridge/zepp_native.py        # prints info() — which algos are live
 ```
 
+## Run on a real phone instead of qemu
+
+The harness is an arm64 bionic binary, so it also runs on a USB-connected Android
+phone — no emulation, no sysroot:
+
+```bash
+ZEPP_TRANSPORT=adb python3 bridge/zepp_native.py          # pushes nothing, just runs
+ZEPP_TRANSPORT=adb python3 eval/run_device_eval.py        # full eval on the phone
+```
+
+`ZeppNative.push_assets()` stages `zeppd` + the vendor `.so` in `/data/local/tmp/zepp`.
+Verified 2026-09-13: per-night results are identical to the qemu run (52.7 % window-locked).
+For an app-side runner see `apps/zepp-kt` (Kotlin + JNI, same libraries).
+
 ## Env vars
 
 `ZEPP_QEMU`, `ZEPP_SYSROOT`, `ZEPP_LIBDIR`, `ZEPP_HARNESS` — see `bridge/zepp_native.py`.
+`ZEPP_TRANSPORT` (`qemu` | `adb`), `ZEPP_DEVICE_DIR` — phone transport.

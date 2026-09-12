@@ -1,5 +1,37 @@
 # Changelog — zepp-native
 
+## 2026-09-13 — run it on the phone (arm64, no emulation) + Kotlin app
+
+The same vendor libraries now run natively on the USB-connected arm64 phone, and a
+Kotlin app (`apps/zepp-kt`) wraps them for the Flutter port.
+
+### Added
+- `bridge/zepp_native.py`: `ZEPP_TRANSPORT=adb` runs `zeppd` on the phone
+  (`push_assets()` stages harness + libs in `/data/local/tmp/zepp`). Everything else
+  in the bridge is unchanged, so `eval/` scripts work on either transport.
+- `eval/run_device_eval.py` — the eval with a configurable output file.
+- `eval/export_nights.py` — exports nights as the JSON the Kotlin app consumes
+  (base64 per-minute buffers, local midnight epoch + DST-correct UTC offset, Whoop's
+  sleep window and hypnogram).
+- `apps/zepp-kt` — Kotlin/NDK harness app: JNI bridge, runtime lib download, sleep
+  score via `libreadiness.calculate_sleep_score`, per-night UI and an HTTP API on 8787.
+
+### Measured (85 nights, phone)
+- window-locked `HeartRateClass::sleep_stage`: **52.7 %** 4-stage, kappa 0.19 —
+  identical per night to the qemu run, so runner and emulation agree exactly.
+- full `DataProcess` pipeline: 40.1 %, and its own window detection misses the sleep
+  onset by a median of ~460 min on Whoop data.
+- `algo12` stays the better stager at 76.9 %.
+
+### Fixed
+- **The "time jump".** Two independent offsets: `SleepInfo.startSleep/stopSleep` are
+  target-midnight relative (negative = evening before) while the minute buffer starts
+  at the previous midnight — adding the buffer base shifted nights by a full day; and
+  `algorithms/algo_zepp/prep_*.py` used a fixed UTC+1, which moves every CEST night by
+  60 min. Now `ZoneInfo("Europe/Berlin")`.
+- `APPLogPrintf` (0x29e1c) segfaults on a real phone too, not only under qemu — the
+  guarded neuter patch is therefore part of the Android path as well.
+
 ## 2026-08-23 — initial build: run Zepp's original algorithm in Python via emulation
 
 Goal (from Jack): stop reimplementing Zepp's algorithm and instead RUN the

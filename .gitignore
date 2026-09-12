@@ -169,3 +169,24 @@ algorithms/output/
 *_cache.pkl
 algorithms/**/*.npz
 algorithms/**/*.npy
+
+# =============================================================================
+# zepp-native fetched assets — deploy-time downloads, NEVER commit any binary
+# (fetch/fetch_assets.py re-creates all of this). Keep only assets/.gitkeep.
+# =============================================================================
+services/zepp-native/assets/*
+!services/zepp-native/assets/.gitkeep
+
+# zepp-kt (Kotlin on-device harness) — build output + runtime data
+apps/zepp-kt/build/
+apps/zepp-kt/app/build/
+apps/zepp-kt/.gradle/
+apps/zepp-kt/local.properties
+apps/zepp-kt/.cxx/
+apps/zepp-kt/app/.cxx/
+# exported night payloads, pulled results, screenshots, vendor APK extracts
+data/zepp_apk/
+data/zepp_in*.json
+data/zepp_out*.json
+data/*.log
+data/*.png
