@@ -1,0 +1,18 @@
+{
+ "K": 8,
+ "wake_weight": 3.0,
+ "wake_threshold": 0.3,
+ "trained_windows": 38450,
+ "trained_nights": 78,
+ "oof_cv": {
+  "acc": 0.7947,
+  "kappa": 0.686,
+  "min_recall": 0.721,
+  "recall": {
+   "awake": 0.731,
+   "light": 0.812,
+   "deep": 0.847,
+   "rem": 0.721
+  }
+ }
+}

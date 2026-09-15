@@ -213,6 +213,50 @@ A is recorded on the leaderboard as `rem_protected` and is one file edit away
 (`tuning/best_config.json`) for anyone who would rather have the +0.72pp of
 accuracy and leave the picture alone.
 
+### algo12_ctx — context over the posterior sequence
+
+The decoder search concluded the shipped decoder was Pareto-optimal, which was
+true *within its family*. A top-k analysis then showed the family itself was the
+limit: the 4-class posterior already holds the true label in its top two for
+**95.7%** of windows, and **82% of argmax errors have the truth ranked second**.
+Plain argmax scores 76.57% and the shipped Viterbi lifts that to 77.28% — it
+converts under a point of roughly nineteen available.
+
+A Viterbi with a fixed transition matrix cannot do better, because all it knows
+is which stage tends to follow which. It never sees what the surrounding
+*evidence* looks like. So `algos/algo12_variants/context.py` replaces the decode
+step with a model that reads each window's posteriors together with its
+neighbours' within +-8 windows.
+
+End to end against the epoch-level Whoop hypnogram, 81 days:
+
+| | accuracy | kappa | wake | light | deep | rem | weakest |
+|---|---|---|---|---|---|---|---|
+| algo12 | 77.21% | 0.675 | 88% | 71% | 86% | 78% | 71% |
+| algo12_tuned | 77.75% | 0.683 | 89% | 71% | 89% | 78% | 71% |
+| **algo12_ctx** | **80.50%** | **0.714** | 89% | **80%** | 84% | 74% | **74%** |
+
+**+3.29pp and kappa +0.039, and the weakest stage improves as well** — the only
+change in this work that does not pay for one stage with another. Out of fold
+it scores 79.47%, so the end-to-end figure is not an artefact of the stacker.
+
+Wake needed explicit help: at 6.9% prevalence a model minimising average loss
+drops its recall to 50.7%. A 3x sample weight plus a 0.30 threshold on the
+model's own wake probability holds it at 73.1% out of fold while keeping most
+of the gain.
+
+Two caveats worth stating. The stacker is fitted on out-of-fold posteriors —
+the right choice, since in-fold posteriors would teach it to trust a confidence
+the base model only has on nights it memorised — but in production the
+posteriors come from a model trained on all 78 nights and are therefore sharper
+than what it was fitted on. And the base models saw the nights this is measured
+on, so all three rows above are optimistic by the same amount; the comparison
+between them is fair, the absolute values are not.
+
+This also corrects an earlier conclusion in this file. The nearest-neighbour
+analysis suggested REM and light were not separable in the feature space. They
+are — just not from a single window. Context resolves them.
+
 ### The epoch bug, and what it was hiding
 
 `algo12`'s windows are `WINDOW_SEC=120` wide but step `STRIDE_SEC=60`, so they
