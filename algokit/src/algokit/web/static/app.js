@@ -247,12 +247,43 @@ async function renderResearch() {
   const p = $("#panel");
   p.innerHTML = "";
   p.appendChild(el("div", "muted", "loading…"));
-  let rows;
-  try { rows = (await getJSON("/data/research.json")).rows || []; }
+  let rows, ctx;
+  try {
+    const j = await getJSON("/data/research.json");
+    rows = j.rows || []; ctx = j.ctx || [];
+  }
   catch (e) { p.innerHTML = ""; p.appendChild(el("div", "card", e.message)); return; }
   p.innerHTML = "";
 
-  if (!rows.length) {
+  if (ctx.length) {
+    const c = el("card" in {} ? "div" : "div", "card");
+    c.appendChild(el("h2", null, `Context stacker — ${ctx.length} runs`));
+    c.appendChild(el("div", "expl",
+      "A second stage that reads each window's posteriors together with its " +
+      "neighbours', replacing the Viterbi decoder. It exists because the true " +
+      "label is already inside the posterior's top two for 95.7% of windows, " +
+      "while plain argmax scores 76.6% and the shipped Viterbi 77.3% — under a " +
+      "point of roughly nineteen available. Reference: +-8 windows, 79.47%."));
+    const t = table(["experiment", "acc", "kappa", "min recall", "feats", ...STAGES],
+      ctx.map((r) => {
+        const x = r.result || {};
+        return [r.experiment, pct(x.acc), num(x.kappa, 4), pct(x.min_recall),
+                x.n_features ?? "–",
+                ...STAGES.map((s) => {
+                  const key = s === "wake" ? "awake" : s;
+                  return x.recall ? pct(x.recall[key]) : "–";
+                })];
+      }), -1);
+    [...t.querySelectorAll("tbody tr")].forEach((tr, i) => {
+      if ((ctx[i].result || {}).acc > 0.7947) tr.classList.add("win");
+      tr.classList.add("clickable");
+      tr.onclick = () => showRun(ctx[i]);
+    });
+    c.appendChild(t);
+    p.appendChild(c);
+  }
+
+  if (!rows.length && !ctx.length) {
     p.appendChild(el("div", "card", "No tuning runs recorded yet."));
     return;
   }

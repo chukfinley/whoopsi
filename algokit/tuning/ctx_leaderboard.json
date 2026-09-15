@@ -1,0 +1,62 @@
+[
+ {
+  "experiment": "reference",
+  "hypothesis": "Reproduce the +-8 context stacker as the shared reference point",
+  "config": {
+   "offsets": "range(-8,9)",
+   "wake_weight": 3.0,
+   "wake_threshold": 0.3
+  },
+  "result": {
+   "acc": 0.7946944083224967,
+   "kappa": 0.6860470982053251,
+   "recall": {
+    "awake": 0.7308567096285065,
+    "light": 0.8118235654482336,
+    "deep": 0.8465589027675728,
+    "rem": 0.7213948870687515
+   },
+   "min_recall": 0.7213948870687515,
+   "n_features": 104,
+   "beats_context_ref": false,
+   "beats_shipped": true
+  },
+  "notes": "Baseline row for the context leaderboard.",
+  "ts": 1789461974.3021343
+ },
+ {
+  "experiment": "iter_02_seq_postproc",
+  "hypothesis": "constraining the context model's OUTPUT sequence (Viterbi, smoothing, despeckle) recovers what per-window classification loses",
+  "config": {
+   "variant": "viterbi w3.0 wb0.0"
+  },
+  "result": {
+   "acc": 0.8073342002600781,
+   "kappa": 0.6989451216216362,
+   "recall": {
+    "awake": 0.5989385898407885,
+    "light": 0.8493465386971615,
+    "deep": 0.8502326720548616,
+    "rem": 0.729957805907173
+   },
+   "min_recall": 0.5989385898407885,
+   "n_features": 104,
+   "median_bout_len": {
+    "awake": 4.0,
+    "light": 12.0,
+    "deep": 13.0,
+    "rem": 18.0
+   },
+   "bouts_per_night": {
+    "awake": 6.948717948717949,
+    "light": 13.512820512820513,
+    "deep": 6.346153846153846,
+    "rem": 4.294871794871795
+   },
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "reference in the same script: acc=0.7947 kappa=0.6860 min_rec=0.721",
+  "ts": 1789463964.0404472
+ }
+]

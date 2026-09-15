@@ -237,8 +237,25 @@ End to end against the epoch-level Whoop hypnogram, 81 days:
 | **algo12_ctx** | **80.50%** | **0.714** | 89% | **80%** | 84% | 74% | **74%** |
 
 **+3.29pp and kappa +0.039, and the weakest stage improves as well** — the only
-change in this work that does not pay for one stage with another. Out of fold
-it scores 79.47%, so the end-to-end figure is not an artefact of the stacker.
+change in this work that does not pay for one stage with another.
+
+**Quote 79.47%, not 80.50%.** The end-to-end figure is measured on nights the
+base model was trained on, where its posteriors are both sharper and more
+correct because it memorised them. Measured directly, serving the stacker
+sharper posteriors than it was fitted on costs it most of its gain:
+
+| served at | accuracy | kappa |
+|---|---|---|
+| as trained | 79.47% | 0.6860 |
+| sharpened T=0.8 | 78.56% | 0.6766 |
+| sharpened T=0.6 | 77.61% | 0.6660 |
+| sharpened T=0.45 | 77.22% | 0.6590 |
+
+On a genuinely unseen night the posteriors are sharper *without* being more
+correct, which is the damaging half of that. The out-of-fold 79.47% is the
+honest number; the same caveat applies to every end-to-end row in this file,
+but it bites hardest here because this model consumes the base model's
+confidence directly.
 
 Wake needed explicit help: at 6.9% prevalence a model minimising average loss
 drops its recall to 50.7%. A 3x sample weight plus a 0.30 threshold on the

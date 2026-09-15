@@ -15,7 +15,9 @@ from ..core.precompute import WEB_DIR
 
 # The tuning leaderboard is written by the research workers, not by
 # precompute, so it is served straight from where they append to it.
-LEADERBOARD = Path(__file__).resolve().parents[3] / "tuning" / "leaderboard.json"
+TUNING = Path(__file__).resolve().parents[3] / "tuning"
+LEADERBOARD = TUNING / "leaderboard.json"
+CTX_LEADERBOARD = TUNING / "ctx_leaderboard.json"
 
 STATIC = Path(__file__).resolve().parent / "static"
 CONTENT_TYPES = {".html": "text/html; charset=utf-8",
@@ -61,15 +63,18 @@ class Handler(BaseHTTPRequestHandler):
                                    "hint": "run: algokit precompute"}, 503)
             return self._file(f, WEB_DIR)
         if path == "/data/research.json":
-            if not LEADERBOARD.exists():
-                return self._json({"rows": []})
-            try:
-                rows = json.loads(LEADERBOARD.read_text())
-            except json.JSONDecodeError:
-                # a worker may be mid-write; an empty answer beats a 500
-                return self._json({"rows": []})
+            def load(f):
+                if not f.exists():
+                    return []
+                try:
+                    return json.loads(f.read_text())
+                except json.JSONDecodeError:
+                    return []   # a worker may be mid-write; empty beats a 500
+            rows = load(LEADERBOARD)
             rows.sort(key=lambda r: -r.get("result", {}).get("objective", -9e9))
-            return self._json({"rows": rows})
+            ctx = load(CTX_LEADERBOARD)
+            ctx.sort(key=lambda r: -r.get("result", {}).get("acc", -9e9))
+            return self._json({"rows": rows, "ctx": ctx})
         if path.startswith("/data/day/"):
             return self._file(WEB_DIR / "day" / Path(path).name, WEB_DIR)
         self._json({"error": "not found"}, 404)
