@@ -5,20 +5,14 @@
  "trained_windows": 38450,
  "trained_nights": 78,
  "oof_cv": {
-  "acc": 0.7985,
-  "kappa": 0.6915,
-  "min_recall": 0.724,
+  "acc": 0.7947,
+  "kappa": 0.686,
+  "min_recall": 0.721,
   "recall": {
-   "awake": 0.725,
-   "light": 0.816,
-   "deep": 0.854,
-   "rem": 0.724
+   "awake": 0.731,
+   "light": 0.812,
+   "deep": 0.847,
+   "rem": 0.721
   }
- },
- "min_run": {
-  "awake": 1,
-  "light": 2,
-  "deep": 1,
-  "rem": 2
  }
 }

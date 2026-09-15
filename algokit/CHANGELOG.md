@@ -287,6 +287,40 @@ rather than a leak artefact. A Viterbi over the context posteriors scores
 higher on accuracy (80.73%) but collapses wake recall to 59.9%; no
 configuration in that family holds the weakest stage.
 
+**Raw features help the stacker, but only a curated slice.** The stacker sees
+only the base model's *opinions* — four posteriors and two gate probabilities.
+Appending a selected set of the original measurements at the current window
+(movement, gyro, HRV, SpO2, heart rate: 57 of 125 columns) is worth **+0.0109
+kappa** averaged over seeds, with the weakest stage unchanged. Appending all 125
+is *worse* (0.6906 against 0.6947) and costs 4.7pp of wake recall — overfitting
+on 78 nights.
+
+Movement is the largest single contributor, which only looks like a
+contradiction. The wider project found accelerometer movement to be a dead end
+*for the base model*; because the base model cannot use it, it disappears in the
+compression from 125 features to 4 posteriors, and the stacker is the first
+thing to see it. Giving the raw channels their own context window does not help
+(0.6880 against 0.6870) — the posteriors already carry the temporal context. The
+per-night z-scored family is the worst addition of all, being correlated copies
+of something already normalised.
+
+End to end with all of this in place:
+
+| | accuracy | kappa | wake | light | deep | rem |
+|---|---|---|---|---|---|---|
+| algo12 | 77.21% | 0.675 | 88% | 71% | 86% | 78% |
+| **algo12_ctx** | **82.42%** | **0.742** | 89% | 82% | 86% | 78% |
+
+Every stage at or above the starting point, which nothing else in this work
+managed. Bout structure lands at wake 3 / light 8 / deep 10 / REM 11 minutes
+against a truth of 3 / 9 / 12 / 10. The same optimism caveat applies as
+everywhere else here — out of fold this configuration measures about 80.15%.
+
+**A note on what counts as a result.** The seed spread of the evaluation on 78
+nights is +-0.002 kappa, which is the same size as most single-family effects.
+Several comparisons made earlier in this work were single runs and should be
+read with that in mind; the raw-feature numbers above are means over seeds.
+
 **The +-8 context window is already the right shape.** Thirty window shapes
 tested: wider, narrower, asymmetric, sparse multi-scale, and dense cores with
 outriggers. The best candidate looked like +0.46pp, but re-scoring both shapes

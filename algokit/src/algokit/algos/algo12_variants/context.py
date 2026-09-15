@@ -123,7 +123,15 @@ class Algo12Context(Algo12, SleepStageAlgorithm):
 
         from train_ctx_model import context_features
         b = self.ctx
-        feats = context_features(p4, pa, pr, b["K"])
+        # The stacker also reads a curated slice of the raw features. Xaug holds
+        # the same 125 columns in the same order as the training dataset, so the
+        # stored indices transfer directly. Appending *all* of them is worse
+        # (overfitting on 78 nights) — the slice is the point.
+        raw = None
+        cols = b.get("raw_columns")
+        if cols:
+            raw = np.nan_to_num(Xaug[:, cols], nan=0.0, posinf=0.0, neginf=0.0)
+        feats = context_features(p4, pa, pr, b["K"], raw)
         proba = b["model"].predict_proba(feats)
         labels = proba.argmax(1)
         # wake is 6.9% of the data, so it needs an explicit second chance or the

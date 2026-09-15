@@ -1839,5 +1839,277 @@
   },
   "notes": "Three-seed check of the one shape that beat the +-8 reference.",
   "ts": 1789467368.701055
+ },
+ {
+  "experiment": "raw_ref",
+  "hypothesis": "The context stacker only ever sees the base model's opinions, never the measurements behind them, so appending the original features should recover what the 125->4 compression threw away",
+  "config": {
+   "extra": "none",
+   "mode": "full",
+   "offsets": "range(-8,9)",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  "result": {
+   "acc": 0.7931911573472041,
+   "kappa": 0.6837388604805796,
+   "kappa_sd": 0.00173133960724614,
+   "recall": {
+    "awake": 0.728885519332828,
+    "light": 0.8106187461711252,
+    "deep": 0.8487876561351947,
+    "rem": 0.7155373541821792
+   },
+   "min_recall": 0.7155373541821792,
+   "n_features": 104,
+   "n_seeds": 5,
+   "beats_context_ref": false,
+   "beats_shipped": true
+  },
+  "notes": "mean over 5 seeds. Reference in the same sweep, 5 seeds: acc 79.32% kappa 0.6837 (sd 0.0017) min_recall 71.6% -> dacc +0.00pp dkappa +0.0000 dmin_recall +0.0pp",
+  "ts": 1789468641.3508694
+ },
+ {
+  "experiment": "raw_fam:move,gyro,hrv,spo2,hr",
+  "hypothesis": "The context stacker only ever sees the base model's opinions, never the measurements behind them, so appending the original features should recover what the 125->4 compression threw away",
+  "config": {
+   "extra": "families move+gyro+hrv+spo2+hr",
+   "families": [
+    "move",
+    "gyro",
+    "hrv",
+    "spo2",
+    "hr"
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var",
+    "gyro_mean",
+    "gyro_std",
+    "gyro_max",
+    "rmssd",
+    "sdnn",
+    "pnn50",
+    "pnn20",
+    "rr_mean",
+    "rr_std",
+    "rr_trend",
+    "lf_hf",
+    "hrv_available",
+    "rr_cv",
+    "rr_entropy",
+    "sd1",
+    "sd2",
+    "sd1_sd2_ratio",
+    "rr_sampen",
+    "vlf_power",
+    "lf_power_abs",
+    "hf_power_abs",
+    "total_power",
+    "spo2_mean",
+    "spo2_min",
+    "spo2_std",
+    "spo2_range",
+    "hr_mean",
+    "hr_median",
+    "hr_std",
+    "hr_iqr",
+    "hr_min",
+    "hr_max",
+    "hr_p10",
+    "hr_p90",
+    "hr_above_rhr",
+    "hr_trend",
+    "hr_range",
+    "hr_masd",
+    "hr_skewness",
+    "hr_kurtosis",
+    "hr_entropy",
+    "hr_accel",
+    "hr_cv",
+    "hr_range_norm"
+   ],
+   "mode": "full",
+   "offsets": "range(-8,9)",
+   "seeds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "result": {
+   "acc": 0.8014564369310793,
+   "kappa": 0.6946842752385,
+   "kappa_sd": 0.0009922165175006387,
+   "recall": {
+    "awake": 0.715978013646702,
+    "light": 0.8232208494996937,
+    "deep": 0.8544575067352437,
+    "rem": 0.7228220402084884
+   },
+   "min_recall": 0.715978013646702,
+   "n_features": 161,
+   "n_seeds": 4,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "mean over 4 seeds. Reference in the same sweep, 5 seeds: acc 79.32% kappa 0.6837 (sd 0.0017) min_recall 71.6% -> dacc +0.83pp dkappa +0.0109 dmin_recall +0.0pp",
+  "ts": 1789468641.3543358
+ },
+ {
+  "experiment": "raw_all",
+  "hypothesis": "The context stacker only ever sees the base model's opinions, never the measurements behind them, so appending the original features should recover what the 125->4 compression threw away",
+  "config": {
+   "extra": "all 125 raw, current window",
+   "mode": "full",
+   "offsets": "range(-8,9)",
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  "result": {
+   "acc": 0.7997832683138275,
+   "kappa": 0.6905849787316201,
+   "kappa_sd": 0.0018340765024123403,
+   "recall": {
+    "awake": 0.6688147586555472,
+    "light": 0.8279388741406303,
+    "deep": 0.8546411951996081,
+    "rem": 0.7186233143046248
+   },
+   "min_recall": 0.6688147586555472,
+   "n_features": 229,
+   "n_seeds": 3,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "mean over 3 seeds. Reference in the same sweep, 5 seeds: acc 79.32% kappa 0.6837 (sd 0.0017) min_recall 71.6% -> dacc +0.66pp dkappa +0.0068 dmin_recall -4.7pp",
+  "ts": 1789468641.3575058
+ },
+ {
+  "experiment": "raw_fam:move",
+  "hypothesis": "The context stacker only ever sees the base model's opinions, never the measurements behind them, so appending the original features should recover what the 125->4 compression threw away",
+  "config": {
+   "extra": "families move",
+   "families": [
+    "move"
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var"
+   ],
+   "mode": "full",
+   "offsets": "range(-8,9)",
+   "seeds": [
+    0
+   ]
+  },
+  "result": {
+   "acc": 0.7985955786736021,
+   "kappa": 0.6906682567253757,
+   "kappa_sd": 0.0,
+   "recall": {
+    "awake": 0.7240333586050038,
+    "light": 0.8201449867265673,
+    "deep": 0.8524369336272348,
+    "rem": 0.7160585753288657
+   },
+   "min_recall": 0.7160585753288657,
+   "n_features": 117,
+   "n_seeds": 1,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "mean over 1 seeds. Reference in the same sweep, 5 seeds: acc 79.32% kappa 0.6837 (sd 0.0017) min_recall 71.6% -> dacc +0.54pp dkappa +0.0069 dmin_recall +0.1pp",
+  "ts": 1789468641.3607209
+ },
+ {
+  "experiment": "raw_ctx:move,gyro:pm8",
+  "hypothesis": "The context stacker only ever sees the base model's opinions, never the measurements behind them, so appending the original features should recover what the 125->4 compression threw away",
+  "config": {
+   "extra": "families move+gyro at offsets pm8",
+   "families": [
+    "move",
+    "gyro"
+   ],
+   "raw_offsets": [
+    -8,
+    -4,
+    0,
+    4,
+    8
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var",
+    "gyro_mean",
+    "gyro_std",
+    "gyro_max"
+   ],
+   "mode": "full",
+   "offsets": "range(-8,9)",
+   "seeds": [
+    0
+   ]
+  },
+  "result": {
+   "acc": 0.7978933680104031,
+   "kappa": 0.6880334132803334,
+   "kappa_sd": 0.0,
+   "recall": {
+    "awake": 0.6819560272934041,
+    "light": 0.8245864815192975,
+    "deep": 0.8542738182708792,
+    "rem": 0.7138247704144949
+   },
+   "min_recall": 0.6819560272934041,
+   "n_features": 184,
+   "n_seeds": 1,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "mean over 1 seeds. Reference in the same sweep, 5 seeds: acc 79.32% kappa 0.6837 (sd 0.0017) min_recall 71.6% -> dacc +0.47pp dkappa +0.0043 dmin_recall -3.4pp",
+  "ts": 1789468641.3640382
  }
 ]
