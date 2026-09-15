@@ -1,0 +1,249 @@
+{
+ "round 2": {
+  "acc": 0.7918335500650195,
+  "kappa": 0.6810517214237012,
+  "recall": {
+   "awake": 0.7191053828658074,
+   "light": 0.8115172554625281,
+   "deep": 0.8543962772471222,
+   "rem": 0.7043931496649293
+  },
+  "min_recall": 0.7043931496649293,
+  "median_bout_len": {
+   "awake": 2.0,
+   "light": 7.0,
+   "deep": 9.0,
+   "rem": 5.0
+  },
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ "R2 + viterbi w1.0 wb0.0": {
+  "acc": 0.8019505851755526,
+  "kappa": 0.6857892170487787,
+  "recall": {
+   "awake": 0.49241849886277483,
+   "light": 0.8659893812538288,
+   "deep": 0.8419054616703404,
+   "rem": 0.7071233556713825
+  },
+  "min_recall": 0.49241849886277483,
+  "median_bout_len": {
+   "awake": 5.0,
+   "light": 16.0,
+   "deep": 15.0,
+   "rem": 22.0
+  },
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ "R2 + viterbi w1.0 wb1.0": {
+  "acc": 0.7949024707412223,
+  "kappa": 0.6822846790434697,
+  "recall": {
+   "awake": 0.66565579984837,
+   "light": 0.8321421278333674,
+   "deep": 0.8377418564780799,
+   "rem": 0.7032762472077438
+  },
+  "min_recall": 0.66565579984837,
+  "median_bout_len": {
+   "awake": 5.0,
+   "light": 14.0,
+   "deep": 14.0,
+   "rem": 22.0
+  },
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ "R2 + viterbi w2.0 wb0.0": {
+  "acc": 0.8036671001300391,
+  "kappa": 0.6913004134631101,
+  "recall": {
+   "awake": 0.5602729340409401,
+   "light": 0.8555748417398407,
+   "deep": 0.8517021797697771,
+   "rem": 0.7084884586746091
+  },
+  "min_recall": 0.5602729340409401,
+  "median_bout_len": {
+   "awake": 4.0,
+   "light": 13.0,
+   "deep": 13.0,
+   "rem": 19.0
+  },
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ "R2 + viterbi w2.0 wb1.0": {
+  "acc": 0.8000520156046814,
+  "kappa": 0.6891773663531632,
+  "recall": {
+   "awake": 0.6429112964366944,
+   "light": 0.8393914641617317,
+   "deep": 0.8497428361498898,
+   "rem": 0.7055100521221147
+  },
+  "min_recall": 0.6429112964366944,
+  "median_bout_len": {
+   "awake": 4.5,
+   "light": 12.0,
+   "deep": 13.0,
+   "rem": 19.0
+  },
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ "R2 + despeckle L2": {
+  "acc": 0.7949024707412223,
+  "kappa": 0.6847701580377237,
+  "recall": {
+   "awake": 0.699393479909022,
+   "light": 0.8180518684909128,
+   "deep": 0.8567229977957385,
+   "rem": 0.7072474559444031
+  },
+  "min_recall": 0.699393479909022,
+  "median_bout_len": {
+   "awake": 4.0,
+   "light": 10.0,
+   "deep": 12.0,
+   "rem": 15.0
+  },
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ "R2 + despeckle L3": {
+  "acc": 0.7942522756827048,
+  "kappa": 0.6829548730759576,
+  "recall": {
+   "awake": 0.6501137225170583,
+   "light": 0.820706555033694,
+   "deep": 0.8599069311780554,
+   "rem": 0.7105981633159593
+  },
+  "min_recall": 0.6501137225170583,
+  "median_bout_len": {
+   "awake": 5.5,
+   "light": 11.0,
+   "deep": 13.0,
+   "rem": 18.0
+  },
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ "R2 + smooth k1": {
+  "acc": 0.7928478543563069,
+  "kappa": 0.6827218515660252,
+  "recall": {
+   "awake": 0.7232752084912812,
+   "light": 0.8143761486624463,
+   "deep": 0.8466813617438158,
+   "rem": 0.7087366592206503
+  },
+  "min_recall": 0.7087366592206503,
+  "median_bout_len": {
+   "awake": 5.0,
+   "light": 9.0,
+   "deep": 11.0,
+   "rem": 13.0
+  },
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ "R2 + smooth k2": {
+  "acc": 0.7908972691807542,
+  "kappa": 0.679449006253346,
+  "recall": {
+   "awake": 0.7054586808188021,
+   "light": 0.814886665305289,
+   "deep": 0.8416605437178545,
+   "rem": 0.7091089600397121
+  },
+  "min_recall": 0.7054586808188021,
+  "median_bout_len": {
+   "awake": 6.0,
+   "light": 10.0,
+   "deep": 12.0,
+   "rem": 16.0
+  },
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ "round 3": {
+  "acc": 0.7784395318595578,
+  "kappa": 0.6586570803956551,
+  "recall": {
+   "awake": 0.6781652767247915,
+   "light": 0.8086583622626098,
+   "deep": 0.8220671075189812,
+   "rem": 0.693596425912137
+  },
+  "min_recall": 0.6781652767247915,
+  "median_bout_len": {
+   "awake": 3.0,
+   "light": 7.0,
+   "deep": 8.0,
+   "rem": 4.0
+  },
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ "R3 + despeckle L2": {
+  "acc": 0.7808062418725618,
+  "kappa": 0.6615613281558141,
+  "recall": {
+   "awake": 0.6607278241091736,
+   "light": 0.8138145803553196,
+   "deep": 0.825373499877541,
+   "rem": 0.6947133283693224
+  },
+  "min_recall": 0.6607278241091736,
+  "median_bout_len": {
+   "awake": 5.0,
+   "light": 10.0,
+   "deep": 11.0,
+   "rem": 14.0
+  },
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ "R3 + despeckle L3": {
+  "acc": 0.7790897269180754,
+  "kappa": 0.6577461882964739,
+  "recall": {
+   "awake": 0.6125852918877938,
+   "light": 0.8169287318766592,
+   "deep": 0.82574087680627,
+   "rem": 0.6943410275502606
+  },
+  "min_recall": 0.6125852918877938,
+  "median_bout_len": {
+   "awake": 6.0,
+   "light": 11.0,
+   "deep": 12.5,
+   "rem": 17.0
+  },
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ "R3 + viterbi": {
+  "acc": 0.7895448634590377,
+  "kappa": 0.6621712402168962,
+  "recall": {
+   "awake": 0.4166034874905231,
+   "light": 0.8736471308964672,
+   "deep": 0.8011266225814352,
+   "rem": 0.695457930007446
+  },
+  "min_recall": 0.4166034874905231,
+  "median_bout_len": {
+   "awake": 5.0,
+   "light": 17.0,
+   "deep": 15.0,
+   "rem": 23.0
+  },
+  "beats_context_ref": false,
+  "beats_shipped": true
+ }
+}

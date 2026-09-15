@@ -258,9 +258,42 @@ but it bites hardest here because this model consumes the base model's
 confidence directly.
 
 Wake needed explicit help: at 6.9% prevalence a model minimising average loss
-drops its recall to 50.7%. A 3x sample weight plus a 0.30 threshold on the
-model's own wake probability holds it at 73.1% out of fold while keeping most
-of the gain.
+drops its recall to 50.7%. A 3x sample weight plus a threshold on the model's
+own wake probability holds it at ~73% out of fold while keeping most of the
+gain.
+
+**Minimum run length.** The context model classifies each window on its own, so
+nothing constrains its output sequence — and its bouts come out too *short*,
+which is the opposite of the Viterbi it replaced. Median REM bout of 4 windows
+against a truth of 10, where the shipped Viterbi gave 24. Absorbing runs below a
+per-stage minimum into the longer neighbour fixes it:
+
+| | accuracy | kappa | weakest |
+|---|---|---|---|
+| context alone | 79.47% | 0.6860 | 72.1% |
+| + wake threshold 0.34 + min run | **79.85%** | **0.6915** | **72.4%** |
+
+Verified rather than assumed: re-selecting the configuration on four folds and
+scoring the fifth gives 0.6916 against the fixed config's 0.6915, and a
+night-level bootstrap puts the kappa gain at +0.0054 with a 95% interval of
+[+0.0035, +0.0074]. End to end the bout structure lands at wake 4 / light 8 /
+deep 10 / REM 12 minutes against a truth of 3 / 9 / 12 / 10 — the closest
+structural match in this work.
+
+**Iterative refinement does not work.** Feeding the context model's own output
+back as a second round degrades monotonically (kappa 0.6860, 0.6811, 0.6587
+over three rounds) under nested night-grouped CV, so it is self-confirmation
+rather than a leak artefact. A Viterbi over the context posteriors scores
+higher on accuracy (80.73%) but collapses wake recall to 59.9%; no
+configuration in that family holds the weakest stage.
+
+**Sharpness augmentation buys robustness for 0.5pp.** Training the stacker on
+posteriors at randomly varying temperature makes it nearly invariant to the
+train/serve skew: 78.94 / 78.93 / 79.05 at T = 1.0 / 0.6 / 0.4, where plain
+training falls 79.43 / 77.60 / 77.40. Worth taking when the model will run on
+nights the base model has never seen — i.e. for anyone other than the owner of
+this dataset. Not currently shipped, since every measurement here reflects the
+plain variant.
 
 Two caveats worth stating. The stacker is fitted on out-of-fold posteriors —
 the right choice, since in-fold posteriors would teach it to trust a confidence

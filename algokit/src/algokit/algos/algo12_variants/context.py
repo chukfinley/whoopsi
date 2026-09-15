@@ -37,6 +37,53 @@ def _bundle():
     return joblib.load(MODEL)
 
 
+# Per-stage minimum bout length, in 60s windows. The context model classifies
+# each window on its own, so nothing stops it emitting one-window flicker — and
+# measured, its bouts come out too *short*: REM median 4 windows against a truth
+# of 10, the opposite of the Viterbi it replaced, whose REM ran to 24. Absorbing
+# runs below these lengths into the longer neighbour takes REM to 12 and lifts
+# both kappa and the weakest stage.
+MIN_RUN = {0: 1, 1: 2, 2: 1, 3: 2}
+
+
+def enforce_min_run(labels: np.ndarray, min_run: dict) -> np.ndarray:
+    """Absorb too-short runs into whichever neighbour is longer."""
+    out = np.asarray(labels).copy()
+    n = len(out)
+    if n == 0:
+        return out
+    changed = True
+    while changed:
+        changed = False
+        i = 0
+        while i < n:
+            j = i
+            while j + 1 < n and out[j + 1] == out[i]:
+                j += 1
+            length = j - i + 1
+            need = min_run.get(int(out[i]), 1)
+            if length < need:
+                left_len = right_len = -1
+                if i > 0:
+                    k = i - 1
+                    while k > 0 and out[k - 1] == out[i - 1]:
+                        k -= 1
+                    left_len = i - k
+                if j + 1 < n:
+                    k = j + 1
+                    while k + 1 < n and out[k + 1] == out[j + 1]:
+                        k += 1
+                    right_len = k - j
+                if left_len >= right_len and left_len > 0:
+                    out[i:j + 1] = out[i - 1]
+                    changed = True
+                elif right_len > 0:
+                    out[i:j + 1] = out[j + 1]
+                    changed = True
+            i = j + 1
+    return out
+
+
 @register
 class Algo12Context(Algo12, SleepStageAlgorithm):
     name = "algo12_ctx"
@@ -84,6 +131,7 @@ class Algo12Context(Algo12, SleepStageAlgorithm):
         thr = b.get("wake_threshold")
         if thr:
             labels = np.where(proba[:, 0] >= thr, 0, labels)
+        labels = enforce_min_run(labels, b.get("min_run", MIN_RUN))
 
         start = int(tss[0])
         n = max(1, int((night.end_ts - start) // self.epoch_s))

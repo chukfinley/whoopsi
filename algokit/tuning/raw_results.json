@@ -1,0 +1,577 @@
+[
+ {
+  "spec": "ref",
+  "mode": "full",
+  "config": {
+   "extra": "none",
+   "mode": "full"
+  },
+  "secs": 92.36934280395508,
+  "acc": 0.7946944083224967,
+  "kappa": 0.6860470982053251,
+  "recall": {
+   "awake": 0.7308567096285065,
+   "light": 0.8118235654482336,
+   "deep": 0.8465589027675728,
+   "rem": 0.7213948870687515
+  },
+  "min_recall": 0.7213948870687515,
+  "n_features": 104,
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ {
+  "spec": "all",
+  "mode": "full",
+  "config": {
+   "extra": "all 125 raw, current window",
+   "mode": "full"
+  },
+  "secs": 373.9783499240875,
+  "acc": 0.8012743823146944,
+  "kappa": 0.6929994579128331,
+  "recall": {
+   "awake": 0.6736163760424564,
+   "light": 0.829487441290586,
+   "deep": 0.8578251285819251,
+   "rem": 0.7171754777860512
+  },
+  "min_recall": 0.6736163760424564,
+  "n_features": 229,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:hrv",
+  "mode": "full",
+  "config": {
+   "extra": "families hrv",
+   "families": [
+    "hrv"
+   ],
+   "names": [
+    "rmssd",
+    "sdnn",
+    "pnn50",
+    "pnn20",
+    "rr_mean",
+    "rr_std",
+    "rr_trend",
+    "lf_hf",
+    "hrv_available",
+    "rr_cv",
+    "rr_entropy",
+    "sd1",
+    "sd2",
+    "sd1_sd2_ratio",
+    "rr_sampen",
+    "vlf_power",
+    "lf_power_abs",
+    "hf_power_abs",
+    "total_power"
+   ],
+   "mode": "full"
+  },
+  "secs": 73.2873113155365,
+  "acc": 0.7956827048114434,
+  "kappa": 0.6872552501367739,
+  "recall": {
+   "awake": 0.7323730098559514,
+   "light": 0.8139677353481723,
+   "deep": 0.8494979181974038,
+   "rem": 0.7174236783320923
+  },
+  "min_recall": 0.7174236783320923,
+  "n_features": 123,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:hr",
+  "mode": "full",
+  "config": {
+   "extra": "families hr",
+   "families": [
+    "hr"
+   ],
+   "names": [
+    "hr_mean",
+    "hr_median",
+    "hr_std",
+    "hr_iqr",
+    "hr_min",
+    "hr_max",
+    "hr_p10",
+    "hr_p90",
+    "hr_above_rhr",
+    "hr_trend",
+    "hr_range",
+    "hr_masd",
+    "hr_skewness",
+    "hr_kurtosis",
+    "hr_entropy",
+    "hr_accel",
+    "hr_cv",
+    "hr_range_norm"
+   ],
+   "mode": "full"
+  },
+  "secs": 89.93939018249512,
+  "acc": 0.7952665799739922,
+  "kappa": 0.6861548808135546,
+  "recall": {
+   "awake": 0.7202426080363912,
+   "light": 0.8149887686338575,
+   "deep": 0.8470487386725447,
+   "rem": 0.7194092827004219
+  },
+  "min_recall": 0.7194092827004219,
+  "n_features": 122,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:znorm",
+  "mode": "full",
+  "config": {
+   "extra": "families znorm",
+   "families": [
+    "znorm"
+   ],
+   "names": [
+    "hr_vs_night_pct",
+    "hr_below_night_p10",
+    "hr_vs_night_median",
+    "hr_stability",
+    "hr_range_below_5",
+    "deep_likelihood",
+    "stability_vs_night",
+    "hr_above_local_p25",
+    "temp_vs_night",
+    "hr_z"
+   ],
+   "mode": "full"
+  },
+  "secs": 80.73148369789124,
+  "acc": 0.7938621586475942,
+  "kappa": 0.6834687780443246,
+  "recall": {
+   "awake": 0.7069749810462471,
+   "light": 0.8160608535838269,
+   "deep": 0.8458241489101151,
+   "rem": 0.7156862745098039
+  },
+  "min_recall": 0.7069749810462471,
+  "n_features": 114,
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:move",
+  "mode": "full",
+  "config": {
+   "extra": "families move",
+   "families": [
+    "move"
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var"
+   ],
+   "mode": "full"
+  },
+  "secs": 89.03471636772156,
+  "acc": 0.7985955786736021,
+  "kappa": 0.6906682567253757,
+  "recall": {
+   "awake": 0.7240333586050038,
+   "light": 0.8201449867265673,
+   "deep": 0.8524369336272348,
+   "rem": 0.7160585753288657
+  },
+  "min_recall": 0.7160585753288657,
+  "n_features": 117,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:roll",
+  "mode": "full",
+  "config": {
+   "extra": "families roll",
+   "families": [
+    "roll"
+   ],
+   "names": [
+    "roll_hr_mean",
+    "roll_hr_std",
+    "roll_mv_mean",
+    "roll_mv_std",
+    "roll_hrv_mean",
+    "roll10_hr_mean",
+    "roll10_hr_std",
+    "roll10_lf_hf_mean",
+    "roll10_mv_mean",
+    "hr_dev_from_roll",
+    "hr_dev_from_roll10",
+    "roll30_hr_trend",
+    "roll30_hrv_std",
+    "roll30_hr_range",
+    "roll90_hr_std",
+    "roll90_hrv_trend"
+   ],
+   "mode": "full"
+  },
+  "secs": 83.91962814331055,
+  "acc": 0.7961248374512354,
+  "kappa": 0.6856646477486206,
+  "recall": {
+   "awake": 0.6762699014404853,
+   "light": 0.8219317949765163,
+   "deep": 0.8528043105559637,
+   "rem": 0.7151898734177216
+  },
+  "min_recall": 0.6762699014404853,
+  "n_features": 120,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:spo2",
+  "mode": "full",
+  "config": {
+   "extra": "families spo2",
+   "families": [
+    "spo2"
+   ],
+   "names": [
+    "spo2_mean",
+    "spo2_min",
+    "spo2_std",
+    "spo2_range"
+   ],
+   "mode": "full"
+  },
+  "secs": 51.00035214424133,
+  "acc": 0.7951885565669701,
+  "kappa": 0.6864733200082986,
+  "recall": {
+   "awake": 0.7255496588324488,
+   "light": 0.8134572187053298,
+   "deep": 0.849130541268675,
+   "rem": 0.7189128816083395
+  },
+  "min_recall": 0.7189128816083395,
+  "n_features": 108,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:temp",
+  "mode": "full",
+  "config": {
+   "extra": "families temp",
+   "families": [
+    "temp"
+   ],
+   "names": [
+    "temp_mean",
+    "temp_std",
+    "temp_range"
+   ],
+   "mode": "full"
+  },
+  "secs": 49.97128653526306,
+  "acc": 0.7933940182054616,
+  "kappa": 0.6835849055302047,
+  "recall": {
+   "awake": 0.72289613343442,
+   "light": 0.8132019603839085,
+   "deep": 0.8461915258388439,
+   "rem": 0.7148175725986597
+  },
+  "min_recall": 0.7148175725986597,
+  "n_features": 107,
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:ppg",
+  "mode": "full",
+  "config": {
+   "extra": "families ppg",
+   "families": [
+    "ppg"
+   ],
+   "names": [
+    "ppg_amp_mean",
+    "ppg_amp_std",
+    "ppg_amp_cv",
+    "red_ir_ratio",
+    "signal_quality"
+   ],
+   "mode": "full"
+  },
+  "secs": 134.11739230155945,
+  "acc": 0.7935760728218465,
+  "kappa": 0.6835735327467636,
+  "recall": {
+   "awake": 0.7153146322971948,
+   "light": 0.8133551153767613,
+   "deep": 0.8490080822924321,
+   "rem": 0.7149416728716803
+  },
+  "min_recall": 0.7149416728716803,
+  "n_features": 109,
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:misc",
+  "mode": "full",
+  "config": {
+   "extra": "families misc",
+   "families": [
+    "misc"
+   ],
+   "names": [
+    "stress_mean",
+    "hr_rise_after_burst",
+    "atonia_score",
+    "breath_irreg",
+    "hr_accel_var",
+    "hr_masd_std"
+   ],
+   "mode": "full"
+  },
+  "secs": 57.18873476982117,
+  "acc": 0.7940702210663199,
+  "kappa": 0.6844925895894027,
+  "recall": {
+   "awake": 0.7175890826383624,
+   "light": 0.8128445987339187,
+   "deep": 0.8486407053637032,
+   "rem": 0.7181682799702159
+  },
+  "min_recall": 0.7175890826383624,
+  "n_features": 110,
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:delta",
+  "mode": "full",
+  "config": {
+   "extra": "families delta",
+   "families": [
+    "delta"
+   ],
+   "names": [
+    "delta_hr",
+    "delta_mv",
+    "delta_hrv",
+    "delta_lf_hf",
+    "prev1_hr",
+    "prev1_mv",
+    "prev1_hrv",
+    "prev2_hr",
+    "prev2_mv",
+    "prev3_hr",
+    "prev1_hr_delta",
+    "hr_trend_5win",
+    "mv_trend_5win"
+   ],
+   "mode": "full"
+  },
+  "secs": 60.9041383266449,
+  "acc": 0.7956827048114434,
+  "kappa": 0.6862061908030812,
+  "recall": {
+   "awake": 0.709628506444276,
+   "light": 0.8173371451909333,
+   "deep": 0.8458241489101151,
+   "rem": 0.7204020848845868
+  },
+  "min_recall": 0.709628506444276,
+  "n_features": 117,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:gyro",
+  "mode": "full",
+  "config": {
+   "extra": "families gyro",
+   "families": [
+    "gyro"
+   ],
+   "names": [
+    "gyro_mean",
+    "gyro_std",
+    "gyro_max"
+   ],
+   "mode": "full"
+  },
+  "secs": 52.01433253288269,
+  "acc": 0.7961248374512354,
+  "kappa": 0.6877416713790556,
+  "recall": {
+   "awake": 0.7236542835481425,
+   "light": 0.8146314069838677,
+   "deep": 0.8512123438648053,
+   "rem": 0.7190369818813601
+  },
+  "min_recall": 0.7190369818813601,
+  "n_features": 107,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:time",
+  "mode": "full",
+  "config": {
+   "extra": "families time",
+   "families": [
+    "time"
+   ],
+   "names": [
+    "hours_since_onset",
+    "fraction_of_night",
+    "ultradian_sin",
+    "ultradian_cos",
+    "expected_cycle_phase",
+    "sleep_cycle_number",
+    "cumulative_sleep_hrs",
+    "hr_cycle_position"
+   ],
+   "mode": "full"
+  },
+  "secs": 64.85634207725525,
+  "acc": 0.7937321196358907,
+  "kappa": 0.683438009425173,
+  "recall": {
+   "awake": 0.6944655041698257,
+   "light": 0.8139166836838881,
+   "deep": 0.8519470977222631,
+   "rem": 0.7181682799702159
+  },
+  "min_recall": 0.6944655041698257,
+  "n_features": 112,
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:inter",
+  "mode": "full",
+  "config": {
+   "extra": "families inter",
+   "families": [
+    "inter"
+   ],
+   "names": [
+    "hr_mv_interaction",
+    "hrv_hr_ratio",
+    "autonomic_balance",
+    "hr_var_x_level"
+   ],
+   "mode": "full"
+  },
+  "secs": 117.48116040229797,
+  "acc": 0.7933159947984395,
+  "kappa": 0.6837898743404331,
+  "recall": {
+   "awake": 0.7266868840030326,
+   "light": 0.8119256687768022,
+   "deep": 0.8476610335537594,
+   "rem": 0.7148175725986597
+  },
+  "min_recall": 0.7148175725986597,
+  "n_features": 108,
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:cumul",
+  "mode": "full",
+  "config": {
+   "extra": "families cumul",
+   "families": [
+    "cumul"
+   ],
+   "names": [
+    "cumulative_deep_proxy",
+    "cumulative_rem_proxy",
+    "cumulative_awake_proxy"
+   ],
+   "mode": "full"
+  },
+  "secs": 78.91644024848938,
+  "acc": 0.7957347204161248,
+  "kappa": 0.685263319891098,
+  "recall": {
+   "awake": 0.6702047005307051,
+   "light": 0.8213191750051052,
+   "deep": 0.8501102130786187,
+   "rem": 0.7195333829734425
+  },
+  "min_recall": 0.6702047005307051,
+  "n_features": 107,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:move,gyro",
+  "mode": "full",
+  "config": {
+   "extra": "families move+gyro",
+   "families": [
+    "move",
+    "gyro"
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var",
+    "gyro_mean",
+    "gyro_std",
+    "gyro_max"
+   ],
+   "mode": "full",
+   "random_state": 0
+  },
+  "secs": 69.07567048072815,
+  "acc": 0.7976853055916775,
+  "kappa": 0.6888401288339441,
+  "recall": {
+   "awake": 0.7065959059893859,
+   "light": 0.8206555033694098,
+   "deep": 0.8510898848885623,
+   "rem": 0.717547778605113
+  },
+  "min_recall": 0.7065959059893859,
+  "n_features": 120,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ }
+]
