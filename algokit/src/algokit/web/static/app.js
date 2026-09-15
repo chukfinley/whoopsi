@@ -17,18 +17,30 @@ const hhmm = (ts) => { const d = new Date(ts * 1000);
 let INDEX = null, DAYS = [], cur = null, view = "day";
 let shown = null;   // which algorithms to draw; null = all
 
+// Default view: the best algorithm against Whoop, nothing else. Whoop's own
+// hypnogram is always drawn — it is the reference, not a selectable row.
+// Everything else stays one checkbox away.
+const DEFAULT_SHOWN = ["algo12_ctx"];
+const SHOWN_VERSION = "2";
+
 function loadShown(all) {
   try {
-    const raw = localStorage.getItem("algokit.shown");
-    if (raw) {
-      const keep = JSON.parse(raw).filter((n) => all.includes(n));
-      if (keep.length) return keep;
+    if (localStorage.getItem("algokit.shown.v") === SHOWN_VERSION) {
+      const raw = localStorage.getItem("algokit.shown");
+      if (raw) {
+        const keep = JSON.parse(raw).filter((n) => all.includes(n));
+        if (keep.length) return keep;
+      }
     }
   } catch (e) { /* storage can be unavailable; defaults are fine */ }
-  return all.slice();
+  const pick = DEFAULT_SHOWN.filter((n) => all.includes(n));
+  return pick.length ? pick : all.slice();
 }
 function saveShown() {
-  try { localStorage.setItem("algokit.shown", JSON.stringify(shown)); } catch (e) {}
+  try {
+    localStorage.setItem("algokit.shown", JSON.stringify(shown));
+    localStorage.setItem("algokit.shown.v", SHOWN_VERSION);
+  } catch (e) {}
 }
 function visible() { return INDEX.algorithms.filter((n) => shown.includes(n)); }
 
@@ -380,6 +392,13 @@ function renderSummary() {
   });
 }
 
+$("#pick-best").onclick = () => {
+  shown = DEFAULT_SHOWN.filter((n) => INDEX.algorithms.includes(n));
+  saveShown(); renderPicker();
+  if (view === "summary") renderSummary();
+  else if (view === "research") renderResearch();
+  else select(cur);
+};
 $("#pick-all").onclick = () => {
   shown = INDEX.algorithms.slice(); saveShown(); renderPicker();
   if (view === "summary") renderSummary();
