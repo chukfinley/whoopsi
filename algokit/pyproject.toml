@@ -1,0 +1,16 @@
+[project]
+name = "algokit"
+version = "0.1.0"
+description = "Clean toolkit for wearable scoring algorithms: one package per algorithm, one shared core."
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0"]
+
+[project.scripts]
+algokit = "algokit.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

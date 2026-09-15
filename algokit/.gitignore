@@ -1,0 +1,11 @@
+# Precomputed UI payloads and all cached intermediates — rebuildable with
+# `algokit precompute`, and the sample cache alone runs to hundreds of MB.
+.cache/
+
+# Tooling noise
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Session scratch dropped in by the harness, not project content.
+session.txt

@@ -1,0 +1,273 @@
+{
+ "tag": "cd_winner",
+ "iters": 1270,
+ "evals": 1271,
+ "best_objective": {
+  "config": {
+   "gate_w": 2.65778033203125,
+   "temp": 1.0,
+   "prior_alpha": 0.0,
+   "adaptive_gate": false,
+   "em_mode": "gate_prob",
+   "aw_boost": 3.5,
+   "rem_boost": 1.17,
+   "rem_smooth_alpha": 0.46596875,
+   "diag_scale": [
+    0.53169875,
+    0.50274799,
+    0.1845,
+    0.3
+   ],
+   "entry_bonus": [
+    -0.465,
+    0.0,
+    -1.1349125,
+    -0.22575
+   ],
+   "use_hsmm": false,
+   "dur_mode": "nb",
+   "dur_w": 1.0,
+   "Dmax": 45,
+   "dur_smooth": 1.0
+  },
+  "result": {
+   "acc": 0.7861378413524057,
+   "kappa": 0.6768793793204908,
+   "min_recall": 0.7285822592873389,
+   "recall": {
+    "awake": 0.7285822592873389,
+    "light": 0.7818051868490913,
+    "deep": 0.8535390644134215,
+    "rem": 0.7472077438570365
+   },
+   "structure_err": 0.2545761127402838,
+   "bouts_pred": {
+    "awake": 8.794871794871796,
+    "light": 12.448717948717949,
+    "deep": 5.705128205128205,
+    "rem": 4.051282051282051
+   },
+   "bouts_truth": {
+    "awake": 8.35897435897436,
+    "light": 17.358974358974358,
+    "deep": 7.4743589743589745,
+    "rem": 7.32051282051282
+   },
+   "median_len_pred": {
+    "awake": 4.0,
+    "light": 11.0,
+    "deep": 14.0,
+    "rem": 21.5
+   },
+   "median_len_truth": {
+    "awake": 3.0,
+    "light": 9.0,
+    "deep": 12.0,
+    "rem": 10.0
+   },
+   "objective": 0.6730607376293866,
+   "beats_baseline": true
+  }
+ },
+ "best_kappa": {
+  "config": {
+   "gate_w": 2.65778033203125,
+   "temp": 1.0,
+   "prior_alpha": 0.0,
+   "adaptive_gate": false,
+   "em_mode": "gate_prob",
+   "aw_boost": 3.5,
+   "rem_boost": 1.17,
+   "rem_smooth_alpha": 0.46596875,
+   "diag_scale": [
+    0.53169875,
+    0.50274799,
+    0.1845,
+    0.3
+   ],
+   "entry_bonus": [
+    -0.465,
+    0.0,
+    -1.1349125,
+    -0.22575
+   ],
+   "use_hsmm": false,
+   "dur_mode": "nb",
+   "dur_w": 1.0,
+   "Dmax": 45,
+   "dur_smooth": 1.0
+  },
+  "result": {
+   "acc": 0.7861378413524057,
+   "kappa": 0.6768793793204908,
+   "min_recall": 0.7285822592873389,
+   "recall": {
+    "awake": 0.7285822592873389,
+    "light": 0.7818051868490913,
+    "deep": 0.8535390644134215,
+    "rem": 0.7472077438570365
+   },
+   "structure_err": 0.2545761127402838,
+   "bouts_pred": {
+    "awake": 8.794871794871796,
+    "light": 12.448717948717949,
+    "deep": 5.705128205128205,
+    "rem": 4.051282051282051
+   },
+   "bouts_truth": {
+    "awake": 8.35897435897436,
+    "light": 17.358974358974358,
+    "deep": 7.4743589743589745,
+    "rem": 7.32051282051282
+   },
+   "median_len_pred": {
+    "awake": 4.0,
+    "light": 11.0,
+    "deep": 14.0,
+    "rem": 21.5
+   },
+   "median_len_truth": {
+    "awake": 3.0,
+    "light": 9.0,
+    "deep": 12.0,
+    "rem": 10.0
+   },
+   "objective": 0.6730607376293866,
+   "beats_baseline": true
+  }
+ },
+ "best_structure": {
+  "config": {
+   "gate_w": 1.2625995750822356,
+   "temp": 0.6366474808592284,
+   "prior_alpha": 0.16271705160662375,
+   "adaptive_gate": false,
+   "em_mode": "gate_prob",
+   "aw_boost": 1.5051074343213091,
+   "rem_boost": 0.6595970572879943,
+   "rem_smooth_alpha": 0.6989610178965192,
+   "diag_scale": [
+    5.667682603511623,
+    0.20872755966474335,
+    0.2366337841268517,
+    2.9020747343951743
+   ],
+   "entry_bonus": [
+    1.1338871995777207,
+    0.2967418266420167,
+    0.42436252417338205,
+    2.4770549356009695
+   ],
+   "use_hsmm": false,
+   "dur_mode": "nb",
+   "dur_w": 1.0,
+   "Dmax": 45,
+   "dur_smooth": 1.0
+  },
+  "result": {
+   "acc": 0.7724577373211964,
+   "kappa": 0.6621807328020742,
+   "min_recall": 0.7325403308147845,
+   "recall": {
+    "awake": 0.7327520849128127,
+    "light": 0.7325403308147845,
+    "deep": 0.8917462650012246,
+    "rem": 0.7616033755274262
+   },
+   "structure_err": 0.14130305225054654,
+   "bouts_pred": {
+    "awake": 11.35897435897436,
+    "light": 17.115384615384617,
+    "deep": 7.602564102564102,
+    "rem": 6.038461538461538
+   },
+   "bouts_truth": {
+    "awake": 8.35897435897436,
+    "light": 17.358974358974358,
+    "deep": 7.4743589743589745,
+    "rem": 7.32051282051282
+   },
+   "median_len_pred": {
+    "awake": 4.0,
+    "light": 8.0,
+    "deep": 12.0,
+    "rem": 14.0
+   },
+   "median_len_truth": {
+    "awake": 3.0,
+    "light": 9.0,
+    "deep": 12.0,
+    "rem": 10.0
+   },
+   "objective": 0.6600611870183161,
+   "beats_baseline": true
+  }
+ },
+ "closest_rem_bouts": {
+  "config": {
+   "gate_w": 3.3118157632443763,
+   "temp": 0.5,
+   "prior_alpha": 0.17966526276400444,
+   "adaptive_gate": false,
+   "em_mode": "gate_prob",
+   "aw_boost": 1.53877156903503,
+   "rem_boost": 0.8130324066556203,
+   "rem_smooth_alpha": 0.7404434932189343,
+   "diag_scale": [
+    4.616306267909242,
+    0.2584926878443661,
+    0.19417727119025402,
+    4.511695096443556
+   ],
+   "entry_bonus": [
+    1.141973818401043,
+    0.28255561539908286,
+    0.3105202457917146,
+    2.4083869908464677
+   ],
+   "use_hsmm": false,
+   "dur_mode": "nb",
+   "dur_w": 1.0,
+   "Dmax": 45,
+   "dur_smooth": 1.0
+  },
+  "result": {
+   "acc": 0.7696749024707412,
+   "kappa": 0.6585559429196014,
+   "min_recall": 0.7288135593220338,
+   "recall": {
+    "awake": 0.7350265352539803,
+    "light": 0.7288135593220338,
+    "deep": 0.878888072495714,
+    "rem": 0.7696698932737652
+   },
+   "structure_err": 0.1987742614825341,
+   "bouts_pred": {
+    "awake": 13.115384615384615,
+    "light": 18.358974358974358,
+    "deep": 7.9743589743589745,
+    "rem": 6.576923076923077
+   },
+   "bouts_truth": {
+    "awake": 8.35897435897436,
+    "light": 17.358974358974358,
+    "deep": 7.4743589743589745,
+    "rem": 7.32051282051282
+   },
+   "median_len_pred": {
+    "awake": 3.0,
+    "light": 8.0,
+    "deep": 11.0,
+    "rem": 13.0
+   },
+   "median_len_truth": {
+    "awake": 3.0,
+    "light": 9.0,
+    "deep": 12.0,
+    "rem": 10.0
+   },
+   "objective": 0.6555743289973633,
+   "beats_baseline": false
+  }
+ }
+}

@@ -1,0 +1,25 @@
+BASELINE re-verify: obj=0.6584 acc=77.28 kap=0.6623 minrec=74.0 serr=0.264
+  truth bouts={'awake': 8.36, 'light': 17.36, 'deep': 7.47, 'rem': 7.32} medlen={'awake': 3.0, 'light': 9.0, 'deep': 12.0, 'rem': 10.0}
+
+288 edge configs in 134.4s
+
+TOP 12:
+dA=0.85 eA=0.5   dL=0.5  eL=1.05  awB=3.75  | obj=0.6691 acc=78.15 kap=0.6731 minrec=72.5 serr=0.262 | A/L/D/R=72.5/75.4/86.6/78.1 | bouts A=10.1 L=14.1 | len A=4 L=10
+dA=1.0  eA=0.5   dL=0.45 eL=1.05  awB=3.5   | obj=0.6688 acc=78.10 kap=0.6727 minrec=72.6 serr=0.255 | A/L/D/R=72.6/75.2/86.6/78.3 | bouts A=9.9 L=14.1 | len A=4 L=10
+dA=1.0  eA=0.75  dL=0.65 eL=1.2   awB=3.75  | obj=0.6688 acc=78.17 kap=0.6728 minrec=72.8 serr=0.268 | A/L/D/R=72.8/75.9/86.1/77.3 | bouts A=10.2 L=14.0 | len A=4 L=10
+dA=0.85 eA=0.75  dL=0.65 eL=1.05  awB=3.75  | obj=0.6687 acc=78.16 kap=0.6728 minrec=72.7 serr=0.273 | A/L/D/R=72.7/75.7/86.3/77.6 | bouts A=10.3 L=13.9 | len A=4 L=10
+dA=1.0  eA=1.0   dL=0.5  eL=1.4   awB=3.75  | obj=0.6686 acc=78.17 kap=0.6728 minrec=72.5 serr=0.279 | A/L/D/R=72.5/75.8/86.4/77.4 | bouts A=11.4 L=15.4 | len A=3 L=9
+dA=0.85 eA=0.75  dL=0.55 eL=0.9   awB=3.5   | obj=0.6686 acc=78.10 kap=0.6727 minrec=72.8 serr=0.275 | A/L/D/R=72.8/75.2/86.6/78.2 | bouts A=10.4 L=13.9 | len A=4 L=10
+dA=0.9  eA=0.75  dL=0.45 eL=1.05  awB=3.5   | obj=0.6685 acc=78.09 kap=0.6725 minrec=72.6 serr=0.268 | A/L/D/R=72.6/75.2/86.7/78.3 | bouts A=10.6 L=14.6 | len A=4 L=9
+dA=0.9  eA=1.0   dL=0.55 eL=1.05  awB=3.5   | obj=0.6684 acc=78.11 kap=0.6727 minrec=72.9 serr=0.282 | A/L/D/R=72.9/75.4/86.5/77.9 | bouts A=10.9 L=14.4 | len A=4 L=10
+dA=0.85 eA=0.5   dL=0.45 eL=1.05  awB=3.75  | obj=0.6684 acc=78.08 kap=0.6723 minrec=72.7 serr=0.261 | A/L/D/R=72.7/75.2/86.6/78.3 | bouts A=10.2 L=14.3 | len A=4 L=10
+dA=0.85 eA=0.5   dL=0.45 eL=0.9   awB=3.5   | obj=0.6683 acc=78.06 kap=0.6723 minrec=72.6 serr=0.262 | A/L/D/R=72.6/75.0/86.8/78.5 | bouts A=10.0 L=13.9 | len A=4 L=10
+dA=0.85 eA=1.0   dL=0.5  eL=1.05  awB=3.5   | obj=0.6683 acc=78.10 kap=0.6726 minrec=72.6 serr=0.285 | A/L/D/R=72.6/75.2/86.6/78.3 | bouts A=11.2 L=14.7 | len A=3 L=9
+dA=0.9  eA=0.75  dL=0.5  eL=1.2   awB=3.75  | obj=0.6682 acc=78.11 kap=0.6722 minrec=72.5 serr=0.267 | A/L/D/R=72.5/75.5/86.4/77.8 | bouts A=10.6 L=14.7 | len A=4 L=9
+
+step-3 champion re-check:
+dA=0.9  eA=0.5   dL=0.5  eL=0.9   awB=3.5   | obj=0.6681 acc=78.05 kap=0.6720 minrec=72.7 serr=0.261 | A/L/D/R=72.7/75.1/86.7/78.3 | bouts A=9.8 L=13.7 | len A=4 L=10
+
+recorded NEW best: (0.85, 0.5, 0.5, 1.05, 3.75) 0.6691381701689895
+
+elapsed 134.9s

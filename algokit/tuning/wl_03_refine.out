@@ -1,0 +1,43 @@
+675 configs in 426.6s
+
+TOP 20 by objective:
+dA=0.9  eA=0.5   dL=0.5  eL=0.9   awB=3.5   | obj=0.6681 acc=78.05 kap=0.6720 minrec=72.7 serr=0.261 | A/L/D/R=72.7/75.1/86.7/78.3 | bouts A=9.8 L=13.7 D=5.9 R=4.1 | len A=4 L=10
+dA=0.9  eA=0.25  dL=0.6  eL=0.9   awB=3.75  | obj=0.6678 acc=78.05 kap=0.6717 minrec=72.7 serr=0.257 | A/L/D/R=72.7/75.4/86.5/77.7 | bouts A=9.4 L=13.3 D=5.8 R=4.0 | len A=4 L=10
+dA=0.8  eA=0.0   dL=0.5  eL=0.9   awB=4.0   | obj=0.6678 acc=78.02 kap=0.6716 minrec=72.7 serr=0.251 | A/L/D/R=72.7/75.1/86.7/78.1 | bouts A=9.3 L=13.5 D=5.8 R=4.0 | len A=4 L=10
+dA=1.0  eA=0.25  dL=0.8  eL=0.75  awB=3.5   | obj=0.6677 acc=78.07 kap=0.6716 minrec=72.6 serr=0.256 | A/L/D/R=72.6/75.6/86.1/77.6 | bouts A=8.8 L=12.6 D=5.7 R=4.0 | len A=4 L=11
+dA=0.9  eA=0.5   dL=0.6  eL=0.75  awB=3.5   | obj=0.6675 acc=78.01 kap=0.6715 minrec=73.3 serr=0.269 | A/L/D/R=73.3/75.1/86.6/77.9 | bouts A=9.8 L=13.3 D=5.8 R=4.0 | len A=4 L=10
+dA=1.0  eA=0.5   dL=0.6  eL=0.9   awB=3.5   | obj=0.6673 acc=78.01 kap=0.6712 minrec=72.8 serr=0.260 | A/L/D/R=72.8/75.3/86.5/77.7 | bouts A=9.6 L=13.4 D=5.8 R=4.1 | len A=4 L=10
+dA=0.8  eA=0.5   dL=0.5  eL=0.75  awB=3.5   | obj=0.6672 acc=77.97 kap=0.6713 minrec=73.1 serr=0.268 | A/L/D/R=73.1/74.8/86.7/78.3 | bouts A=10.0 L=13.6 D=5.9 R=4.1 | len A=4 L=10
+dA=1.0  eA=0.5   dL=0.5  eL=0.9   awB=3.5   | obj=0.6672 acc=77.97 kap=0.6711 minrec=73.3 serr=0.260 | A/L/D/R=73.3/74.9/86.7/78.1 | bouts A=9.8 L=13.7 D=5.9 R=4.1 | len A=4 L=10
+dA=0.9  eA=0.25  dL=0.8  eL=0.65  awB=3.5   | obj=0.6672 acc=78.03 kap=0.6711 minrec=72.6 serr=0.259 | A/L/D/R=72.6/75.5/86.1/77.7 | bouts A=8.9 L=12.5 D=5.7 R=4.0 | len A=4 L=11
+dA=0.9  eA=0.25  dL=0.5  eL=0.9   awB=3.75  | obj=0.6672 acc=77.97 kap=0.6710 minrec=73.0 serr=0.254 | A/L/D/R=73.0/75.0/86.6/78.1 | bouts A=9.5 L=13.6 D=5.9 R=4.1 | len A=4 L=10
+dA=1.0  eA=0.0   dL=0.6  eL=0.9   awB=3.75  | obj=0.6671 acc=77.98 kap=0.6708 minrec=72.5 serr=0.247 | A/L/D/R=72.5/75.3/86.5/77.8 | bouts A=8.9 L=13.1 D=5.8 R=4.0 | len A=4 L=10
+dA=0.8  eA=0.5   dL=0.6  eL=0.65  awB=3.5   | obj=0.6671 acc=77.97 kap=0.6712 minrec=73.0 serr=0.272 | A/L/D/R=73.0/75.0/86.6/78.0 | bouts A=9.8 L=13.2 D=5.8 R=4.0 | len A=4 L=10
+dA=0.8  eA=0.5   dL=0.5  eL=0.9   awB=3.75  | obj=0.6671 acc=77.96 kap=0.6711 minrec=73.4 serr=0.269 | A/L/D/R=73.4/74.9/86.7/78.1 | bouts A=10.2 L=13.9 D=5.9 R=4.1 | len A=4 L=10
+dA=0.8  eA=0.25  dL=0.6  eL=0.75  awB=3.75  | obj=0.6670 acc=77.98 kap=0.6710 minrec=72.7 serr=0.262 | A/L/D/R=72.7/75.1/86.6/77.9 | bouts A=9.5 L=13.3 D=5.8 R=4.0 | len A=4 L=10
+dA=1.0  eA=0.0   dL=0.5  eL=0.9   awB=3.75  | obj=0.6670 acc=77.95 kap=0.6707 minrec=72.7 serr=0.246 | A/L/D/R=72.7/74.9/86.7/78.1 | bouts A=9.1 L=13.3 D=5.8 R=4.0 | len A=4 L=10
+dA=0.9  eA=0.0   dL=0.8  eL=0.9   awB=4.0   | obj=0.6670 acc=78.01 kap=0.6708 minrec=72.8 serr=0.254 | A/L/D/R=72.8/75.6/86.2/77.4 | bouts A=8.9 L=12.7 D=5.7 R=4.0 | len A=4 L=11
+dA=0.8  eA=0.0   dL=0.7  eL=0.65  awB=3.75  | obj=0.6669 acc=77.99 kap=0.6708 minrec=72.7 serr=0.257 | A/L/D/R=72.7/75.3/86.3/77.8 | bouts A=8.9 L=12.7 D=5.7 R=4.0 | len A=4 L=11
+dA=0.9  eA=0.0   dL=0.7  eL=0.75  awB=3.75  | obj=0.6669 acc=77.98 kap=0.6706 minrec=72.6 serr=0.252 | A/L/D/R=72.6/75.3/86.5/77.6 | bouts A=8.8 L=12.8 D=5.7 R=4.0 | len A=4 L=11
+dA=0.9  eA=0.0   dL=0.6  eL=0.75  awB=3.75  | obj=0.6668 acc=77.95 kap=0.6706 minrec=72.7 serr=0.252 | A/L/D/R=72.7/75.1/86.5/78.0 | bouts A=9.0 L=13.0 D=5.8 R=4.0 | len A=4 L=10
+dA=0.9  eA=0.25  dL=0.4  eL=0.9   awB=3.5   | obj=0.6668 acc=77.91 kap=0.6705 minrec=72.7 serr=0.249 | A/L/D/R=72.7/74.6/86.9/78.7 | bouts A=9.6 L=13.9 D=5.9 R=4.1 | len A=4 L=10
+
+TOP 8 by structure_err, kappa still above baseline:
+dA=1.0  eA=0.0   dL=0.4  eL=0.75  awB=3.5   | obj=0.6644 acc=77.70 kap=0.6680 minrec=73.0 serr=0.242 | A/L/D/R=73.0/74.2/86.9/78.5 | bouts A=9.1 L=13.4 D=5.9 R=4.1 | len A=4 L=10
+dA=1.0  eA=0.0   dL=0.5  eL=0.75  awB=3.5   | obj=0.6659 acc=77.86 kap=0.6696 minrec=72.6 serr=0.244 | A/L/D/R=72.6/74.7/86.7/78.2 | bouts A=8.9 L=13.1 D=5.8 R=4.1 | len A=4 L=10
+dA=1.0  eA=0.0   dL=0.4  eL=0.9   awB=3.75  | obj=0.6641 acc=77.69 kap=0.6677 minrec=73.2 serr=0.244 | A/L/D/R=73.2/74.2/86.9/78.3 | bouts A=9.3 L=13.7 D=5.9 R=4.1 | len A=4 L=10
+dA=0.9  eA=0.0   dL=0.4  eL=0.9   awB=3.75  | obj=0.6651 acc=77.77 kap=0.6688 minrec=72.9 serr=0.245 | A/L/D/R=72.9/74.4/86.9/78.3 | bouts A=9.4 L=13.7 D=5.9 R=4.1 | len A=4 L=10
+dA=1.0  eA=0.0   dL=0.4  eL=0.65  awB=3.5   | obj=0.6626 acc=77.56 kap=0.6663 minrec=73.2 serr=0.246 | A/L/D/R=73.2/73.9/86.9/78.6 | bouts A=9.1 L=13.3 D=5.9 R=4.1 | len A=4 L=10
+dA=1.0  eA=0.0   dL=0.5  eL=0.9   awB=3.75  | obj=0.6670 acc=77.95 kap=0.6707 minrec=72.7 serr=0.246 | A/L/D/R=72.7/74.9/86.7/78.1 | bouts A=9.1 L=13.3 D=5.8 R=4.0 | len A=4 L=10
+dA=0.9  eA=0.0   dL=0.4  eL=0.65  awB=3.5   | obj=0.6637 acc=77.65 kap=0.6674 minrec=72.9 serr=0.247 | A/L/D/R=72.9/74.0/86.9/78.7 | bouts A=9.2 L=13.4 D=5.9 R=4.1 | len A=4 L=10
+dA=1.0  eA=0.0   dL=0.5  eL=0.65  awB=3.5   | obj=0.6651 acc=77.78 kap=0.6688 minrec=72.9 serr=0.247 | A/L/D/R=72.9/74.5/86.8/78.2 | bouts A=8.9 L=13.0 D=5.8 R=4.0 | len A=4 L=10
+
+TOP 5 that cost NO stage anything (min_recall >= baseline 74.0):
+dA=1.0  eA=0.5   dL=0.6  eL=0.9   awB=3.75  | obj=0.6655 acc=77.85 kap=0.6695 minrec=74.0 serr=0.266 | A/L/D/R=74.0/74.9/86.5/77.5 | bouts A=9.8 L=13.5 D=5.8 R=4.1 | len A=4 L=10
+dA=0.8  eA=0.5   dL=0.6  eL=0.65  awB=3.75  | obj=0.6653 acc=77.82 kap=0.6694 minrec=74.3 serr=0.275 | A/L/D/R=74.3/74.7/86.6/77.7 | bouts A=10.1 L=13.3 D=5.8 R=4.1 | len A=4 L=10
+dA=0.9  eA=0.25  dL=0.5  eL=0.9   awB=4.0   | obj=0.6652 acc=77.79 kap=0.6692 minrec=74.1 serr=0.262 | A/L/D/R=74.1/74.6/86.7/77.8 | bouts A=9.9 L=13.7 D=5.9 R=4.1 | len A=4 L=10
+dA=1.0  eA=0.5   dL=0.6  eL=0.65  awB=3.5   | obj=0.6652 acc=77.80 kap=0.6692 minrec=74.1 serr=0.269 | A/L/D/R=74.1/74.6/86.7/77.8 | bouts A=9.8 L=13.2 D=5.8 R=4.1 | len A=4 L=10
+dA=0.9  eA=0.5   dL=0.6  eL=0.75  awB=3.75  | obj=0.6651 acc=77.80 kap=0.6692 minrec=74.4 serr=0.273 | A/L/D/R=74.4/74.7/86.5/77.6 | bouts A=10.0 L=13.4 D=5.8 R=4.1 | len A=4 L=10
+
+recorded best: (0.9, 0.5, 0.5, 0.9, 3.5) 0.6681004293450746
+recorded safe: (1.0, 0.5, 0.6, 0.9, 3.75) 0.6655413957155115

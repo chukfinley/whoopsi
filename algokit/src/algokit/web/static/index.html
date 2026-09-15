@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>algokit</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>algokit</h1>
+  <div class="tabs">
+    <button id="tab-day" class="active" type="button">Day</button>
+    <button id="tab-summary" type="button">Summary</button>
+    <button id="tab-research" type="button">Research</button>
+  </div>
+  <div id="meta" class="coverage">loading…</div>
+</header>
+<main>
+  <nav>
+    <div class="navhead">
+      <button id="prev" type="button" title="previous day">&lsaquo;</button>
+      <span id="daycount" class="muted"></span>
+      <button id="next" type="button" title="next day">&rsaquo;</button>
+    </div>
+    <input id="filter" type="search" placeholder="filter days…" autocomplete="off">
+    <div id="days" class="daylist"></div>
+    <div class="picker">
+      <div class="pickhead">show <button id="pick-all" type="button">all</button></div>
+      <div id="picks"></div>
+    </div>
+  </nav>
+  <section id="panel"><div class="empty">loading…</div></section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

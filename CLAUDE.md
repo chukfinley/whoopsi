@@ -32,6 +32,7 @@ Legal basis: EU Directive 2009/24/EC Article 6 + German UrhG §69e (reverse engi
 | **[firmware/README.md](firmware/README.md)** | Firmware RE toolkit, .zbin format, analysis pipeline |
 | **[firmware/WHOOP_FIRMWARE_REPORT.md](firmware/WHOOP_FIRMWARE_REPORT.md)** | German-language firmware architecture report |
 | **[algorithms/CLAUDE.md](algorithms/CLAUDE.md)** | Algorithm-specific notes |
+| **[docs/ALGOKIT.md](docs/ALGOKIT.md)** | `algokit/` — clean toolkit: one core, one package per algorithm, web UI |
 | **[app/CLAUDE.md](apps/app/CLAUDE.md)** | Flutter app architecture (Provider, go_router, BLE) |
 
 ---
