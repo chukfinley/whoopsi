@@ -1139,5 +1139,705 @@
   },
   "notes": "Present and future only, no past at all.",
   "ts": 1789466797.2527063
+ },
+ {
+  "experiment": "shape:core8_out_mild",
+  "hypothesis": "Reach beyond +-8 helps light/deep/REM but drowns short wake bouts; a milder outrigger set, or a heavier wake weight, should keep the gain without the cost.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    -24,
+    -16,
+    16,
+    24
+   ],
+   "n_offsets": 21
+  },
+  "result": {
+   "acc": 0.7956827048114434,
+   "kappa": 0.6860568352626772,
+   "recall": {
+    "awake": 0.7031842304776346,
+    "light": 0.8186644884623239,
+    "deep": 0.8450893950526573,
+    "rem": 0.720029784065525
+   },
+   "min_recall": 0.7031842304776346,
+   "n_features": 128,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "Only two outrigger pairs, reach 24 min.",
+  "ts": 1789466879.8624344
+ },
+ {
+  "experiment": "shape:core8_out_mid",
+  "hypothesis": "Reach beyond +-8 helps light/deep/REM but drowns short wake bouts; a milder outrigger set, or a heavier wake weight, should keep the gain without the cost.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    -40,
+    -24,
+    -16,
+    16,
+    24,
+    40
+   ],
+   "n_offsets": 23
+  },
+  "result": {
+   "acc": 0.7960728218465539,
+   "kappa": 0.6860570908981711,
+   "recall": {
+    "awake": 0.6986353297952995,
+    "light": 0.8198386767408617,
+    "deep": 0.8477834925300024,
+    "rem": 0.7177959791511541
+   },
+   "min_recall": 0.6986353297952995,
+   "n_features": 140,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "Three outrigger pairs, reach 40 min.",
+  "ts": 1789466923.7365632
+ },
+ {
+  "experiment": "shape:core12_out_hour",
+  "hypothesis": "Reach beyond +-8 helps light/deep/REM but drowns short wake bouts; a milder outrigger set, or a heavier wake weight, should keep the gain without the cost.",
+  "config": {
+   "offsets": [
+    -12,
+    -11,
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    -60,
+    -40,
+    -24,
+    24,
+    40,
+    60
+   ],
+   "n_offsets": 31
+  },
+  "result": {
+   "acc": 0.7989856957087126,
+   "kappa": 0.6895133678995019,
+   "recall": {
+    "awake": 0.6728582259287339,
+    "light": 0.8264243414335307,
+    "deep": 0.8470487386725447,
+    "rem": 0.7248696947133284
+   },
+   "min_recall": 0.6728582259287339,
+   "n_features": 188,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "Wider dense core, same one-hour reach.",
+  "ts": 1789466990.2962859
+ },
+ {
+  "experiment": "shape:out_hour_wake4",
+  "hypothesis": "Reach beyond +-8 helps light/deep/REM but drowns short wake bouts; a milder outrigger set, or a heavier wake weight, should keep the gain without the cost.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    -60,
+    -40,
+    -25,
+    -16,
+    16,
+    25,
+    40,
+    60
+   ],
+   "n_offsets": 25,
+   "wake_weight": 4.0
+  },
+  "result": {
+   "acc": 0.7955266579973992,
+   "kappa": 0.6859491413096561,
+   "recall": {
+    "awake": 0.7001516300227445,
+    "light": 0.8163161119052481,
+    "deep": 0.8498652951261327,
+    "rem": 0.7211466865227103
+   },
+   "min_recall": 0.7001516300227445,
+   "n_features": 152,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "core8_out_hour shape at wake_weight 4 instead of the reference 3.0. NOT a shape-only comparison.",
+  "ts": 1789467040.7397046
+ },
+ {
+  "experiment": "shape:out_hour_wake5",
+  "hypothesis": "Reach beyond +-8 helps light/deep/REM but drowns short wake bouts; a milder outrigger set, or a heavier wake weight, should keep the gain without the cost.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    -60,
+    -40,
+    -25,
+    -16,
+    16,
+    25,
+    40,
+    60
+   ],
+   "n_offsets": 25,
+   "wake_weight": 5.0
+  },
+  "result": {
+   "acc": 0.7927178153446034,
+   "kappa": 0.6829624458174097,
+   "recall": {
+    "awake": 0.7282031842304776,
+    "light": 0.8104962221768429,
+    "deep": 0.8494979181974038,
+    "rem": 0.7130801687763713
+   },
+   "min_recall": 0.7130801687763713,
+   "n_features": 152,
+   "beats_context_ref": false,
+   "beats_shipped": true
+  },
+  "notes": "core8_out_hour shape at wake_weight 5 instead of the reference 3.0. NOT a shape-only comparison.",
+  "ts": 1789467081.7123904
+ },
+ {
+  "experiment": "shape:out_hour_wake6",
+  "hypothesis": "Reach beyond +-8 helps light/deep/REM but drowns short wake bouts; a milder outrigger set, or a heavier wake weight, should keep the gain without the cost.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    -60,
+    -40,
+    -25,
+    -16,
+    16,
+    25,
+    40,
+    60
+   ],
+   "n_offsets": 25,
+   "wake_weight": 6.0
+  },
+  "result": {
+   "acc": 0.78629388816645,
+   "kappa": 0.6752974646915868,
+   "recall": {
+    "awake": 0.7536012130401819,
+    "light": 0.7965080661629569,
+    "deep": 0.8493754592211609,
+    "rem": 0.7082402581285678
+   },
+   "min_recall": 0.7082402581285678,
+   "n_features": 152,
+   "beats_context_ref": false,
+   "beats_shipped": true
+  },
+  "notes": "core8_out_hour shape at wake_weight 6 instead of the reference 3.0. NOT a shape-only comparison.",
+  "ts": 1789467116.5025682
+ },
+ {
+  "experiment": "shape:ref_dense8_seed0",
+  "hypothesis": "A +0.0042 kappa gain must clear the seed-to-seed spread before it counts as a win.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "n_offsets": 17,
+   "model_kwargs": {
+    "random_state": 0
+   }
+  },
+  "result": {
+   "acc": 0.7946944083224967,
+   "kappa": 0.6860470982053251,
+   "recall": {
+    "awake": 0.7308567096285065,
+    "light": 0.8118235654482336,
+    "deep": 0.8465589027675728,
+    "rem": 0.7213948870687515
+   },
+   "min_recall": 0.7213948870687515,
+   "n_features": 104,
+   "beats_context_ref": false,
+   "beats_shipped": true
+  },
+  "notes": "Seed 0 of the stability check.",
+  "ts": 1789467168.1246655
+ },
+ {
+  "experiment": "shape:ref_dense8_seed1",
+  "hypothesis": "A +0.0042 kappa gain must clear the seed-to-seed spread before it counts as a win.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "n_offsets": 17,
+   "model_kwargs": {
+    "random_state": 1
+   }
+  },
+  "result": {
+   "acc": 0.7939141742522757,
+   "kappa": 0.6846838492924461,
+   "recall": {
+    "awake": 0.7266868840030326,
+    "light": 0.8119256687768022,
+    "deep": 0.8493754592211609,
+    "rem": 0.7159344750558452
+   },
+   "min_recall": 0.7159344750558452,
+   "n_features": 104,
+   "beats_context_ref": false,
+   "beats_shipped": true
+  },
+  "notes": "Seed 1 of the stability check.",
+  "ts": 1789467191.5077124
+ },
+ {
+  "experiment": "shape:ref_dense8_seed2",
+  "hypothesis": "A +0.0042 kappa gain must clear the seed-to-seed spread before it counts as a win.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "n_offsets": 17,
+   "model_kwargs": {
+    "random_state": 2
+   }
+  },
+  "result": {
+   "acc": 0.7934200260078024,
+   "kappa": 0.6841216661481571,
+   "recall": {
+    "awake": 0.7259287338893101,
+    "light": 0.8103941188482745,
+    "deep": 0.8512123438648053,
+    "rem": 0.7156862745098039
+   },
+   "min_recall": 0.7156862745098039,
+   "n_features": 104,
+   "beats_context_ref": false,
+   "beats_shipped": true
+  },
+  "notes": "Seed 2 of the stability check.",
+  "ts": 1789467212.5930274
+ },
+ {
+  "experiment": "shape:core8_out_hour_seed0",
+  "hypothesis": "A +0.0042 kappa gain must clear the seed-to-seed spread before it counts as a win.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    -60,
+    -40,
+    -25,
+    -16,
+    16,
+    25,
+    40,
+    60
+   ],
+   "n_offsets": 25,
+   "model_kwargs": {
+    "random_state": 0
+   }
+  },
+  "result": {
+   "acc": 0.7992977893368011,
+   "kappa": 0.6901818850482816,
+   "recall": {
+    "awake": 0.6770280515542078,
+    "light": 0.8256075148049826,
+    "deep": 0.8504775900073476,
+    "rem": 0.7235045917101017
+   },
+   "min_recall": 0.6770280515542078,
+   "n_features": 152,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "Seed 0 of the stability check.",
+  "ts": 1789467264.8248155
+ },
+ {
+  "experiment": "shape:core8_out_hour_seed1",
+  "hypothesis": "A +0.0042 kappa gain must clear the seed-to-seed spread before it counts as a win.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    -60,
+    -40,
+    -25,
+    -16,
+    16,
+    25,
+    40,
+    60
+   ],
+   "n_offsets": 25,
+   "model_kwargs": {
+    "random_state": 1
+   }
+  },
+  "result": {
+   "acc": 0.7957867360208063,
+   "kappa": 0.6847361204234685,
+   "recall": {
+    "awake": 0.6702047005307051,
+    "light": 0.8239738615478864,
+    "deep": 0.8498652951261327,
+    "rem": 0.7135765698684537
+   },
+   "min_recall": 0.6702047005307051,
+   "n_features": 152,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "Seed 1 of the stability check.",
+  "ts": 1789467309.0078247
+ },
+ {
+  "experiment": "shape:core8_out_hour_seed2",
+  "hypothesis": "A +0.0042 kappa gain must clear the seed-to-seed spread before it counts as a win.",
+  "config": {
+   "offsets": [
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    -60,
+    -40,
+    -25,
+    -16,
+    16,
+    25,
+    40,
+    60
+   ],
+   "n_offsets": 25,
+   "model_kwargs": {
+    "random_state": 2
+   }
+  },
+  "result": {
+   "acc": 0.7970871261378414,
+   "kappa": 0.6870183386613172,
+   "recall": {
+    "awake": 0.6709628506444276,
+    "light": 0.8227486216050643,
+    "deep": 0.8532941464609356,
+    "rem": 0.7190369818813601
+   },
+   "min_recall": 0.6709628506444276,
+   "n_features": 152,
+   "beats_context_ref": true,
+   "beats_shipped": true
+  },
+  "notes": "Seed 2 of the stability check.",
+  "ts": 1789467368.6981578
+ },
+ {
+  "experiment": "shape:seed_stability",
+  "hypothesis": "A +0.0042 kappa gain must clear the seed-to-seed spread before it counts as a win.",
+  "config": {
+   "shapes": {
+    "ref_dense8": [
+     -8,
+     -7,
+     -6,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "core8_out_hour": [
+     -8,
+     -7,
+     -6,
+     -5,
+     -4,
+     -3,
+     -2,
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     -60,
+     -40,
+     -25,
+     -16,
+     16,
+     25,
+     40,
+     60
+    ]
+   },
+   "seeds": [
+    0,
+    1,
+    2
+   ]
+  },
+  "result": {
+   "delta_acc": 0.0033810143042913854,
+   "delta_kappa": 0.0023612434957130946,
+   "delta_min_recall": -0.04494001130168668,
+   "max_kappa_seed_spread": 0.0022329078743127196,
+   "acc": {
+    "ref_dense8": [
+     0.7946944083224967,
+     0.7939141742522757,
+     0.7934200260078024
+    ],
+    "core8_out_hour": [
+     0.7992977893368011,
+     0.7957867360208063,
+     0.7970871261378414
+    ]
+   },
+   "kappa": {
+    "ref_dense8": [
+     0.6860470982053251,
+     0.6846838492924461,
+     0.6841216661481571
+    ],
+    "core8_out_hour": [
+     0.6901818850482816,
+     0.6847361204234685,
+     0.6870183386613172
+    ]
+   },
+   "min_recall": {
+    "ref_dense8": [
+     0.7213948870687515,
+     0.7159344750558452,
+     0.7156862745098039
+    ],
+    "core8_out_hour": [
+     0.6770280515542078,
+     0.6702047005307051,
+     0.6709628506444276
+    ]
+   }
+  },
+  "notes": "Three-seed check of the one shape that beat the +-8 reference.",
+  "ts": 1789467368.701055
  }
 ]

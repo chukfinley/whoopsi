@@ -287,6 +287,24 @@ rather than a leak artefact. A Viterbi over the context posteriors scores
 higher on accuracy (80.73%) but collapses wake recall to 59.9%; no
 configuration in that family holds the weakest stage.
 
+**The +-8 context window is already the right shape.** Thirty window shapes
+tested: wider, narrower, asymmetric, sparse multi-scale, and dense cores with
+outriggers. The best candidate looked like +0.46pp, but re-scoring both shapes
+at three seeds put the kappa gain at +0.0024 against a seed spread of 0.0022 —
+inside the noise, while its 4.5pp loss on the weakest stage was consistent.
+
+Behind that sits a monotonic trade-off that is *not* noise: every shape reaching
+past +-8 improves light, deep and REM, and pays for all of it in wake alone
+(recall 73.1 -> 70.3 -> 68.6 -> 67.7 -> 66.7 as reach grows). Ranked by kappa
+the results are ranked by reach; ranked by weakest stage they are ranked in
+reverse. Raising the wake weight to buy it back trades kappa one-for-one.
+
+So the usable information lives within about +-8 minutes and is saturated
+there. Cycle-scale offsets (45-120 min) carry no signal — they only supply a
+stage prior that smooths the hypnogram, which flatters the three slow stages and
+erases the short arousals that make wake hard. The window must be two-sided:
+past-only scores 0.6506 and future-only 0.6432 against 0.6860.
+
 **Sharpness augmentation buys robustness for 0.5pp.** Training the stacker on
 posteriors at randomly varying temperature makes it nearly invariant to the
 train/serve skew: 78.94 / 78.93 / 79.05 at T = 1.0 / 0.6 / 0.4, where plain

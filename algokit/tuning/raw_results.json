@@ -573,5 +573,393 @@
   "n_features": 120,
   "beats_context_ref": true,
   "beats_shipped": true
+ },
+ {
+  "spec": "fam:move,gyro,hrv",
+  "mode": "full",
+  "config": {
+   "extra": "families move+gyro+hrv",
+   "families": [
+    "move",
+    "gyro",
+    "hrv"
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var",
+    "gyro_mean",
+    "gyro_std",
+    "gyro_max",
+    "rmssd",
+    "sdnn",
+    "pnn50",
+    "pnn20",
+    "rr_mean",
+    "rr_std",
+    "rr_trend",
+    "lf_hf",
+    "hrv_available",
+    "rr_cv",
+    "rr_entropy",
+    "sd1",
+    "sd2",
+    "sd1_sd2_ratio",
+    "rr_sampen",
+    "vlf_power",
+    "lf_power_abs",
+    "hf_power_abs",
+    "total_power"
+   ],
+   "mode": "full",
+   "random_state": 0
+  },
+  "secs": 66.9657347202301,
+  "acc": 0.7992717815344603,
+  "kappa": 0.6913988617614764,
+  "recall": {
+   "awake": 0.7175890826383624,
+   "light": 0.8208597100265469,
+   "deep": 0.8507225079598335,
+   "rem": 0.7213948870687515
+  },
+  "min_recall": 0.7175890826383624,
+  "n_features": 139,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:move,gyro,hrv,spo2,hr",
+  "mode": "full",
+  "config": {
+   "extra": "families move+gyro+hrv+spo2+hr",
+   "families": [
+    "move",
+    "gyro",
+    "hrv",
+    "spo2",
+    "hr"
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var",
+    "gyro_mean",
+    "gyro_std",
+    "gyro_max",
+    "rmssd",
+    "sdnn",
+    "pnn50",
+    "pnn20",
+    "rr_mean",
+    "rr_std",
+    "rr_trend",
+    "lf_hf",
+    "hrv_available",
+    "rr_cv",
+    "rr_entropy",
+    "sd1",
+    "sd2",
+    "sd1_sd2_ratio",
+    "rr_sampen",
+    "vlf_power",
+    "lf_power_abs",
+    "hf_power_abs",
+    "total_power",
+    "spo2_mean",
+    "spo2_min",
+    "spo2_std",
+    "spo2_range",
+    "hr_mean",
+    "hr_median",
+    "hr_std",
+    "hr_iqr",
+    "hr_min",
+    "hr_max",
+    "hr_p10",
+    "hr_p90",
+    "hr_above_rhr",
+    "hr_trend",
+    "hr_range",
+    "hr_masd",
+    "hr_skewness",
+    "hr_kurtosis",
+    "hr_entropy",
+    "hr_accel",
+    "hr_cv",
+    "hr_range_norm"
+   ],
+   "mode": "full",
+   "random_state": 0
+  },
+  "secs": 81.62700414657593,
+  "acc": 0.8014564369310794,
+  "kappa": 0.6942703771001325,
+  "recall": {
+   "awake": 0.7119029567854435,
+   "light": 0.824892791505003,
+   "deep": 0.852069556698506,
+   "rem": 0.722511789525937
+  },
+  "min_recall": 0.7119029567854435,
+  "n_features": 161,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "ctx:move,gyro:pm8",
+  "mode": "full",
+  "config": {
+   "extra": "families move+gyro at offsets pm8",
+   "families": [
+    "move",
+    "gyro"
+   ],
+   "raw_offsets": [
+    -8,
+    -4,
+    0,
+    4,
+    8
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var",
+    "gyro_mean",
+    "gyro_std",
+    "gyro_max"
+   ],
+   "mode": "full",
+   "random_state": 0
+  },
+  "secs": 113.91681694984436,
+  "acc": 0.7978933680104031,
+  "kappa": 0.6880334132803334,
+  "recall": {
+   "awake": 0.6819560272934041,
+   "light": 0.8245864815192975,
+   "deep": 0.8542738182708792,
+   "rem": 0.7138247704144949
+  },
+  "min_recall": 0.6819560272934041,
+  "n_features": 184,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "ctx:move,gyro:pm16",
+  "mode": "full",
+  "config": {
+   "extra": "families move+gyro at offsets pm16",
+   "families": [
+    "move",
+    "gyro"
+   ],
+   "raw_offsets": [
+    -16,
+    -8,
+    -3,
+    0,
+    3,
+    8,
+    16
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var",
+    "gyro_mean",
+    "gyro_std",
+    "gyro_max"
+   ],
+   "mode": "full",
+   "random_state": 0
+  },
+  "secs": 124.15319347381592,
+  "acc": 0.7970611183355006,
+  "kappa": 0.6862363353743504,
+  "recall": {
+   "awake": 0.6717210007581501,
+   "light": 0.8261690831121095,
+   "deep": 0.8553759490570659,
+   "rem": 0.7082402581285678
+  },
+  "min_recall": 0.6717210007581501,
+  "n_features": 216,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "ref^1",
+  "mode": "full",
+  "config": {
+   "extra": "none",
+   "mode": "full",
+   "random_state": 1
+  },
+  "secs": 43.23263478279114,
+  "acc": 0.7939141742522757,
+  "kappa": 0.6846838492924461,
+  "recall": {
+   "awake": 0.7266868840030326,
+   "light": 0.8119256687768022,
+   "deep": 0.8493754592211609,
+   "rem": 0.7159344750558452
+  },
+  "min_recall": 0.7159344750558452,
+  "n_features": 104,
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ {
+  "spec": "ref^2",
+  "mode": "full",
+  "config": {
+   "extra": "none",
+   "mode": "full",
+   "random_state": 2
+  },
+  "secs": 40.19240999221802,
+  "acc": 0.7934200260078024,
+  "kappa": 0.6841216661481571,
+  "recall": {
+   "awake": 0.7259287338893101,
+   "light": 0.8103941188482745,
+   "deep": 0.8512123438648053,
+   "rem": 0.7156862745098039
+  },
+  "min_recall": 0.7156862745098039,
+  "n_features": 104,
+  "beats_context_ref": false,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:move,gyro^1",
+  "mode": "full",
+  "config": {
+   "extra": "families move+gyro",
+   "families": [
+    "move",
+    "gyro"
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var",
+    "gyro_mean",
+    "gyro_std",
+    "gyro_max"
+   ],
+   "mode": "full",
+   "random_state": 1
+  },
+  "secs": 45.56070351600647,
+  "acc": 0.7958647594278283,
+  "kappa": 0.6861159565098822,
+  "recall": {
+   "awake": 0.7088703563305534,
+   "light": 0.8180008168266285,
+   "deep": 0.849130541268675,
+   "rem": 0.7165549764209481
+  },
+  "min_recall": 0.7088703563305534,
+  "n_features": 120,
+  "beats_context_ref": true,
+  "beats_shipped": true
+ },
+ {
+  "spec": "fam:move,gyro^2",
+  "mode": "full",
+  "config": {
+   "extra": "families move+gyro",
+   "families": [
+    "move",
+    "gyro"
+   ],
+   "names": [
+    "mv_mean",
+    "mv_std",
+    "mv_max",
+    "mv_p90",
+    "mv_p95",
+    "mv_energy",
+    "mv_zcr",
+    "mv_active_frac",
+    "mv_burst_count",
+    "acc_x_std",
+    "acc_y_std",
+    "acc_mag_std",
+    "acc_z_var",
+    "gyro_mean",
+    "gyro_std",
+    "gyro_max"
+   ],
+   "mode": "full",
+   "random_state": 2
+  },
+  "secs": 48.68015718460083,
+  "acc": 0.7955526657997399,
+  "kappa": 0.6858963896903412,
+  "recall": {
+   "awake": 0.7153146322971948,
+   "light": 0.8173371451909333,
+   "deep": 0.8485182463874602,
+   "rem": 0.7151898734177216
+  },
+  "min_recall": 0.7151898734177216,
+  "n_features": 120,
+  "beats_context_ref": true,
+  "beats_shipped": true
  }
 ]
