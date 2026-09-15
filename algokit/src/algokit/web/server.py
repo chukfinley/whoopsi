@@ -70,10 +70,21 @@ class Handler(BaseHTTPRequestHandler):
                     return json.loads(f.read_text())
                 except json.JSONDecodeError:
                     return []   # a worker may be mid-write; empty beats a 500
+            def score(row, field):
+                """Sort key that survives whatever a worker actually wrote.
+
+                These files are appended to by parallel workers, and at least
+                one recorded a nested object where a number was expected. A
+                malformed row should sort last, not take the whole endpoint
+                down with a TypeError.
+                """
+                v = (row.get("result") or {}).get(field)
+                return -v if isinstance(v, (int, float)) else 9e9
+
             rows = load(LEADERBOARD)
-            rows.sort(key=lambda r: -r.get("result", {}).get("objective", -9e9))
+            rows.sort(key=lambda r: score(r, "objective"))
             ctx = load(CTX_LEADERBOARD)
-            ctx.sort(key=lambda r: -r.get("result", {}).get("acc", -9e9))
+            ctx.sort(key=lambda r: score(r, "acc"))
             return self._json({"rows": rows, "ctx": ctx})
         if path.startswith("/data/day/"):
             return self._file(WEB_DIR / "day" / Path(path).name, WEB_DIR)
