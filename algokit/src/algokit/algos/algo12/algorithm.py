@@ -25,9 +25,15 @@ from ...core.registry import register
 from ...core.types import Hypnogram, NightInput, Stage
 
 ALGO12_DIR = REPO_ROOT / "algorithms" / "algo12_seq"
-# algo12 emits 0=awake, 1=light, 2=deep, 3=rem per 2-minute window
+# algo12 emits 0=awake, 1=light, 2=deep, 3=rem.
+#
+# Its windows are WINDOW_SEC=120 wide but step STRIDE_SEC=60, so they overlap
+# and a prediction lands every 60 seconds, not every 120. Binning them at 120
+# collapses each pair onto one slot and silently discards half the timeline —
+# which hurts wake most, since half of Whoop's wake bouts are a single minute
+# long. The epoch here is the STRIDE, not the window width.
 PHASE: dict[int, Stage] = {0: "wake", 1: "light", 2: "deep", 3: "rem"}
-WINDOW_S = 120
+WINDOW_S = 60
 
 
 def _ensure_path() -> None:

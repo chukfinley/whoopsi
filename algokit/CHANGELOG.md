@@ -213,6 +213,28 @@ A is recorded on the leaderboard as `rem_protected` and is one file edit away
 (`tuning/best_config.json`) for anyone who would rather have the +0.72pp of
 accuracy and leave the picture alone.
 
+### The epoch bug, and what it was hiding
+
+`algo12`'s windows are `WINDOW_SEC=120` wide but step `STRIDE_SEC=60`, so they
+overlap and a prediction lands every 60 seconds. The adapter binned them at 120,
+which put each consecutive pair in the same slot and discarded half the
+timeline. Every end-to-end number measured before this fix carried that
+handicap.
+
+| | before | after |
+|---|---|---|
+| algo12 | 75.47% / kappa 0.650 / wake 81% | **77.21% / 0.675 / wake 88%** |
+| algo12_tuned | 75.60% / kappa 0.653 / wake 81% | **77.75% / 0.683 / wake 89%** |
+
+Wake gains the most, which is what the bout-length measurement predicted: half
+of Whoop's wake bouts last a single minute, and 25.9% of all wake time sits in
+bouts shorter than four minutes. At a 120 s epoch those are unrepresentable.
+
+This single fix is worth more than the entire decoder search, and it was damage
+rather than discovery — the honest baseline was always 77.2%, not 75.5%. The
+lesson is that the end-to-end path deserved a resolution check before any of
+its numbers were trusted.
+
 ### Fixed during the research
 
 - **Batched Viterbi** (`tuning/fast.py`). The per-night loop ran the same
