@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep v3 — WHOOP Staging Vergleich</title>
+<style>
+:root{
+  --bg:#0d1117; --panel:#161c24; --panel2:#1c242e; --line:#2a3441; --tx:#e8edf3; --mut:#91a0b3;
+  --wake:#f07167; --light:#58a6d6; --deep:#3b4cc0; --rem:#9b6bd6; --good:#39d98a; --warn:#f2b84b; --bad:#ef5b6b;
+}
+*{box-sizing:border-box} html,body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:26px 32px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;align-items:flex-end;flex-wrap:wrap}
+h1{margin:0;font-size:24px;letter-spacing:-.02em} .sub{color:var(--mut);margin-top:5px;max-width:760px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;padding:18px 32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card .lbl{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.card .big{font-size:28px;font-weight:700;margin-top:4px;letter-spacing:-.02em}
+.card .note{color:var(--mut);font-size:12px;margin-top:2px}
+.good{color:var(--good)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+.layout{display:grid;grid-template-columns:360px 1fr;gap:18px;padding:0 32px 32px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tools{padding:12px;display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+button{background:var(--panel2);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit}
+button:hover{border-color:#46576b} button.active{background:#24364b;border-color:#4b6a8d;color:#fff}
+input[type=search]{background:var(--panel2);border:1px solid var(--line);border-radius:8px;color:var(--tx);padding:7px 10px;flex:1;min-width:120px;font:inherit}
+.nights{max-height:calc(100vh - 260px);overflow:auto}
+.nrow{display:grid;grid-template-columns:1fr 64px 62px;gap:8px;padding:9px 12px;border-bottom:1px solid #202833;cursor:pointer;align-items:center}
+.nrow:hover{background:#1a2330}.nrow.sel{background:#203044;border-left:3px solid var(--light);padding-left:9px}
+.nrow .d{font-weight:600}.nrow .m{text-align:right;font-variant-numeric:tabular-nums}
+.badge{font-size:10px;padding:2px 6px;border-radius:99px;background:#2b3d52;color:#b9d3ef;margin-left:6px;vertical-align:1px}
+.badge.hold{background:#3a2f16;color:#f2cf85}
+.detail{padding:18px 20px}
+.dhead{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start;margin-bottom:8px}
+.dtitle{font-size:20px;font-weight:700}.dmeta{color:var(--mut);font-size:12px;margin-top:3px}
+.kpis{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 12px}
+.kpi{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:105px}
+.kpi .n{font-weight:700;font-size:17px}.kpi .t{font-size:11px;color:var(--mut)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--mut);font-size:12px;margin-bottom:8px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+.chartwrap{position:relative;background:#0b1017;border:1px solid var(--line);border-radius:10px;padding:10px 8px 4px;margin-bottom:10px}
+canvas{width:100%;height:auto;display:block}
+.tracklabel{font-size:11px;color:var(--mut);padding:3px 6px 0;text-transform:uppercase;letter-spacing:.06em}
+.cm{display:grid;grid-template-columns:80px repeat(4,44px);gap:3px;margin-top:8px;font-size:11px;width:max-content}
+.cm div{padding:4px;text-align:center;border-radius:5px;background:var(--panel2)}
+.cm .hd{color:var(--mut);background:transparent}.cm .diag{background:#173b2d;color:#8ff0bd}
+.tip{position:fixed;pointer-events:none;background:#0b1017ee;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;display:none;z-index:10;white-space:pre-line;box-shadow:0 8px 24px #0008}
+.audit{padding:0 32px 40px;color:var(--mut);font-size:13px;max-width:1200px}
+.audit h2{color:var(--tx);font-size:16px;margin:22px 0 6px}
+table{width:100%;border-collapse:collapse;margin-top:8px} th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);font-size:12px}
+th{color:var(--mut);font-weight:600} td.num{font-variant-numeric:tabular-nums}
+.small{font-size:12px;color:var(--mut)}
+a{color:#7ab8ff}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Sleep v3 — neuer Schlafphasen-Algorithmus vs. WHOOP</h1>
+    <div class="sub">Rohdaten → 385 Fenster-Features (1 Hz, alle RR-Intervalle, rawHex-Optikbytes) + 417 Kontext-Features → HGB + BiGRU · 78 Nächte, 38.450 Minutenfenster · Bewertung gegen WHOOP-Hypnogramm</div>
+  </div>
+  <div class="small">Letzte 15 Nächte = echter Forward-Holdout (nie zum Trainieren)</div>
+</header>
+
+<div class="cards" id="cards"></div>
+
+<div class="layout">
+  <div class="panel">
+    <div class="tools">
+      <button id="fAll" class="active" onclick="setFilter('all')">Alle</button>
+      <button id="fHold" onclick="setFilter('hold')">Holdout</button>
+      <button id="fLow" onclick="setFilter('low')">Schwächste</button>
+      <input id="q" type="search" placeholder="Datum filtern…" oninput="renderList()">
+    </div>
+    <div class="nights" id="nights"></div>
+  </div>
+  <div class="panel">
+    <div class="detail" id="detail"></div>
+  </div>
+</div>
+
+<section class="audit">
+  <h2>Was geändert wurde</h2>
+  <table>
+    <tr><th>Fehler im alten Code</th><th>Wirkung</th><th>Fix</th></tr>
+    <tr><td><code>stress_mean</code> aus WHOOP-Cloud-Stresskurve</td><td>Trainings-Leak; beim Scoring konstant 1.0</td><td>entfernt</td></tr>
+    <tr><td>optische Features (PPG, red/ir, signal_conf) beim Scoring vergessen</td><td>Trainingsfeatures beim Scoring 0/NaN</td><td>rawHex auch beim Scoring dekodieren</td></tr>
+    <tr><td><code>df.iloc[::2]</code> bei 1-Hz-Daten</td><td>halbe Stichproben und halbe RR-Intervalle gelöscht</td><td>volles 1 Hz</td></tr>
+    <tr><td>nur <code>rr1Ms</code></td><td>rr2/rr3 ignoriert</td><td>alle RR-Intervalle</td></tr>
+    <tr><td>92-Byte-Pakete (184 Hex) falsch geparst</td><td>Müll-RR/Accel in Features</td><td>gefiltert</td></tr>
+    <tr><td>82,42 % / κ 0,742 im Cache</td><td>in-sample, nicht out-of-fold</td><td>ehrliche OOF/Forward-Zahlen</td></tr>
+  </table>
+  <h2>Ergebnis (Minuten-Genauigkeit gegen WHOOP)</h2>
+  <table id="sumtab"></table>
+  <p class="small">Hinweis: Labels sind WHOOP-eigene Hypnogramme, kein Schlaflabor. Die letzten 15 Nächte (12.–27.05.2026) wurden nie trainiert. „Alt“ = früheres algo12_ctx-Kontextmodell (OOF).</p>
+</section>
+
+<div class="tip" id="tip"></div>
+
+<script>
+let D, filter='all', selected=null;
+const COL={W:'#f07167', L:'#58a6d6', D:'#3b4cc0', R:'#9b6bd6'};
+const STAGE_NAME={W:'Wach',L:'Leicht',D:'Tief',R:'REM'};
+const STAGE_IDX={W:0,L:1,D:2,R:3};
+fetch('data.json').then(r=>r.json()).then(d=>{D=d; init();});
+
+function pct(x){return (x*100).toFixed(2)+' %';}
+function fmtK(x){return x.toFixed(4);}
+function init(){
+  const s=D.summary;
+  document.getElementById('cards').innerHTML = `
+    <div class="card"><div class="lbl">Neu · HGB+GRU · OOF</div><div class="big good">${s.new_oof.acc.toFixed(2)} %</div><div class="note">κ ${fmtK(s.new_oof.kappa)} · schwächste Klasse ${s.new_oof.min_recall} %</div></div>
+    <div class="card"><div class="lbl">Neu · Forward Holdout (15 Nächte)</div><div class="big good">${s.hgb_hold.acc.toFixed(2)} %</div><div class="note">κ ${fmtK(s.hgb_hold.kappa)} · 7.788 Minuten</div></div>
+    <div class="card"><div class="lbl">Alt · algo12_ctx · OOF</div><div class="big">${s.old_oof.acc.toFixed(2)} %</div><div class="note">κ ${fmtK(s.old_oof.kappa)}</div></div>
+    <div class="card"><div class="lbl">Verbesserung</div><div class="big good">+${(s.new_oof.acc-s.old_oof.acc).toFixed(2)} pp</div><div class="note">κ +${(s.new_oof.kappa-s.old_oof.kappa).toFixed(3)} · OOF 5-fold by night</div></div>
+    <div class="card"><div class="lbl">Nächte / Fenster</div><div class="big">${s.nights}</div><div class="note">${s.windows.toLocaleString('de-DE')} × 60-s-Epochen</div></div>`;
+  document.getElementById('sumtab').innerHTML = `
+    <tr><th>Modell</th><th>Test</th><th>Genauigkeit</th><th>Kappa</th><th>min. Recall</th></tr>
+    <tr><td>Alt: algo12_ctx (Kontext)</td><td>5-fold OOF</td><td class="num">${s.old_oof.acc.toFixed(2)} %</td><td class="num">${s.old_oof.kappa.toFixed(4)}</td><td>–</td></tr>
+    <tr><td>Neu: HGB</td><td>5-fold OOF</td><td class="num">${s.hgb_oof.acc.toFixed(2)} %</td><td class="num">${s.hgb_oof.kappa.toFixed(4)}</td><td class="num">${s.hgb_oof.min_recall} %</td></tr>
+    <tr><td>Neu: BiGRU</td><td>5-fold OOF</td><td class="num">${s.seq_oof.acc.toFixed(2)} %</td><td class="num">${s.seq_oof.kappa.toFixed(4)}</td><td class="num">${s.seq_oof.min_recall} %</td></tr>
+    <tr><td><b>Neu: HGB+GRU</b></td><td><b>5-fold OOF</b></td><td class="num"><b>${s.new_oof.acc.toFixed(2)} %</b></td><td class="num"><b>${s.new_oof.kappa.toFixed(4)}</b></td><td class="num"><b>${s.new_oof.min_recall} %</b></td></tr>
+    <tr><td><b>Neu: HGB+GRU</b></td><td><b>Forward Holdout</b></td><td class="num"><b>${s.hgb_hold.acc.toFixed(2)} %</b></td><td class="num"><b>${s.hgb_hold.kappa.toFixed(4)}</b></td><td class="num"><b>${s.hgb_hold.min_recall} %</b></td></tr>`;
+  const list=[...D.nights].sort((a,b)=>a.date.localeCompare(b.date));
+  selected=list[list.length-1].date;
+  renderList(); renderDetail(selected);
+}
+function setFilter(f){filter=f; for(const id of ['fAll','fHold','fLow']) document.getElementById(id).classList.remove('active'); document.getElementById(f==='all'?'fAll':f==='hold'?'fHold':'fLow').classList.add('active'); renderList();}
+function renderList(){
+  const q=(document.getElementById('q').value||'').toLowerCase();
+  let list=[...D.nights].sort((a,b)=>a.date.localeCompare(b.date));
+  if(filter==='hold') list=list.filter(n=>n.holdout);
+  if(filter==='low') list=[...list].sort((a,b)=>a.acc.acc-b.acc.acc).slice(0,15);
+  if(q) list=list.filter(n=>n.date.includes(q));
+  const el=document.getElementById('nights');
+  el.innerHTML=list.map(n=>`<div class="nrow ${n.date===selected?'sel':''}" onclick="selectNight('${n.date}')">
+    <div><span class="d">${n.date}</span>${n.holdout?'<span class="badge hold">Holdout</span>':''}${n.hr_frac<0.6?'<span class="badge">dünne Daten</span>':''}</div>
+    <div class="m ${n.acc.acc>=85?'good':n.acc.acc<75?'bad':''}">${n.acc.acc.toFixed(1)} %</div>
+    <div class="m small">${n.acc.kappa==null?'':n.acc.kappa.toFixed(3)}</div></div>`).join('');
+}
+function selectNight(d){selected=d; renderList(); renderDetail(d);}
+function renderDetail(date){
+  const n=D.nights.find(x=>x.date===date); if(!n) return;
+  const s=D.summary;
+  const cm=confusion(n.truth,n.new);
+  const stages=['W','L','D','R'];
+  document.getElementById('detail').innerHTML = `
+    <div class="dhead">
+      <div><div class="dtitle">${n.date} ${n.holdout?'<span class="badge hold">Forward Holdout</span>':''}</div>
+      <div class="dmeta">${n.n} Minutenfenster · Start ${new Date(n.start*1000).toISOString().slice(11,16)} UTC · HR-Coverage ${(n.hr_frac*100).toFixed(0)} %</div></div>
+      <div class="kpis">
+        <div class="kpi"><div class="n ${n.acc.acc>=85?'good':n.acc.acc<75?'bad':''}">${n.acc.acc.toFixed(1)} %</div><div class="t">Neu · Acc</div></div>
+        <div class="kpi"><div class="n">${n.acc.kappa==null?'–':n.acc.kappa.toFixed(3)}</div><div class="t">Neu · κ</div></div>
+        <div class="kpi"><div class="n ${n.old.acc>=n.acc.acc?'':''}">${n.old.acc.toFixed(1)} %</div><div class="t">Alt · Acc</div></div>
+        <div class="kpi"><div class="n">${(n.acc.acc-n.old.acc).toFixed(1)} pp</div><div class="t">Δ</div></div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--wake)"></i>Wach</span>
+      <span><i class="dot" style="background:var(--light)"></i>Leicht</span>
+      <span><i class="dot" style="background:var(--deep)"></i>Tief</span>
+      <span><i class="dot" style="background:var(--rem)"></i>REM</span>
+      <span style="margin-left:auto">Maus über Diagramm = Minute</span>
+    </div>
+    <div class="chartwrap">
+      <div class="tracklabel">WHOOP Hypnogramm</div><canvas id="cTruth" width="1400" height="120"></canvas>
+      <div class="tracklabel">Neu · HGB+GRU ${n.holdout?'(Forward Holdout)':'(OOF)'}</div><canvas id="cNew" width="1400" height="120"></canvas>
+      <div class="tracklabel">Alt · algo12_ctx (OOF)</div><canvas id="cOld" width="1400" height="120"></canvas>
+    </div>
+    <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+      <div><div class="small" style="margin-bottom:4px">Konfusionsmatrix Neu (Zeile = WHOOP)</div><div class="cm">
+        <div class="hd"></div>${stages.map(x=>`<div class="hd">${STAGE_NAME[x]}</div>`).join('')}
+        ${stages.map((r,i)=>`<div class="hd" style="text-align:left">${STAGE_NAME[r]}</div>${stages.map((c,j)=>`<div class="${i===j?'diag':''}">${cm[i][j]}</div>`).join('')}`).join('')}
+      </div></div>
+      <div class="small" style="max-width:520px;padding-top:18px">
+        <b>Neu vs. Alt:</b> ${n.acc.acc>=n.old.acc?`+${(n.acc.acc-n.old.acc).toFixed(1)} pp`:`${(n.acc.acc-n.old.acc).toFixed(1)} pp`} Genauigkeit in dieser Nacht.
+        ${n.hr_frac<0.6?'<br><b>Hinweis:</b> dünne Aufzeichnung in dieser Nacht (nur ~60 Zeilen pro 2-min-Fenster), deshalb oft schwächer.':''}
+        ${n.acc.acc>=85?'<br>Sehr gut getroffen.':''}
+      </div>
+    </div>`;
+  const spec=[['cTruth',n.truth],['cNew',n.new],['cOld',n.old_pred]];
+  for(const [id,str] of spec) drawHypno(document.getElementById(id), str);
+  bindTip();
+}
+function confusion(truth,pred){const m=[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]]; for(let i=0;i<truth.length;i++) m[STAGE_IDX[truth[i]]][STAGE_IDX[pred[i]]]++; return m;}
+function drawHypno(canvas,str){
+  const dpr=window.devicePixelRatio||1; const W=canvas.clientWidth||980, H=106;
+  canvas.width=W*dpr; canvas.height=H*dpr; const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,W,H);
+  const padL=16,padR=8,padT=8,padB=18, w=W-padL-padR;
+  const yFor={W:20,L:42,D:64,R:44}; // simple vertical lane positions (wake top, rem, light, deep)
+  const lanes={W:14,L:38,D:62,R:86};
+  ctx.strokeStyle='#253040'; ctx.lineWidth=1;
+  for(const [k,y] of Object.entries(lanes)){ctx.beginPath();ctx.moveTo(padL,y);ctx.lineTo(W-padR,y);ctx.stroke();ctx.fillStyle='#5d6b7d';ctx.font='10px system-ui';ctx.fillText(STAGE_NAME[k],2,y+3);}
+  const n=str.length; const step=w/n;
+  // draw step path for each stage lane? draw column blocks grouped runs
+  let i=0;
+  while(i<n){
+    let j=i; while(j+1<n&&str[j+1]==str[i]) j++;
+    const x0=padL+i*step, x1=padL+(j+1)*step, y=lanes[str[i]];
+    ctx.fillStyle=COL[str[i]]; ctx.fillRect(x0, y-8, Math.max(1,x1-x0), 16);
+    i=j+1;
+  }
+  // time ticks
+  ctx.fillStyle='#7c8b9d'; ctx.font='10px system-ui';
+  const dur=n; // minutes approximate
+  for(let k=0;k<=4;k++){let x=padL+w*k/4; ctx.fillRect(x,padT+88,1,4); let mins=Math.round(n*k/4); let hh=Math.floor(mins/60), mm=mins%60; ctx.fillText(`+${hh}:${String(mm).padStart(2,'0')}`,Math.min(x,W-42),H-4);}
+  canvas._geo={padL,w,n,step};
+}
+function bindTip(){
+  const tip=document.getElementById('tip');
+  document.querySelectorAll('.chartwrap canvas').forEach(cv=>{
+    cv.onmousemove=e=>{
+      const g=cv._geo; if(!g) return; const r=cv.getBoundingClientRect(); const x=e.clientX-r.left; const i=Math.max(0,Math.min(g.n-1,Math.floor((x-g.padL)/g.step)));
+      const key=cv.id; const n=D.nights.find(x=>x.date===selected); const str=key==='cTruth'?n.truth:key==='cNew'?n.new:n.old_pred;
+      const mins=i; const hh=String(Math.floor(mins/60)).padStart(2,'0'), mm=String(mins%60).padStart(2,'0');
+      tip.style.display='block'; tip.style.left=Math.min(innerWidth-170,e.clientX+12)+'px'; tip.style.top=(e.clientY+12)+'px';
+      tip.textContent=`${n.date} +${hh}:${mm}\n${key==='cTruth'?'WHOOP':key==='cNew'?'Neu':'Alt'}: ${STAGE_NAME[str[i]]}`;
+    };
+    cv.onmouseleave=()=>{tip.style.display='none';};
+  });
+}
+let rs; window.addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{if(selected)renderDetail(selected);},200);});
+</script>
+</body>
+</html>
