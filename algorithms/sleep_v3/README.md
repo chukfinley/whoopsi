@@ -62,16 +62,20 @@ that capped accuracy and created train/serve skew:
 | clean features, LGBM | 5-fold group OOF | 83.23% | 0.7415 | 74.6% |
 | clean features, GRU sequence | 5-fold group OOF | 81.32% | 0.7185 | 78.5% |
 | clean features, LGBM+GRU (w=0.35) | 5-fold group OOF | **84.07%** | **0.7558** | 77.7% |
+| clean features, HGB | GroupKFold(5) OOF | 83.50% | 0.7444 | 74.4% |
 | clean features, HGB | forward last 15 nights | 84.63% | 0.7579 | 75.2% |
 | clean features, GRU sequence | forward last 15 nights | 82.37% | 0.7300 | 78.4% |
+| **clean features, HGB+GRU (w=0.40)** | **GroupKFold(5) OOF** | **84.33%** | **0.7589** | **77.7%** |
 | **clean features, HGB+GRU (w=0.40)** | **forward last 15 nights** | **85.11%** | **0.7668** | **77.3%** |
 
 Forward holdout = last 15 nights (2026-05-12 … 2026-05-27, 7,788 windows),
 never seen in training.  OOF = GroupKFold(5) by night over 38,450 windows.
 
 Stage recall for the forward HGB+GRU ensemble: awake 81.6%, light 85.8%,
-deep 92.3%, REM 77.3%.  The old `algo12_ctx` claim was 79.85–80.15% OOF /
-κ 0.69; this is ~+4–5 pp accuracy and +0.07 kappa over it on the same target.
+deep 92.3%, REM 77.3%.  Its 5-fold OOF stage recall is awake 77.7%,
+light 85.0%, deep 90.7%, REM 78.4%.  The old `algo12_ctx` claim was
+79.85–80.15% OOF / κ 0.69; this is ~+4–5 pp accuracy and +0.07 kappa over it
+on the same target.
 
 ## Caveats
 
