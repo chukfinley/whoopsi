@@ -4,7 +4,7 @@ One wrist file per subject (left preferred) that covers the PSG night."""
 import sys, os, glob, re
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from common import save, vec_act, to_1hz_instant
+from psgfmt import save, vec_act, to_1hz_instant
 import geneactiv
 
 src, out = sys.argv[1], sys.argv[2]

@@ -5,7 +5,7 @@ the first aligned-PPG epoch (aligned_sleep_data_set/ppg) inside the raw BVP.csv 
 import sys, os, glob
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(__file__))
-from common import save, vec_act, to_1hz_instant
+from psgfmt import save, vec_act, to_1hz_instant
 import neurokit2 as nk
 
 src, out = sys.argv[1], sys.argv[2]

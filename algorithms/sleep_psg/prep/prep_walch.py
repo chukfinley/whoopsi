@@ -2,7 +2,7 @@
 import sys, glob, os
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from common import save, to_1hz_instant, vec_act
+from psgfmt import save, to_1hz_instant, vec_act
 
 src, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)

@@ -19,30 +19,45 @@ from sklearn.metrics import cohen_kappa_score, confusion_matrix
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from featurize import featurize, GROUPS, NAMES
+from featurize import featurize, featurize_cov, GROUPS, NAMES
 
 CACHE = HERE / 'data/cache.npz'
 
 
+def _cache_key(files):
+    """Content key: file name + size + mtime of every compact file, plus the featurizer source."""
+    h = hashlib.md5(open(HERE / 'featurize.py', 'rb').read())
+    for f in files:
+        st = os.stat(f); h.update(f'{os.path.basename(f)}:{st.st_size}:{int(st.st_mtime)}'.encode())
+    return h.hexdigest()
+
+
 def build_cache(force=False):
+    """Per record: X, M, y (epochs without any sensor sample set to -1), raw label count stats."""
     files = sorted(glob.glob(str(HERE / 'data/compact/*.npz')))
+    key = _cache_key(files)
     if CACHE.exists() and not force:
         c = np.load(CACHE, allow_pickle=True)
-        if set(c['files']) | set(c['skipped']) == set(os.path.basename(f) for f in files):
-            return [dict(X=c['X'][i], M=c['M'][i], y=c['y'][i], ds=str(c['ds'][i]), sub=str(c['sub'][i]))
-                    for i in range(len(c['files']))]
+        if 'key' in c.files and str(c['key']) == key:
+            return [dict(X=c['X'][i], M=c['M'][i], y=c['y'][i], ds=str(c['ds'][i]), sub=str(c['sub'][i]),
+                         f=str(c['files'][i]), n_unc=int(c['n_unc'][i])) for i in range(len(c['files']))]
     recs, skipped = [], []
     for f in files:
         r = dict(np.load(f, allow_pickle=True))
-        if (r['lab'] >= 0).sum() < 60:      # unscored record (e.g. slpdb slp41/45)
+        if (r['lab'] >= 0).sum() < 60:      # unscored record
             print('skip unscored', os.path.basename(f)); skipped.append(os.path.basename(f)); continue
-        X, M, y, t, _ = featurize(r)
-        recs.append(dict(X=X, M=M, y=y.astype(np.int64), ds=str(r['dataset']), sub=str(r['subject']), f=os.path.basename(f)))
-        print('feat', os.path.basename(f), X.shape, flush=True)
-    np.savez(CACHE, files=np.array([r['f'] for r in recs]), skipped=np.array(skipped, dtype=str),
+        X, M, y, t, _, cov = featurize_cov(r)
+        y = y.astype(np.int64)
+        n_unc = int(((y >= 0) & ~cov).sum())   # scored epochs with no sensor sample at all
+        y[~cov] = -1
+        if (y >= 0).sum() < 60:
+            print('skip no sensor data', os.path.basename(f)); skipped.append(os.path.basename(f)); continue
+        recs.append(dict(X=X, M=M, y=y, ds=str(r['dataset']), sub=str(r['subject']), f=os.path.basename(f), n_unc=n_unc))
+        print('feat', os.path.basename(f), X.shape, 'uncovered scored', n_unc, flush=True)
+    np.savez(CACHE, key=key, files=np.array([r['f'] for r in recs]), skipped=np.array(skipped, dtype=str),
              X=np.array([r['X'] for r in recs], dtype=object), M=np.array([r['M'] for r in recs], dtype=object),
              y=np.array([r['y'] for r in recs], dtype=object), ds=np.array([r['ds'] for r in recs]),
-             sub=np.array([r['sub'] for r in recs]))
+             sub=np.array([r['sub'] for r in recs]), n_unc=np.array([r['n_unc'] for r in recs]))
     return recs
 
 
@@ -72,11 +87,11 @@ def make_input(r, drop=None):
 
 
 def modality_drop(r, rng):
+    """Drop each available sensor group with p 0.3, but always keep at least one group."""
     have = [g for gi, g in enumerate(GROUPS) if r['M'][:, gi].mean() > 0.2]
     drop = [g for g in have if rng.random() < 0.3]
-    cardiac = [g for g in ('ibi', 'hr') if g in have and g not in drop]
-    if not cardiac and len([g for g in have if g in ('ibi', 'hr')]):
-        drop = [g for g in drop if g not in ('ibi', 'hr')]
+    if len(drop) == len(have) and have:
+        drop.remove(drop[rng.integers(len(drop))])
     return drop
 
 
@@ -187,8 +202,15 @@ def main():
         y = np.concatenate([recs[i]['y'] for i in ii]); p = np.concatenate([P[i].argmax(1) for i in ii])
         m = metrics(y, p); m['nights'] = len(ii)
         # per-night kappa median (robust headline for small sets)
-        tst = np.array([night_duration(recs[i]['y'], P[i].argmax(1)) for i in ii])
+        # TST per person (slpdb a/b parts are summed before the absolute error)
+        per = {}
+        for i in ii:
+            tt, tp = night_duration(recs[i]['y'], P[i].argmax(1))
+            k_ = subject_key(recs[i]); a_ = per.setdefault(k_, [0.0, 0.0]); a_[0] += tt; a_[1] += tp
+        tst = np.array(list(per.values()))
         err = tst[:, 1] - tst[:, 0]
+        m['persons'] = len(per)
+        m['scored_epochs_without_sensor_excluded'] = int(sum(recs[i]['n_unc'] for i in ii))
         m['tst_mae_min'] = round(float(np.abs(err).mean()), 1)
         m['tst_bias_min'] = round(float(err.mean()), 1)
         m['tst_within_30min'] = round(float((np.abs(err) <= 30).mean()), 3)

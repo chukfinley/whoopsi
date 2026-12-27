@@ -1,0 +1,199 @@
+{
+ "tag": "v8_fixed",
+ "train": [
+  "aauwss",
+  "cinc18",
+  "hmc",
+  "newcastle",
+  "psgwatch",
+  "slpdb",
+  "walch",
+  "whoop"
+ ],
+ "args": {
+  "train": "walch,hmc,slpdb,psgwatch,newcastle,aauwss,cinc18,whoop",
+  "epochs": 60,
+  "batch": 16,
+  "crop": 720,
+  "hidden": 128,
+  "layers": 3,
+  "dropout": 0.3,
+  "lr": 0.003,
+  "whoop_weight": 1.0,
+  "seeds": 3,
+  "tag": "v8_fixed",
+  "rebuild": true,
+  "save_final": false,
+  "final_only": false
+ },
+ "datasets": {
+  "aauwss": {
+   "n": 11096,
+   "acc": 0.6958,
+   "kappa": 0.5397,
+   "acc3": 0.8047,
+   "kappa3": 0.5897,
+   "recall_awake_light_deep_rem": [
+    0.59,
+    0.766,
+    0.637,
+    0.648
+   ],
+   "nights": 13,
+   "persons": 13,
+   "scored_epochs_without_sensor_excluded": 315,
+   "tst_mae_min": 22.3,
+   "tst_bias_min": 3.7,
+   "tst_within_30min": 0.692,
+   "kappa_sleep_wake": 0.553,
+   "kappa_night_median": 0.5001
+  },
+  "cinc18": {
+   "n": 547392,
+   "acc": 0.7109,
+   "kappa": 0.5171,
+   "acc3": 0.8003,
+   "kappa3": 0.5747,
+   "recall_awake_light_deep_rem": [
+    0.619,
+    0.782,
+    0.555,
+    0.658
+   ],
+   "nights": 614,
+   "persons": 614,
+   "scored_epochs_without_sensor_excluded": 2967,
+   "tst_mae_min": 33.3,
+   "tst_bias_min": 3.3,
+   "tst_within_30min": 0.627,
+   "kappa_sleep_wake": 0.5528,
+   "kappa_night_median": 0.5214
+  },
+  "hmc": {
+   "n": 135241,
+   "acc": 0.7106,
+   "kappa": 0.5629,
+   "acc3": 0.817,
+   "kappa3": 0.6207,
+   "recall_awake_light_deep_rem": [
+    0.621,
+    0.782,
+    0.605,
+    0.721
+   ],
+   "nights": 149,
+   "persons": 149,
+   "scored_epochs_without_sensor_excluded": 155,
+   "tst_mae_min": 27.9,
+   "tst_bias_min": 11.5,
+   "tst_within_30min": 0.698,
+   "kappa_sleep_wake": 0.608,
+   "kappa_night_median": 0.573
+  },
+  "newcastle": {
+   "n": 30438,
+   "acc": 0.4532,
+   "kappa": 0.2163,
+   "acc3": 0.5875,
+   "kappa3": 0.2391,
+   "recall_awake_light_deep_rem": [
+    0.455,
+    0.541,
+    0.452,
+    0.153
+   ],
+   "nights": 27,
+   "persons": 27,
+   "scored_epochs_without_sensor_excluded": 0,
+   "tst_mae_min": 83.7,
+   "tst_bias_min": 33.1,
+   "tst_within_30min": 0.481,
+   "kappa_sleep_wake": 0.3221,
+   "kappa_night_median": 0.2055
+  },
+  "psgwatch": {
+   "n": 33965,
+   "acc": 0.632,
+   "kappa": 0.4315,
+   "acc3": 0.7357,
+   "kappa3": 0.4643,
+   "recall_awake_light_deep_rem": [
+    0.7,
+    0.67,
+    0.672,
+    0.278
+   ],
+   "nights": 37,
+   "persons": 37,
+   "scored_epochs_without_sensor_excluded": 0,
+   "tst_mae_min": 31.4,
+   "tst_bias_min": 0.6,
+   "tst_within_30min": 0.622,
+   "kappa_sleep_wake": 0.6163,
+   "kappa_night_median": 0.4144
+  },
+  "slpdb": {
+   "n": 10181,
+   "acc": 0.708,
+   "kappa": 0.4915,
+   "acc3": 0.7586,
+   "kappa3": 0.5126,
+   "recall_awake_light_deep_rem": [
+    0.558,
+    0.817,
+    0.596,
+    0.596
+   ],
+   "nights": 18,
+   "persons": 16,
+   "scored_epochs_without_sensor_excluded": 0,
+   "tst_mae_min": 34.0,
+   "tst_bias_min": 26.4,
+   "tst_within_30min": 0.562,
+   "kappa_sleep_wake": 0.5218,
+   "kappa_night_median": 0.4599
+  },
+  "walch": {
+   "n": 25962,
+   "acc": 0.7449,
+   "kappa": 0.6008,
+   "acc3": 0.8403,
+   "kappa3": 0.6596,
+   "recall_awake_light_deep_rem": [
+    0.666,
+    0.738,
+    0.786,
+    0.768
+   ],
+   "nights": 31,
+   "persons": 31,
+   "scored_epochs_without_sensor_excluded": 811,
+   "tst_mae_min": 16.1,
+   "tst_bias_min": -3.3,
+   "tst_within_30min": 0.806,
+   "kappa_sleep_wake": 0.6011,
+   "kappa_night_median": 0.5896
+  },
+  "whoop": {
+   "n": 77957,
+   "acc": 0.8265,
+   "kappa": 0.7433,
+   "acc3": 0.8753,
+   "kappa3": 0.7354,
+   "recall_awake_light_deep_rem": [
+    0.83,
+    0.786,
+    0.92,
+    0.83
+   ],
+   "nights": 78,
+   "persons": 78,
+   "scored_epochs_without_sensor_excluded": 2989,
+   "tst_mae_min": 8.9,
+   "tst_bias_min": -6.4,
+   "tst_within_30min": 0.987,
+   "kappa_sleep_wake": 0.7504,
+   "kappa_night_median": 0.7418
+  }
+ }
+}

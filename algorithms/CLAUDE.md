@@ -34,6 +34,8 @@ BiGRU, 5 Folds nach Person, 3 Seeds. Erste Messung unserer Modelle gegen echtes 
 
 **Update 2026-12-27 abends (`v7_h128`, 8 Datensätze, 3×128):** Walch κ 0,590 · HMC 0,551 · CinC2018 (448) 0,513 · AAUWSS 0,492 · WHOOP-Nächte vs WHOOP κ 0,742 / 82,9 %, Schlafdauer-Fehler 7,5 min (100 % innerhalb ±30 min). Fix: WHOOP-Accel über `sleep_v4/signals.read_rows` (alte DB-Spalten falsch dekodiert).
 
+**Nach unabhängigem Review (`v8_fixed`, alle Fixes, 614 CinC):** Walch κ 0,601 · HMC 0,563 · AAUWSS 0,540 · CinC2018 0,517 · WHOOP-Nächte vs WHOOP (echte 30-s-Labels, eine Person) κ 0,743 / 82,7 %, Schlafdauer-Fehler 8,9 min (99 % ±30 min). Die frühere 82,9 % war durch verschobene/verdoppelte Labels um ~1 pp zu hoch.
+
 Each row = one optimizer/eval run. **APPEND a new row whenever you run `optimize_algo4.py`, `eval_lono.py`, or `optimize_algo5_phases.py`.**
 
 ### algo4_calibrated — Daily Scores (Recovery + Sleep + Strain combined MAE)

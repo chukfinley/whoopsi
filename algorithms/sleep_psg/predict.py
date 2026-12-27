@@ -15,30 +15,17 @@ import torch
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE / 'prep')); sys.path.insert(0, str(ROOT))
-from featurize import featurize, GROUPS
+from featurize import featurize_cov, GROUPS, NAMES
 from train import Net, make_input
-from common import vec_act
-from algorithms.sleep_v4.signals import read_rows
+from prep_whoop import whoop_signals, grid30
 
 STAGE = ['awake', 'light', 'deep', 'rem']
 
 
 def whoop_record(start, end):
-    t, xyz, hr, rr, _ = read_rows(int(start) - 600, int(end) + 600)
-    t = t.astype(float)
-    bt, bi = [], []
-    for tr, row in zip(t, rr):
-        v = [x for x in row if np.isfinite(x)]
-        off = 0.0
-        for x in reversed(v):
-            bt.append(tr - off / 1000.0); bi.append(x); off += x
-    bt = np.array(bt); bi = np.array(bi); o = np.argsort(bt, kind='stable')
-    hk = np.isfinite(hr); mag = np.linalg.norm(xyz, axis=1); mk = np.isfinite(mag)
-    at, av = vec_act(t, xyz)
-    lab_t = np.arange(int(start), int(end) - 29, 30, dtype=float)
-    e = np.zeros(0)
-    return dict(lab_t=lab_t, lab=np.full(len(lab_t), -1), ibi_t=bt[o], ibi=bi[o], hr_t=t[hk], hr=hr[hk],
-                mag_t=t[mk], mag=mag[mk], act_t=at if at is not None else e, act=av if av is not None else e)
+    """Same timeline as training (prep_whoop): 30 s grid from start, PAD s of signal around it."""
+    lab_t = grid30(start, end)
+    return dict(lab_t=lab_t, lab=np.full(len(lab_t), -1), **whoop_signals(start, end))
 
 
 def load_models(tag):
@@ -47,10 +34,10 @@ def load_models(tag):
         ck = torch.load(f, map_location='cpu', weights_only=False)
         a = ck['args']
         net = Net(len(ck['names']) + 2 + 3, a['hidden'], a['layers'], a['dropout'])
-        net.load_state_dict(ck['state']); net.eval(); nets.append(net)
+        net.load_state_dict(ck['state']); net.eval(); nets.append(net); names = ck['names']
     if not nets:
         raise SystemExit(f'no models/{tag}_s*.pt — run train.py --save-final --tag {tag}')
-    return nets
+    return nets, names
 
 
 def main():
@@ -60,18 +47,30 @@ def main():
     ap.add_argument('--tag', default='final')
     ap.add_argument('--json')
     a = ap.parse_args()
+    if a.end - a.start < 30 * 20:
+        raise SystemExit('window shorter than 10 min')
     rec = whoop_record(a.start, a.end)
-    X, M, _, t, _ = featurize(rec)
+    X, M, _, t, names, cov = featurize_cov(rec)
+    nets, ck_names = load_models(a.tag)
+    if ck_names != NAMES:
+        raise SystemExit('feature names/order differ from the trained model: retrain')
+    out = dict(start=a.start, end=a.end, in_window_min=len(t) * 0.5,
+               measured_min=float(cov.sum() * 0.5), no_data_min=float((~cov).sum() * 0.5),
+               sensor_coverage=dict(zip(GROUPS, M.mean(0).round(3).tolist())))
+    if cov.mean() < 0.5:
+        out.update(total_sleep_min=None, minutes=None, note='unknown: sensor data for less than half the window')
+        print(json.dumps(out, indent=1)); return
     x = torch.from_numpy(make_input(dict(X=X, M=M))[None])
     with torch.no_grad():
-        P = np.mean([torch.softmax(n(x)[0], -1).numpy() for n in load_models(a.tag)], 0)
+        P = np.mean([torch.softmax(n(x)[0], -1).numpy() for n in nets], 0)
     y = P.argmax(1)
-    mins = {s: float((y == i).sum() * 0.5) for i, s in enumerate(STAGE)}
-    out = dict(start=a.start, end=a.end, total_sleep_min=mins['light'] + mins['deep'] + mins['rem'],
-               in_bed_min=len(y) * 0.5, minutes=mins, sensor_coverage=dict(zip(GROUPS, M.mean(0).round(3).tolist())),
-               hypnogram=[STAGE[i] for i in y])
-    print(json.dumps({k: v for k, v in out.items() if k != 'hypnogram'}, indent=1))
+    hyp = [STAGE[i] if c else 'unknown' for i, c in zip(y, cov)]
+    mins = {s_: float(((y == i) & cov).sum() * 0.5) for i, s_ in enumerate(STAGE)}
+    out.update(total_sleep_min=mins['light'] + mins['deep'] + mins['rem'], minutes=mins,
+               note='total_sleep_min counts measured epochs only; no_data_min is not counted as sleep')
+    print(json.dumps(out, indent=1))
     if a.json:
+        out['hypnogram'] = hyp; out['epoch_start'] = t.astype(int).tolist()
         json.dump(out, open(a.json, 'w'), indent=1)
 
 

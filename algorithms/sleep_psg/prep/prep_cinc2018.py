@@ -4,7 +4,7 @@ Usage: prep_cinc2018.py <workdir> <outdir>"""
 import sys, os, subprocess, shutil
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from common import save
+from psgfmt import save
 import wfdb, h5py
 import neurokit2 as nk
 

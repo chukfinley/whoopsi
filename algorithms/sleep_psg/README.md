@@ -50,22 +50,32 @@ WHOOP: `python3 sleep_psg/prep/prep_whoop.py` (reads the unified DB + `algo12_se
 
 ## Model
 
-`featurize.py`: 51 features per epoch in 3 groups (IBI-HRV, HR, motion) + 2 time
-features + 3 group masks. `train.py`: BiGRU (2×64) over the whole night, random
-crops of 720 epochs, modality dropout (each group off with p 0.3 per night) so one
-model works with ECG only, watch HR+motion, or full strap data. Class weights
-sqrt-inverse-frequency. 5 folds grouped by subject, 3 seeds, GPU, ~1 min per run.
+`featurize.py`: 54 sensor features per 30 s epoch in 3 groups (IBI-HRV + RSA breathing,
+HR, motion) + 2 time features + 3 group masks = 57 inputs. `train.py`: BiGRU 3×128 over the
+whole night, random crops of 720 epochs, modality dropout (each available group off with
+p 0.3 per night, at least one group always kept). Class weights sqrt-inverse-frequency.
+5 folds grouped by person (md5 of dataset:subject; slpdb a/b = one person), GPU.
 
-```
-python3 sleep_psg/train.py --train walch,hmc,whoop --epochs 40 --seeds 3
-```
+Evaluation rules (after the independent review, see below):
+- An epoch counts only if it has a label and at least one real sensor sample (beat, HR or
+  motion) inside [t, t+30). Labelled epochs without any sample are excluded from loss,
+  κ and TST, and counted per set (`scored_epochs_without_sensor_excluded`).
+- TST error is per person (slpdb a/b parts summed first).
+- WHOOP labels: majority of the WHOOP deep-dive seconds inside each 30 s epoch, on a
+  gap-free grid from night start to night end (earlier versions duplicated 120 s window
+  labels shifted by 30 s; those numbers were too high by ~1 pp).
+- Cache key = content (name, size, mtime) of every compact file + featurizer source.
 
-## Results (2026-12-27, out-of-fold, subject never seen in training)
+## Results (2026-12-27, out-of-fold)
 
-κ = Cohen's kappa, 4 classes. TST = total sleep time per night, mean absolute error.
-PSG rows = agreement with the sleep lab. `whoop` row = agreement with the WHOOP hypnogram.
+κ = Cohen's kappa, 4 classes. TST = total sleep time, mean absolute error per person.
+PSG rows = agreement with the sleep lab, people never seen in training.
+`whoop` row = agreement with the WHOOP hypnogram, **one person**: folds split nights,
+not people, so it is a personal night test, not a test on unseen people.
+Staging is retrospective inside a known window (night bounds from the reference); it is
+not an independent detection of sleep onset/offset from a whole day.
 
-First run (walch+hmc+whoop, 2×64 GRU, gyro motion):
+Same config, three training mixes (first run, 2×64 GRU, old gyro motion, before fixes):
 
 | Trained on | Walch κ | HMC κ | WHOOP κ / acc |
 |---|---|---|---|
@@ -73,42 +83,60 @@ First run (walch+hmc+whoop, 2×64 GRU, gyro motion):
 | WHOOP only | 0.427 | 0.280 | 0.707 / 80.5 % |
 | all three | 0.546 | 0.483 | 0.709 / 80.7 % |
 
-Current best `v7_h128` (all 8 sets, 3×128 BiGRU, 60 epochs, 3 seeds):
+Current `v8_fixed` (all 8 sets, 3×128, 60 epochs, 3 seeds, all review fixes):
 
-| Set | nights | κ | acc | sleep/wake κ | TST MAE | TST within ±30 min |
-|---|---:|---:|---:|---:|---:|---:|
-| walch (Apple Watch) | 31 | 0.590 | 73.8 % | 0.623 | 14.6 min | 90 % |
-| aauwss (E4 PPG+acc) | 13 | 0.492 | 66.8 % | 0.527 | 28.8 min | 61 % |
-| psgwatch (accel only) | 37 | 0.414 | 61.9 % | 0.612 | 33.7 min | 57 % |
-| newcastle (accel, patients) | 27 | 0.235 | 46.7 % | 0.384 | 70.8 min | 44 % |
-| hmc (ECG) | 151 | 0.551 | 70.3 % | 0.584 | 30.0 min | 69 % |
-| cinc18 (ECG) | 448 | 0.513 | 70.9 % | 0.548 | 33.5 min | 65 % |
-| slpdb (ECG, apnea) | 16 | 0.490 | 71.1 % | 0.504 | 31.5 min | 50 % |
-| **whoop (vs WHOOP)** | 78 | **0.742** | **82.9 %** | 0.706 | **7.5 min** | **100 %** |
+| Set | persons | κ | acc | sleep/wake κ | TST MAE | TST within ±30 min | excluded epochs w/o sensor |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| walch (Apple Watch HR+acc) | 31 | 0.601 | 74.5 % | 0.601 | 16.1 min | 81 % | 811 |
+| aauwss (E4 PPG+acc) | 13 | 0.540 | 69.6 % | 0.553 | 22.3 min | 69 % | 315 |
+| psgwatch (accel only) | 37 | 0.431 | 63.2 % | 0.616 | 31.4 min | 62 % | 0 |
+| newcastle (accel, patients) | 27 | 0.216 | 45.3 % | 0.322 | 83.7 min | 48 % | 0 |
+| hmc (ECG) | 149 | 0.563 | 71.1 % | 0.608 | 27.9 min | 70 % | 155 |
+| cinc18 (ECG) | 614 | 0.517 | 71.1 % | 0.553 | 33.3 min | 63 % | 2967 |
+| slpdb (ECG, apnea) | 16 | 0.491 | 70.8 % | 0.522 | 34.0 min | 56 % | 0 |
+| **whoop (vs WHOOP, 1 person)** | 78 nights | **0.743** | **82.7 %** | 0.750 | **8.9 min** | **99 %** | 2989 |
 
-All runs: `results/*.json`; ranking with `python3 sleep_psg/score.py` (0.5 × mean κ of
-walch/psgwatch/aauwss + 0.5 × WHOOP κ).
+HMC SN036/SN098 are dropped (ECG gives only 4–5 beats). PSGWatch has 5,167 unscored
+epochs (PsgWatch-36: 765/944); those are -1 and not counted.
+
+All runs: `results/*.json`. `score.py` ranks runs on the same test folds (0.5 × mean κ of
+walch/psgwatch/aauwss + 0.5 × WHOOP κ); it is a model-selection aid, so the selected
+config's numbers are slightly optimistic.
 
 Reading:
-- A model that only copies WHOOP reaches κ 0.43 against the lab on Walch; lab data lifts it
-  to 0.59. The PSG-only model agrees with WHOOP at κ 0.54 — about WHOOP's own error vs a lab.
-- vs WHOOP labels this generic model (82.9 %) is below `sleep_v4` (86.9 %), which uses
+- In the controlled first comparison (same config) a WHOOP-only model reaches κ 0.43 on
+  Walch, PSG-only 0.54, both 0.55. Later gains (0.60) mix data, features and model size,
+  so they are not caused by lab data alone.
+- The PSG-only model agrees with WHOOP at κ 0.54. There is no paired WHOOP+PSG night, so
+  this says nothing exact about WHOOP's own error against a lab.
+- vs WHOOP labels this generic model (82.7 %) is below `sleep_v4` (86.9 %), which uses
   WHOOP-only optical bytes. Goal here = lab agreement on any device.
 - SAND (open-source WHOOP app) states κ 0.43 on an unnamed public sleep-lab set.
+
+## Independent review (2026-12-27, sleep_v4 thread, other model)
+
+Found and fixed: WHOOP label shift/duplication, prediction timeline ≠ training timeline,
+labelled epochs without sensor data counted, slpdb NUL tokens (slp41/45 lost), slpdb TST
+per file instead of per person, name-only cache key, 10-IBI crash, motion-only nights could
+lose their only modality. Still open: `sleep_v4/` (source of `signals.read_rows`) must be
+committed for a clean checkout to import.
 
 ## Use
 
 ```
 python3 sleep_psg/train.py --train walch,hmc,slpdb,psgwatch,newcastle,aauwss,cinc18,whoop \
     --epochs 60 --hidden 128 --layers 3 --seeds 5 --tag final --final-only --save-final
-python3 sleep_psg/predict.py --start <unix> --end <unix>     # TST, minutes per stage, hypnogram
+python3 sleep_psg/predict.py --start <unix> --end <unix> [--json out.json]
+# -> total_sleep_min (measured epochs only), minutes per stage, no_data_min;
+#    'unknown' when < 50 % of the window has sensor data
 ```
 `models/` is gitignored (trained on private WHOOP nights). Rebuild with the command above.
 Converters on dps: `prep/run_prep.sh`-style docker calls, see `prep/*.py` headers.
 
 ## Next
 
-0. Finish CinC 2018 (dps tmux `psgprep2`, `out/cinc18_*`), rsync, rerun `v7_h128` + final.
+0. Finish CinC 2018 (dps tmux `psgprep2`, `out/cinc18_*`; 614/994 in v8), rsync, rerun v8 config + final.
+0b. End-to-end test: detect the window (algo_sleepwindow) instead of using reference bounds.
 1. DREAMT (Empatica wrist PPG + accel + PSG, ~100 people): PhysioNet credentialed
    access, needs the owner's account + DUA. Nearest match to WHOOP sensors.
 2. MESA / SHHS / CFS via NSRR (thousands of nights, PPG/ECG + actigraphy): data request.

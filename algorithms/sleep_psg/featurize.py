@@ -1,4 +1,4 @@
-"""Device-agnostic per-epoch features from the compact format (prep/common.py).
+"""Device-agnostic per-epoch features from the compact format (prep/psgfmt.py).
 
 Three groups, each may be missing for a whole recording:
   ibi  : beat-to-beat HRV (ECG R-peaks, PPG beats, WHOOP RR)
@@ -25,7 +25,7 @@ def _win_idx(t, centers, half):
 def _clean_ibi(bt, bi):
     k = np.isfinite(bi) & (bi > 300) & (bi < 2000)
     bt, bi = bt[k], bi[k]
-    if len(bi) < 10:
+    if len(bi) < 12:          # the 11-tap median below needs more samples than taps
         return bt, bi, np.zeros(0, bool)
     med = np.convolve(bi, np.ones(11) / 11, mode='same')
     k = np.abs(bi - med) < 0.25 * med
@@ -241,6 +241,18 @@ def _robust_z(x):
     return z
 
 
+def coverage(rec, t):
+    """True for epochs [t, t+30) that hold at least one real sensor sample (beat, HR or motion)."""
+    T = len(t); cov = np.zeros(T, bool)
+    for key in ('ibi_t', 'hr_t', 'act_t', 'mag_t'):
+        s = rec.get(key)
+        if s is None or len(s) == 0: continue
+        s = np.sort(np.asarray(s, float))
+        a = np.searchsorted(s, t); b = np.searchsorted(s, t + EPOCH)
+        cov |= b > a
+    return cov
+
+
 def featurize(rec):
     """rec: dict-like from np.load of a compact npz. Returns X, M, y, t, names."""
     t = rec['lab_t'].astype(float); y = rec['lab'].astype(int)
@@ -250,7 +262,7 @@ def featurize(rec):
         'ibi': ibi_feats(rec['ibi_t'], rec['ibi'], c) if len(rec['ibi']) else None,
         'hr': hr_feats(rec['hr_t'], rec['hr'], c) if len(rec['hr']) else None,
         'mot': mot_feats(rec['mag_t'], rec['mag'], c, rec.get('act_t'), rec.get('act'))
-               if (len(rec['mag']) or len(rec.get('act', []))) else None,
+               if (len(rec['mag']) or len(rec.get('act') if rec.get('act') is not None else [])) else None,
     }
     # IBI-derived HR when no separate HR stream (ECG sets have both from R-peaks anyway)
     cols = []
@@ -269,3 +281,8 @@ def featurize(rec):
     th = (t - t[0]) / 3600
     X = np.column_stack(cols + [tf, th]).astype(np.float32)
     return X, M, y, t, NAMES + TIME_NAMES
+
+
+def featurize_cov(rec):
+    X, M, y, t, names = featurize(rec)
+    return X, M, y, t, names, coverage(rec, t.astype(float))

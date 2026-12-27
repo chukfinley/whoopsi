@@ -2,7 +2,7 @@
 import sys, os, glob
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from common import save
+from psgfmt import save
 import wfdb
 import neurokit2 as nk
 
@@ -18,7 +18,8 @@ for hea in sorted(glob.glob(f'{src}/*.hea')):
         ann = wfdb.rdann(f'{src}/{rid}', 'st')
         lab_t, lab = [], []
         for s, note in zip(ann.sample, ann.aux_note):
-            tok = note.strip().split(' ')[0] if note.strip() else ''
+            note = note.replace('\x00', '').strip()   # some .st notes end with NUL (slp41/45)
+            tok = note.split(' ')[0] if note else ''
             lab_t.append(s / fs); lab.append(MAP.get(tok, -1))
         clean = nk.ecg_clean(ecg, sampling_rate=fs)
         _, info = nk.ecg_peaks(clean, sampling_rate=fs, correct_artifacts=True)

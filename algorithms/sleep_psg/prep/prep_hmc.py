@@ -3,7 +3,7 @@ No wrist accelerometer in this set; it trains the cardiac branch only."""
 import sys, glob, os
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from common import save
+from psgfmt import save
 import mne
 mne.set_log_level('ERROR')
 import neurokit2 as nk
