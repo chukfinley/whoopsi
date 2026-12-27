@@ -1,0 +1,68 @@
+{
+ "tag": "train_whoop",
+ "train": [
+  "whoop"
+ ],
+ "args": {
+  "train": "whoop",
+  "epochs": 40,
+  "batch": 16,
+  "crop": 720,
+  "hidden": 64,
+  "layers": 2,
+  "dropout": 0.3,
+  "lr": 0.003,
+  "whoop_weight": 1.0,
+  "seeds": 3,
+  "tag": null,
+  "rebuild": false,
+  "save_final": false
+ },
+ "datasets": {
+  "hmc": {
+   "n": 137077,
+   "acc": 0.5323,
+   "kappa": 0.2803,
+   "acc3": 0.6771,
+   "kappa3": 0.2495,
+   "recall_awake_light_deep_rem": [
+    0.233,
+    0.697,
+    0.584,
+    0.289
+   ],
+   "nights": 151,
+   "kappa_night_median": 0.264
+  },
+  "walch": {
+   "n": 26773,
+   "acc": 0.6348,
+   "kappa": 0.4273,
+   "acc3": 0.7418,
+   "kappa3": 0.4478,
+   "recall_awake_light_deep_rem": [
+    0.561,
+    0.698,
+    0.681,
+    0.478
+   ],
+   "nights": 31,
+   "kappa_night_median": 0.4487
+  },
+  "whoop": {
+   "n": 76900,
+   "acc": 0.8053,
+   "kappa": 0.7066,
+   "acc3": 0.8638,
+   "kappa3": 0.6955,
+   "recall_awake_light_deep_rem": [
+    0.784,
+    0.778,
+    0.894,
+    0.789
+   ],
+   "nights": 78,
+   "kappa_night_median": 0.7083
+  }
+ }
+}

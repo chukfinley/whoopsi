@@ -22,6 +22,16 @@ Data flow: **VPS mitmproxy → `scp dps:/opt/whoop-capture/data/whoop_sensor.db`
 
 ## Score History
 
+### [sleep_psg](sleep_psg/README.md) · 2026-12-27 — gegen Schlaflabor (PSG), geräteunabhängig
+
+| Trainiert auf | Walch PSG κ / acc (31) | HMC PSG κ / acc (151) | WHOOP-Nächte vs WHOOP κ / acc (78) |
+|---|---|---|---|
+| nur PSG | 0,540 / 71,6 % | 0,480 / 63,9 % | 0,537 / 70,5 % |
+| nur WHOOP | 0,427 / 63,5 % | 0,280 / 53,2 % | 0,707 / 80,5 % |
+| **alle drei** | **0,546 / 71,6 %** | **0,483 / 64,2 %** | **0,709 / 80,7 %** |
+
+BiGRU, 5 Folds nach Person, 3 Seeds. Erste Messung unserer Modelle gegen echtes PSG.
+
 Each row = one optimizer/eval run. **APPEND a new row whenever you run `optimize_algo4.py`, `eval_lono.py`, or `optimize_algo5_phases.py`.**
 
 ### algo4_calibrated — Daily Scores (Recovery + Sleep + Strain combined MAE)
