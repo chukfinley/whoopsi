@@ -165,6 +165,7 @@ def main():
     ap.add_argument('--tag', default=None)
     ap.add_argument('--rebuild', action='store_true')
     ap.add_argument('--save-final', action='store_true', help='also train on all data and save model')
+    ap.add_argument('--final-only', action='store_true', help='skip cross-validation, only train + save final models')
     args = ap.parse_args()
     dev = 'cuda' if torch.cuda.is_available() else 'cpu'
     recs = build_cache(args.rebuild)
@@ -172,7 +173,7 @@ def main():
     tag = args.tag or ('train_' + '+'.join(sorted(tr_sets)))
     t0 = time.time()
     P = [np.zeros((len(r['y']), 4)) for r in recs]
-    for k in range(5):
+    for k in ([] if args.final_only else range(5)):
         train = [r for r in recs if r['ds'] in tr_sets and fold_of(r) != k]
         test = [i for i, r in enumerate(recs) if fold_of(r) == k]
         for s in range(args.seeds):
@@ -181,7 +182,7 @@ def main():
                 P[i] += predict(net, recs[i], dev) / args.seeds
         print(f'fold {k} done {time.time() - t0:.0f}s', flush=True)
     res = {'tag': tag, 'train': sorted(tr_sets), 'args': vars(args), 'datasets': {}}
-    for ds in sorted(set(r['ds'] for r in recs)):
+    for ds in ([] if args.final_only else sorted(set(r['ds'] for r in recs))):
         ii = [i for i, r in enumerate(recs) if r['ds'] == ds]
         y = np.concatenate([recs[i]['y'] for i in ii]); p = np.concatenate([P[i].argmax(1) for i in ii])
         m = metrics(y, p); m['nights'] = len(ii)
@@ -197,8 +198,9 @@ def main():
         res['datasets'][ds] = m
         print(ds, json.dumps(m), flush=True)
     os.makedirs(HERE / 'results', exist_ok=True)
-    json.dump(res, open(HERE / f'results/{tag}.json', 'w'), indent=1)
-    np.savez_compressed(HERE / f'results/{tag}_oof.npz', files=np.array([r.get('f', r['ds'] + '_' + r['sub']) for r in recs]),
+    if not args.final_only:
+      json.dump(res, open(HERE / f'results/{tag}.json', 'w'), indent=1)
+      np.savez_compressed(HERE / f'results/{tag}_oof.npz', files=np.array([r.get('f', r['ds'] + '_' + r['sub']) for r in recs]),
                         P=np.array(P, dtype=object))
     if args.save_final:
         train = [r for r in recs if r['ds'] in tr_sets]

@@ -32,6 +32,8 @@ Data flow: **VPS mitmproxy → `scp dps:/opt/whoop-capture/data/whoop_sensor.db`
 
 BiGRU, 5 Folds nach Person, 3 Seeds. Erste Messung unserer Modelle gegen echtes PSG.
 
+**Update 2026-12-27 abends (`v7_h128`, 8 Datensätze, 3×128):** Walch κ 0,590 · HMC 0,551 · CinC2018 (448) 0,513 · AAUWSS 0,492 · WHOOP-Nächte vs WHOOP κ 0,742 / 82,9 %, Schlafdauer-Fehler 7,5 min (100 % innerhalb ±30 min). Fix: WHOOP-Accel über `sleep_v4/signals.read_rows` (alte DB-Spalten falsch dekodiert).
+
 Each row = one optimizer/eval run. **APPEND a new row whenever you run `optimize_algo4.py`, `eval_lono.py`, or `optimize_algo5_phases.py`.**
 
 ### algo4_calibrated — Daily Scores (Recovery + Sleep + Strain combined MAE)
