@@ -61,6 +61,24 @@ def _dfa_a1(x):
     return float(np.polyfit(np.log(ns), np.log(F), 1)[0])
 
 
+def _resp(bt, bi):
+    """Breathing from RSA: peak frequency (breaths/min) and peak sharpness in 0.12-0.45 Hz."""
+    if len(bi) < 60 or bt[-1] - bt[0] < 120:
+        return np.nan, np.nan
+    g = np.arange(bt[0], bt[-1], 0.25)
+    x = np.interp(g, bt, bi); x = x - np.convolve(x, np.ones(41) / 41, mode='same')
+    x = x * np.hanning(len(x))
+    P = np.abs(np.fft.rfft(x, n=max(2048, len(x)))) ** 2
+    f = np.fft.rfftfreq(max(2048, len(x)), 0.25)
+    b = (f >= 0.12) & (f <= 0.45)
+    if P[b].sum() <= 0:
+        return np.nan, np.nan
+    i = np.argmax(P[b])
+    fb = f[b]; pb = P[b]
+    near = np.abs(fb - fb[i]) <= 0.03
+    return fb[i] * 60, pb[near].sum() / pb.sum()
+
+
 def _lfhf(bt, bi):
     if len(bi) < 60 or bt[-1] - bt[0] < 120:
         return np.nan, np.nan
@@ -104,15 +122,23 @@ def ibi_feats(bt, bi, centers):
         out[f'ibi_cov_{W}'] = np.minimum(cov, 1.5)
     a, b = _win_idx(bt, centers, 150)
     lfn = np.full(T, np.nan); lfhf = np.full(T, np.nan); dfa = np.full(T, np.nan); sdr = np.full(T, np.nan)
+    rf = np.full(T, np.nan); rs = np.full(T, np.nan)
     for i in range(T):
         if b[i] - a[i] < 60:
             continue
         seg = bi[a[i]:b[i]]
         lfn[i], lfhf[i] = _lfhf(bt[a[i]:b[i]], seg)
+        rf[i], rs[i] = _resp(bt[a[i]:b[i]], seg)
         dfa[i] = _dfa_a1(seg)
         dd = np.diff(seg)
         sd1 = np.sqrt(0.5) * dd.std(); sd2 = np.sqrt(max(2 * seg.var() - 0.5 * dd.var(), 1e-6))
         sdr[i] = sd1 / sd2
+    # breathing-rate variability across neighbouring epochs (regular in N3, irregular in REM/wake)
+    rfv = np.full(T, np.nan)
+    for i in range(T):
+        w = rf[max(0, i - 5):i + 6]; w = w[np.isfinite(w)]
+        if len(w) >= 4: rfv[i] = w.std()
+    out['ibi_resp_rate'] = rf; out['ibi_resp_sharp'] = rs; out['ibi_resp_var'] = rfv
     out['ibi_lfn_300'] = lfn; out['ibi_llfhf_300'] = lfhf; out['ibi_dfa1_300'] = dfa; out['ibi_sd12_300'] = sdr
     return out
 
@@ -189,7 +215,7 @@ def _feature_names():
     n = []
     for W in IBI_W:
         n += [f'ibi_mean_{W}', f'ibi_lrmssd_{W}', f'ibi_lsdnn_{W}', f'ibi_pnn50_{W}', f'ibi_cov_{W}']
-    n += ['ibi_lfn_300', 'ibi_llfhf_300', 'ibi_dfa1_300', 'ibi_sd12_300']
+    n += ['ibi_lfn_300', 'ibi_llfhf_300', 'ibi_dfa1_300', 'ibi_sd12_300', 'ibi_resp_rate', 'ibi_resp_sharp', 'ibi_resp_var']
     for W in HR_W:
         n += [f'hr_mean_{W}', f'hr_std_{W}', f'hr_min_{W}']
     n += ['hr_slope_600']
