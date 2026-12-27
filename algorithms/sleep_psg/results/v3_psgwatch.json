@@ -1,0 +1,122 @@
+{
+ "tag": "v3_psgwatch",
+ "train": [
+  "hmc",
+  "psgwatch",
+  "slpdb",
+  "walch",
+  "whoop"
+ ],
+ "args": {
+  "train": "walch,hmc,slpdb,psgwatch,whoop",
+  "epochs": 40,
+  "batch": 16,
+  "crop": 720,
+  "hidden": 64,
+  "layers": 2,
+  "dropout": 0.3,
+  "lr": 0.003,
+  "whoop_weight": 1.0,
+  "seeds": 3,
+  "tag": "v3_psgwatch",
+  "rebuild": false,
+  "save_final": false
+ },
+ "datasets": {
+  "hmc": {
+   "n": 137077,
+   "acc": 0.6428,
+   "kappa": 0.4827,
+   "acc3": 0.7559,
+   "kappa3": 0.5159,
+   "recall_awake_light_deep_rem": [
+    0.62,
+    0.637,
+    0.681,
+    0.638
+   ],
+   "nights": 151,
+   "tst_mae_min": 38.9,
+   "tst_bias_min": -5.2,
+   "tst_within_30min": 0.596,
+   "kappa_sleep_wake": 0.5144,
+   "kappa_night_median": 0.4979
+  },
+  "psgwatch": {
+   "n": 33965,
+   "acc": 0.6452,
+   "kappa": 0.4298,
+   "acc3": 0.7367,
+   "kappa3": 0.4608,
+   "recall_awake_light_deep_rem": [
+    0.73,
+    0.726,
+    0.56,
+    0.193
+   ],
+   "nights": 37,
+   "tst_mae_min": 31.9,
+   "tst_bias_min": -9.7,
+   "tst_within_30min": 0.622,
+   "kappa_sleep_wake": 0.604,
+   "kappa_night_median": 0.4399
+  },
+  "slpdb": {
+   "n": 8645,
+   "acc": 0.6106,
+   "kappa": 0.3652,
+   "acc3": 0.706,
+   "kappa3": 0.4107,
+   "recall_awake_light_deep_rem": [
+    0.526,
+    0.669,
+    0.71,
+    0.416
+   ],
+   "nights": 18,
+   "tst_mae_min": 31.7,
+   "tst_bias_min": 19.7,
+   "tst_within_30min": 0.611,
+   "kappa_sleep_wake": 0.4548,
+   "kappa_night_median": 0.3549
+  },
+  "walch": {
+   "n": 26773,
+   "acc": 0.7298,
+   "kappa": 0.5816,
+   "acc3": 0.825,
+   "kappa3": 0.6327,
+   "recall_awake_light_deep_rem": [
+    0.641,
+    0.715,
+    0.791,
+    0.764
+   ],
+   "nights": 31,
+   "tst_mae_min": 15.2,
+   "tst_bias_min": 0.8,
+   "tst_within_30min": 0.871,
+   "kappa_sleep_wake": 0.6132,
+   "kappa_night_median": 0.6013
+  },
+  "whoop": {
+   "n": 76900,
+   "acc": 0.8208,
+   "kappa": 0.7299,
+   "acc3": 0.8752,
+   "kappa3": 0.7213,
+   "recall_awake_light_deep_rem": [
+    0.77,
+    0.787,
+    0.91,
+    0.83
+   ],
+   "nights": 78,
+   "tst_mae_min": 8.6,
+   "tst_bias_min": -5.4,
+   "tst_within_30min": 0.987,
+   "kappa_sleep_wake": 0.6899,
+   "kappa_night_median": 0.73
+  }
+ }
+}

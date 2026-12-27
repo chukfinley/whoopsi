@@ -143,14 +143,18 @@ def hr_feats(ht, hv, centers):
     return out
 
 
-def mot_feats(mt, mv, centers):
-    k = np.isfinite(mv); mt, mv = mt[k], mv[k]
-    if len(mv) < 300:
-        return None
-    o = np.argsort(mt); mt, mv = mt[o], mv[o]
-    act = np.abs(np.diff(mv)); at = mt[1:]
-    gap = np.diff(mt) < 2.5 * np.median(np.diff(mt))
-    act = act[gap]; at = at[gap]
+def mot_feats(mt, mv, centers, act_t=None, act_v=None):
+    if act_t is not None and len(act_t) >= 300:
+        k = np.isfinite(act_v); at, act = act_t[k], act_v[k]
+        o = np.argsort(at); at, act = at[o], act[o]
+    else:
+        k = np.isfinite(mv); mt, mv = mt[k], mv[k]
+        if len(mv) < 300:
+            return None
+        o = np.argsort(mt); mt, mv = mt[o], mv[o]
+        act = np.abs(np.diff(mv)); at = mt[1:]
+        gap = np.diff(mt) < 2.5 * np.median(np.diff(mt))
+        act = act[gap]; at = at[gap]
     if len(act) < 100:
         return None
     thr = max(np.percentile(act, 90), 1e-4)
@@ -219,7 +223,8 @@ def featurize(rec):
     groups = {
         'ibi': ibi_feats(rec['ibi_t'], rec['ibi'], c) if len(rec['ibi']) else None,
         'hr': hr_feats(rec['hr_t'], rec['hr'], c) if len(rec['hr']) else None,
-        'mot': mot_feats(rec['mag_t'], rec['mag'], c) if len(rec['mag']) else None,
+        'mot': mot_feats(rec['mag_t'], rec['mag'], c, rec.get('act_t'), rec.get('act'))
+               if (len(rec['mag']) or len(rec.get('act', []))) else None,
     }
     # IBI-derived HR when no separate HR stream (ECG sets have both from R-peaks anyway)
     cols = []

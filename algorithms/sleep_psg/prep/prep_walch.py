@@ -2,7 +2,7 @@
 import sys, glob, os
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from common import save, to_1hz_instant
+from common import save, to_1hz_instant, vec_act
 
 src, out = sys.argv[1], sys.argv[2]
 os.makedirs(out, exist_ok=True)
@@ -18,5 +18,6 @@ for lf in sorted(glob.glob(f'{src}/labels/*_labeled_sleep.txt')):
     M = M[(M[:, 0] >= t0) & (M[:, 0] <= t1)]
     mag = np.sqrt((M[:, 1:4] ** 2).sum(1))
     mt, mm = to_1hz_instant(M[:, 0], mag) if len(M) > 10 else (None, None)
-    save(f'{out}/walch_{sid}.npz', 'walch', sid, lab_t, lab, hr_t=H[:, 0], hr=H[:, 1], mag_t=mt, mag=mm)
+    at, av = vec_act(M[:, 0], M[:, 1:4]) if len(M) > 10 else (None, None)
+    save(f'{out}/walch_{sid}.npz', 'walch', sid, lab_t, lab, hr_t=H[:, 0], hr=H[:, 1], mag_t=mt, mag=mm, act_t=at, act=av)
     print(sid, len(lab), len(H), 0 if mt is None else len(mt), flush=True)

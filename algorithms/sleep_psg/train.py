@@ -28,16 +28,18 @@ def build_cache(force=False):
     files = sorted(glob.glob(str(HERE / 'data/compact/*.npz')))
     if CACHE.exists() and not force:
         c = np.load(CACHE, allow_pickle=True)
-        if set(c['files']) == set(os.path.basename(f) for f in files):
+        if set(c['files']) | set(c['skipped']) == set(os.path.basename(f) for f in files):
             return [dict(X=c['X'][i], M=c['M'][i], y=c['y'][i], ds=str(c['ds'][i]), sub=str(c['sub'][i]))
                     for i in range(len(c['files']))]
-    recs = []
+    recs, skipped = [], []
     for f in files:
         r = dict(np.load(f, allow_pickle=True))
+        if (r['lab'] >= 0).sum() < 60:      # unscored record (e.g. slpdb slp41/45)
+            print('skip unscored', os.path.basename(f)); skipped.append(os.path.basename(f)); continue
         X, M, y, t, _ = featurize(r)
         recs.append(dict(X=X, M=M, y=y.astype(np.int64), ds=str(r['dataset']), sub=str(r['subject']), f=os.path.basename(f)))
         print('feat', os.path.basename(f), X.shape, flush=True)
-    np.savez(CACHE, files=np.array([r['f'] for r in recs]),
+    np.savez(CACHE, files=np.array([r['f'] for r in recs]), skipped=np.array(skipped, dtype=str),
              X=np.array([r['X'] for r in recs], dtype=object), M=np.array([r['M'] for r in recs], dtype=object),
              y=np.array([r['y'] for r in recs], dtype=object), ds=np.array([r['ds'] for r in recs]),
              sub=np.array([r['sub'] for r in recs]))
@@ -121,8 +123,21 @@ def predict(net, r, dev, drop=None):
     return torch.softmax(net(x)[0], -1).cpu().numpy()
 
 
+def subject_key(r):
+    sub = r['sub']
+    if r['ds'] == 'slpdb':          # slp01a / slp01b are one person
+        sub = sub.rstrip('ab')
+    return f"{r['ds']}:{sub}"
+
+
 def fold_of(r, k=5):
-    return int(hashlib.md5(f"{r['ds']}:{r['sub']}".encode()).hexdigest(), 16) % k
+    return int(hashlib.md5(subject_key(r).encode()).hexdigest(), 16) % k
+
+
+def night_duration(y, p):
+    """Total sleep time (min) per night: true vs predicted, on scored epochs."""
+    k = y >= 0
+    return (np.isin(y[k], [1, 2, 3]).sum() * 0.5, np.isin(p[k], [1, 2, 3]).sum() * 0.5)
 
 
 def metrics(y, p):
@@ -171,7 +186,14 @@ def main():
         y = np.concatenate([recs[i]['y'] for i in ii]); p = np.concatenate([P[i].argmax(1) for i in ii])
         m = metrics(y, p); m['nights'] = len(ii)
         # per-night kappa median (robust headline for small sets)
-        m['kappa_night_median'] = round(float(np.median([cohen_kappa_score(recs[i]['y'][recs[i]['y'] >= 0], P[i].argmax(1)[recs[i]['y'] >= 0]) for i in ii])), 4)
+        tst = np.array([night_duration(recs[i]['y'], P[i].argmax(1)) for i in ii])
+        err = tst[:, 1] - tst[:, 0]
+        m['tst_mae_min'] = round(float(np.abs(err).mean()), 1)
+        m['tst_bias_min'] = round(float(err.mean()), 1)
+        m['tst_within_30min'] = round(float((np.abs(err) <= 30).mean()), 3)
+        yy = np.concatenate([recs[i]['y'] for i in ii]); pp = np.concatenate([P[i].argmax(1) for i in ii]); kk = yy >= 0
+        m['kappa_sleep_wake'] = round(float(cohen_kappa_score(yy[kk] > 0, pp[kk] > 0)), 4)
+        m['kappa_night_median'] = round(float(np.median([cohen_kappa_score(recs[i]['y'][recs[i]['y'] >= 0], P[i].argmax(1)[recs[i]['y'] >= 0]) for i in ii if (recs[i]['y'] >= 0).sum() >= 20])), 4)
         res['datasets'][ds] = m
         print(ds, json.dumps(m), flush=True)
     os.makedirs(HERE / 'results', exist_ok=True)
